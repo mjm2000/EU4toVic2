@@ -1,0 +1,58 @@
+# american republic - made by tools/make_american_republic.py
+political_decisions = {
+	adopt_american_constitution = {
+		picture = "election"
+		potential = {
+			government = democracy
+			OR = {
+				capital_scope = { continent = north_america }
+				capital_scope = { continent = south_america }
+				primary_culture = afro_american
+				alliance_with = USA
+			}
+			NOT = { has_country_flag = american_constitution }
+		}
+		allow = {
+			war = no
+			election = no
+			NOT = { average_militancy = 5 }
+		}
+		effect = {
+			government = american_republic
+			set_country_flag = american_constitution
+			prestige = 5
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				factor = 1
+				OR = {
+					primary_culture = yankee
+					primary_culture = dixie
+					primary_culture = texan
+					primary_culture = afro_american
+				}
+			}
+		}
+	}
+
+	abandon_american_constitution = {
+		picture = "election"
+		potential = {
+			government = american_republic
+			ai = no
+		}
+		allow = {
+			war = no
+			election = no
+			NOT = { average_militancy = 5 }
+		}
+		effect = {
+			government = democracy
+			clr_country_flag = american_constitution
+			remove_country_modifier = american_presidential_term
+			prestige = -10
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

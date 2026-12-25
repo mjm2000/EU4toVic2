@@ -27,6 +27,7 @@ class Province: commonItems::convenientParser
 	[[nodiscard]] auto getTotalDevelopment() const { return baseManpower + baseProduction + baseTax; }
 	[[nodiscard]] auto getFirstOwnedDate() const { return provinceHistory.getFirstOwnedDate(); }
 	[[nodiscard]] auto hasBuilding(const std::string& building) const { return buildings.hasBuilding(building); }
+	[[nodiscard]] auto hasFlag(const std::string& flag) const { return flags.contains(flag); }
 	[[nodiscard]] auto hasGreatProject(const std::string& greatProject) const { return greatProjects.count(greatProject); }
 
 	// These relate to province weight, to be used in pop shaping.
@@ -80,6 +81,7 @@ class Province: commonItems::convenientParser
 	ProvinceBuildings buildings;
 
 	std::set<std::string> greatProjects;
+	std::set<std::string> flags;
 	std::string areaName;
 
 	// province attributes for weights

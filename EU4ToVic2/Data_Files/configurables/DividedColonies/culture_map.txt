@@ -2,6 +2,7 @@
 # Made by tools/make_divided_colonies.py
 
 link = { vic2 = acadian eu4 = acadian }
+link = { vic2 = afro_american eu4 = afro_american }
 link = { vic2 = amerikanuak eu4 = amerikanuak }
 link = { vic2 = anglo_canadian eu4 = anglo_canadian }
 link = { vic2 = dutch_antillean eu4 = antillean }

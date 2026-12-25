@@ -315,6 +315,9 @@ void V2::Country::determineGovernmentType(const mappers::IdeaEffectMapper& ideaE
 	{
 		details.government = "bourgeois_dictatorship";
 	}
+
+	if (theConfiguration.isHpmEnabled() && details.government == "american_republic") // made for vanilla and GFM only
+		details.government = "democracy";
 }
 
 void V2::Country::finalizeInvestments(const mappers::IdeaEffectMapper& ideaEffectMapper)
@@ -339,58 +342,62 @@ void V2::Country::finalizeInvestments(const mappers::IdeaEffectMapper& ideaEffec
 	details.upperHouses.reactionary = srcCountry->getReactionary();
 	details.upperHouses.liberal = srcCountry->getLiberal();
 
+	// An American republic is a democracy in all of this. It has no entry of its own as the EU4 reform has the same name.
+	const std::string government = details.government == "american_republic" ? "democracy" : details.government;
+
 	// Collect and finalize all idea/reform/government effects. We have combined reforms + ideas incoming, but lack government component (the last 33%)
 	// Resulting scores for all of these will be between -5 and 5, with 0 being average and ignored.
 	// Each point above or below 5 should alter absolute values by 10%.
 
-	if (ideaEffectMapper.getArmyFromIdea(details.government) && *ideaEffectMapper.getArmyFromIdea(details.government) != 0)
-		details.technologies.army = (2 * details.technologies.army + *ideaEffectMapper.getArmyFromIdea(details.government)) / 3;
-	if (ideaEffectMapper.getNavyFromIdea(details.government) && *ideaEffectMapper.getNavyFromIdea(details.government) != 0)
-		details.technologies.navy = (2 * details.technologies.navy + *ideaEffectMapper.getNavyFromIdea(details.government)) / 3;
-	if (ideaEffectMapper.getCommerceFromIdea(details.government) && *ideaEffectMapper.getCommerceFromIdea(details.government) != 0)
-		details.technologies.commerce = (2 * details.technologies.commerce + *ideaEffectMapper.getCommerceFromIdea(details.government)) / 3;
-	if (ideaEffectMapper.getIndustryFromIdea(details.government) && *ideaEffectMapper.getIndustryFromIdea(details.government) != 0)
-		details.technologies.industry = (2 * details.technologies.industry + *ideaEffectMapper.getIndustryFromIdea(details.government)) / 3;
-	if (ideaEffectMapper.getCultureFromIdea(details.government) && *ideaEffectMapper.getCultureFromIdea(details.government) != 0)
-		details.technologies.culture = (2 * details.technologies.culture + *ideaEffectMapper.getCultureFromIdea(details.government)) / 3;
+	if (ideaEffectMapper.getArmyFromIdea(government) && *ideaEffectMapper.getArmyFromIdea(government) != 0)
+		details.technologies.army = (2 * details.technologies.army + *ideaEffectMapper.getArmyFromIdea(government)) / 3;
+	if (ideaEffectMapper.getNavyFromIdea(government) && *ideaEffectMapper.getNavyFromIdea(government) != 0)
+		details.technologies.navy = (2 * details.technologies.navy + *ideaEffectMapper.getNavyFromIdea(government)) / 3;
+	if (ideaEffectMapper.getCommerceFromIdea(government) && *ideaEffectMapper.getCommerceFromIdea(government) != 0)
+		details.technologies.commerce = (2 * details.technologies.commerce + *ideaEffectMapper.getCommerceFromIdea(government)) / 3;
+	if (ideaEffectMapper.getIndustryFromIdea(government) && *ideaEffectMapper.getIndustryFromIdea(government) != 0)
+		details.technologies.industry = (2 * details.technologies.industry + *ideaEffectMapper.getIndustryFromIdea(government)) / 3;
+	if (ideaEffectMapper.getCultureFromIdea(government) && *ideaEffectMapper.getCultureFromIdea(government) != 0)
+		details.technologies.culture = (2 * details.technologies.culture + *ideaEffectMapper.getCultureFromIdea(government)) / 3;
 
-	if (ideaEffectMapper.getSlaveryFromIdea(details.government) && *ideaEffectMapper.getSlaveryFromIdea(details.government) != 0)
-		details.reforms.slavery = (2 * details.reforms.slavery + *ideaEffectMapper.getSlaveryFromIdea(details.government)) / 3;
-	if (ideaEffectMapper.getUpper_house_compositionFromIdea(details.government) && *ideaEffectMapper.getUpper_house_compositionFromIdea(details.government) != 0)
+	if (ideaEffectMapper.getSlaveryFromIdea(government) && *ideaEffectMapper.getSlaveryFromIdea(government) != 0)
+		details.reforms.slavery = (2 * details.reforms.slavery + *ideaEffectMapper.getSlaveryFromIdea(government)) / 3;
+	if (ideaEffectMapper.getUpper_house_compositionFromIdea(government) && *ideaEffectMapper.getUpper_house_compositionFromIdea(government) != 0)
 		details.reforms.upper_house_composition =
-			 (2 * details.reforms.upper_house_composition + *ideaEffectMapper.getUpper_house_compositionFromIdea(details.government)) / 3;
-	if (ideaEffectMapper.getVote_franchiseFromIdea(details.government) && *ideaEffectMapper.getVote_franchiseFromIdea(details.government) != 0)
-		details.reforms.vote_franchise = (2 * details.reforms.vote_franchise + *ideaEffectMapper.getVote_franchiseFromIdea(details.government)) / 3;
-	if (ideaEffectMapper.getVoting_systemFromIdea(details.government) && *ideaEffectMapper.getVoting_systemFromIdea(details.government) != 0)
-		details.reforms.voting_system = (2 * details.reforms.voting_system + *ideaEffectMapper.getVoting_systemFromIdea(details.government)) / 3;
-	if (ideaEffectMapper.getPublic_meetingsFromIdea(details.government) && *ideaEffectMapper.getPublic_meetingsFromIdea(details.government) != 0)
-		details.reforms.public_meetings = (2 * details.reforms.public_meetings + *ideaEffectMapper.getPublic_meetingsFromIdea(details.government)) / 3;
-	if (ideaEffectMapper.getPress_rightsFromIdea(details.government) && *ideaEffectMapper.getPress_rightsFromIdea(details.government) != 0)
-		details.reforms.press_rights = (2 * details.reforms.press_rights + *ideaEffectMapper.getPress_rightsFromIdea(details.government)) / 3;
-	if (ideaEffectMapper.getTrade_unionsFromIdea(details.government) && *ideaEffectMapper.getTrade_unionsFromIdea(details.government) != 0)
-		details.reforms.trade_unions = (2 * details.reforms.trade_unions + *ideaEffectMapper.getTrade_unionsFromIdea(details.government)) / 3;
-	if (ideaEffectMapper.getPolitical_partiesFromIdea(details.government) && *ideaEffectMapper.getPolitical_partiesFromIdea(details.government) != 0)
-		details.reforms.political_parties = (2 * details.reforms.political_parties + *ideaEffectMapper.getPolitical_partiesFromIdea(details.government)) / 3;
+			 (2 * details.reforms.upper_house_composition + *ideaEffectMapper.getUpper_house_compositionFromIdea(government)) / 3;
+	if (ideaEffectMapper.getVote_franchiseFromIdea(government) && *ideaEffectMapper.getVote_franchiseFromIdea(government) != 0)
+		details.reforms.vote_franchise = (2 * details.reforms.vote_franchise + *ideaEffectMapper.getVote_franchiseFromIdea(government)) / 3;
+	if (ideaEffectMapper.getVoting_systemFromIdea(government) && *ideaEffectMapper.getVoting_systemFromIdea(government) != 0)
+		details.reforms.voting_system = (2 * details.reforms.voting_system + *ideaEffectMapper.getVoting_systemFromIdea(government)) / 3;
+	if (ideaEffectMapper.getPublic_meetingsFromIdea(government) && *ideaEffectMapper.getPublic_meetingsFromIdea(government) != 0)
+		details.reforms.public_meetings = (2 * details.reforms.public_meetings + *ideaEffectMapper.getPublic_meetingsFromIdea(government)) / 3;
+	if (ideaEffectMapper.getPress_rightsFromIdea(government) && *ideaEffectMapper.getPress_rightsFromIdea(government) != 0)
+		details.reforms.press_rights = (2 * details.reforms.press_rights + *ideaEffectMapper.getPress_rightsFromIdea(government)) / 3;
+	if (ideaEffectMapper.getTrade_unionsFromIdea(government) && *ideaEffectMapper.getTrade_unionsFromIdea(government) != 0)
+		details.reforms.trade_unions = (2 * details.reforms.trade_unions + *ideaEffectMapper.getTrade_unionsFromIdea(government)) / 3;
+	if (ideaEffectMapper.getPolitical_partiesFromIdea(government) && *ideaEffectMapper.getPolitical_partiesFromIdea(government) != 0)
+		details.reforms.political_parties = (2 * details.reforms.political_parties + *ideaEffectMapper.getPolitical_partiesFromIdea(government)) / 3;
 
-	if (ideaEffectMapper.getLibertyFromIdea(details.government) && *ideaEffectMapper.getLibertyFromIdea(details.government) != 0)
-		details.nationalValues.liberty = (2 * details.nationalValues.liberty + *ideaEffectMapper.getLibertyFromIdea(details.government)) / 3;
-	if (ideaEffectMapper.getEqualityFromIdea(details.government) && *ideaEffectMapper.getEqualityFromIdea(details.government) != 0)
-		details.nationalValues.equality = (2 * details.nationalValues.equality + *ideaEffectMapper.getEqualityFromIdea(details.government)) / 3;
-	if (ideaEffectMapper.getOrderFromIdea(details.government) && *ideaEffectMapper.getOrderFromIdea(details.government) != 0)
-		details.nationalValues.order = (2 * details.nationalValues.order + *ideaEffectMapper.getOrderFromIdea(details.government)) / 3;
+	if (ideaEffectMapper.getLibertyFromIdea(government) && *ideaEffectMapper.getLibertyFromIdea(government) != 0)
+		details.nationalValues.liberty = (2 * details.nationalValues.liberty + *ideaEffectMapper.getLibertyFromIdea(government)) / 3;
+	if (ideaEffectMapper.getEqualityFromIdea(government) && *ideaEffectMapper.getEqualityFromIdea(government) != 0)
+		details.nationalValues.equality = (2 * details.nationalValues.equality + *ideaEffectMapper.getEqualityFromIdea(government)) / 3;
+	if (ideaEffectMapper.getOrderFromIdea(government) && *ideaEffectMapper.getOrderFromIdea(government) != 0)
+		details.nationalValues.order = (2 * details.nationalValues.order + *ideaEffectMapper.getOrderFromIdea(government)) / 3;
 
-	if (ideaEffectMapper.getReactionaryFromIdea(details.government) && *ideaEffectMapper.getReactionaryFromIdea(details.government) != 0)
-		details.upperHouses.reactionary = (2 * details.upperHouses.reactionary + *ideaEffectMapper.getReactionaryFromIdea(details.government)) / 3;
-	if (ideaEffectMapper.getLiberalFromIdea(details.government) && *ideaEffectMapper.getLiberalFromIdea(details.government) != 0)
-		details.upperHouses.liberal = (2 * details.upperHouses.liberal + *ideaEffectMapper.getLiberalFromIdea(details.government)) / 3;
+	if (ideaEffectMapper.getReactionaryFromIdea(government) && *ideaEffectMapper.getReactionaryFromIdea(government) != 0)
+		details.upperHouses.reactionary = (2 * details.upperHouses.reactionary + *ideaEffectMapper.getReactionaryFromIdea(government)) / 3;
+	if (ideaEffectMapper.getLiberalFromIdea(government) && *ideaEffectMapper.getLiberalFromIdea(government) != 0)
+		details.upperHouses.liberal = (2 * details.upperHouses.liberal + *ideaEffectMapper.getLiberalFromIdea(government)) / 3;
 
-	if (ideaEffectMapper.getLiteracyFromIdea(details.government) && *ideaEffectMapper.getLiteracyFromIdea(details.government) != 0)
-		details.literacyInvestment = (2 * details.literacyInvestment + *ideaEffectMapper.getLiteracyFromIdea(details.government)) / 3;
+	if (ideaEffectMapper.getLiteracyFromIdea(government) && *ideaEffectMapper.getLiteracyFromIdea(government) != 0)
+		details.literacyInvestment = (2 * details.literacyInvestment + *ideaEffectMapper.getLiteracyFromIdea(government)) / 3;
 
 	// Finally a patch for those silly democracies that go too low.
-	if (details.government == "democracy" && details.reforms.vote_franchise < -2.5)
+	const auto isDemocracy = details.government == "democracy" || details.government == "american_republic";
+	if (isDemocracy && details.reforms.vote_franchise < -2.5)
 		details.reforms.vote_franchise = -2;
-	if (details.government == "democracy" && details.reforms.upper_house_composition < 0)
+	if (isDemocracy && details.reforms.upper_house_composition < 0)
 		details.reforms.upper_house_composition = 1;
 }
 

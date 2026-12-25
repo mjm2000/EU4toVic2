@@ -15,7 +15,7 @@ OUT = CONF / "DividedColonies"
 SAME = {
     "yankee": "yankee", "dixie": "dixie", "anglo_canadian": "anglo_canadian", "australian": "australian",
     "caledonian": "nova_scotian", "wladfan": "y_wladfan", "hibernian": "celtic_american",
-    "canadien": "french_canadian", "haitian": "afro_antillean",
+    "canadien": "french_canadian", "haitian": "afro_antillean", "afro_american": "afro_american",
     "caribeno": "caribeno", "granadan": "north_andean", "centroamericano": "central_american",
     "peruano": "south_andean", "chileno": "south_andean", "spanish_american": "americano", "sudeste": "brazilian",
     "boer": "boer", "teuto_brazilian": "hunsrik", "colonial_german": "amerikaner",
@@ -61,8 +61,8 @@ NEW = {
 # whose slaves speak whose language
 CARIB = "region = carribeans_region"
 SLAVES = [
-    ("afro_caribbean", CARIB, "yankee dixie anglo_canadian australian caledonian wladfan english_creole hibernian"),
-    ("afro_american", "", "yankee dixie anglo_canadian australian caledonian wladfan english_creole hibernian knickerbocker"),
+    ("afro_caribbean", CARIB, "yankee dixie anglo_canadian australian caledonian wladfan english_creole hibernian afro_american"),
+    ("afro_american", "", "yankee dixie anglo_canadian australian caledonian wladfan english_creole hibernian knickerbocker afro_american"),
     ("afro_antillean", "", "acadian canadien haitian french_creole french_american plantagenian"),
     ("afro_brazilian", "", "nordeste sudeste gaucho lusitanian luso_creole portuguese_american"),
     ("afro_caribeno", "", "tejano californio nuevomexicano caribeno granadan centroamericano peruano chileno chicano criollo nou_catala "

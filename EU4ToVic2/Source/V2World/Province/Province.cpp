@@ -1,4 +1,5 @@
 #include "Province.h"
+#include <algorithm>
 #include "../../Configuration.h"
 #include "../../EU4World/Regions/Regions.h"
 #include "../../Mappers/CountryMappings/CountryMappings.h"
@@ -258,6 +259,7 @@ void V2::Province::convertFromOldProvince(const std::vector<std::shared_ptr<EU4:
 	{
 		const auto provincePopulationWeight = oldProvince->getProvinceWeight() / totalSourceDevelopmentWeight;
 		auto popRatios = oldProvince->getPopRatios();
+		const auto previousDemographics = demographics.size();
 		determineDemographics(eu4Regions,
 			 popRatios,
 			 oldProvince->getNum(),
@@ -268,6 +270,66 @@ void V2::Province::convertFromOldProvince(const std::vector<std::shared_ptr<EU4:
 			 slaveCultureMapper,
 			 continentsMapper,
 			 religionMapper);
+
+		if (oldProvince->hasFlag("dc_slave_state"))
+		{
+			slaveStateWeight += provincePopulationWeight;
+			applySlavery(previousDemographics, Demographic::SLAVERY::slaveState);
+		}
+		else if (oldProvince->hasFlag("dc_free_state"))
+		{
+			freeStateWeight += provincePopulationWeight;
+			applySlavery(previousDemographics, Demographic::SLAVERY::freeState);
+		}
+	}
+	if (slaveStateWeight + freeStateWeight > 0.0)
+		details.slaveState = slaveStateWeight >= freeStateWeight;
+}
+
+void V2::Province::applySlavery(const size_t firstDemographic, const Demographic::SLAVERY slavery)
+{
+	const auto begin = demographics.begin() + static_cast<long>(firstDemographic);
+
+	// Whoever lives there, the slaves of these states were African Americans: those of our history, or else those of the settlers.
+	std::string enslaved = historicalSlaves.starts_with("afro_") ? historicalSlaves : "";
+	for (auto demographic = begin; demographic != demographics.end() && enslaved.empty(); ++demographic)
+	{
+		if (demographic->slaveCulture.starts_with("afro_"))
+			enslaved = demographic->slaveCulture;
+	}
+	if (enslaved.empty())
+		enslaved = "afro_american";
+
+	for (auto demographic = begin; demographic != demographics.end(); ++demographic)
+	{
+		demographic->slavery = slavery;
+		if (!demographic->slaveCulture.starts_with("afro_"))
+			demographic->slaveCulture = enslaved;
+	}
+	if (slavery != Demographic::SLAVERY::slaveState)
+		return;
+
+	// EU4 provinces have one culture. Where that's of the slaves, somebody else still owns the land and holds the offices: the largest other
+	// culture that lived there.
+	const auto isEnslaved = [](const Demographic& demographic) {
+		return demographic.culture == demographic.slaveCulture;
+	};
+	auto masters = demographics.end();
+	for (auto demographic = begin; demographic != demographics.end(); ++demographic)
+	{
+		if (!isEnslaved(*demographic) && (masters == demographics.end() || demographic->lowerRatio > masters->lowerRatio))
+			masters = demographic;
+	}
+	if (masters == demographics.end())
+		return;
+	for (auto demographic = begin; demographic != demographics.end(); ++demographic)
+	{
+		if (!isEnslaved(*demographic))
+			continue;
+		masters->upperRatio += demographic->upperRatio;
+		masters->middleRatio += demographic->middleRatio;
+		demographic->upperRatio = 0.0;
+		demographic->middleRatio = 0.0;
 	}
 }
 
@@ -519,17 +581,26 @@ void V2::Province::doCreatePops(double popWeightRatio,
 			for (const auto& popsItr: thePopsItr->second)
 			{
 				auto newCulture = minority->getCulture();
+				if (newCulture.starts_with("afro_"))
+				{
+					// Free Black people live among whoever settled there, and speak their language.
+					const auto& neighbours = std::ranges::find(demographics, popsItr->getCulture(), &Demographic::culture);
+					if (neighbours == demographics.end() || !neighbours->slaveCulture.starts_with("afro_"))
+						continue;
+					newCulture = neighbours->slaveCulture;
+				}
 				auto newReligion = minority->getReligion();
 				if (newCulture.empty())
 					newCulture = popsItr->getCulture();
 				if (newReligion.empty())
 					newReligion = popsItr->getReligion();
 
-				auto newMinority =
-					 std::make_shared<Pop>(minority->getType(), lround(popsItr->getSize() / totalTypePopulation * minority->getSize()), newCulture, newReligion);
-				actualMinorities.push_back(newMinority);
-
-				popsItr->changeSize(static_cast<int>(-1.0 * popsItr->getSize() / totalTypePopulation * minority->getSize()));
+				const auto share = totalTypePopulation > 0 ? static_cast<double>(popsItr->getSize()) / totalTypePopulation : 0.0;
+				const auto size = std::min(static_cast<int>(lround(share * minority->getSize())), popsItr->getSize());
+				if (size < 1)
+					continue;
+				actualMinorities.push_back(std::make_shared<Pop>(minority->getType(), size, newCulture, newReligion));
+				popsItr->changeSize(-size);
 			}
 		}
 	}
@@ -894,11 +965,22 @@ void V2::Province::createPops(const Demographic& demographic,
 	}
 
 	int farmers = lround(demographic.lowerRatio * newPopulation);
-	if (slaveProportion > 0.0)
+	auto slaves = slaveProportion;
+	if (demographic.slavery == Demographic::SLAVERY::slaveState)
 	{
-		int size = lround(demographic.lowerRatio * newPopulation * slaveProportion);
+		// nine out of ten African Americans in slave states were slaves
+		if (demographic.culture == demographic.slaveCulture)
+			slaves = 0.9;
+		else if (slaves <= 0.0) // no slaves there in our history
+			slaves = 0.1;
+	}
+	if (slaves > 0.0)
+	{
+		int size = lround(demographic.lowerRatio * newPopulation * slaves);
 		farmers -= size;
-		auto slavesPop = std::make_shared<Pop>("slaves", size, demographic.slaveCulture, demographic.religion);
+		// where slavery has ended its people are still there
+		const auto* type = demographic.slavery == Demographic::SLAVERY::freeState ? "farmers" : "slaves";
+		auto slavesPop = std::make_shared<Pop>(type, size, demographic.slaveCulture, demographic.religion);
 		pops.push_back(slavesPop);
 	}
 	if (pts.soldiers > 0)

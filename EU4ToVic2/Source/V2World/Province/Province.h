@@ -41,6 +41,14 @@ struct Demographic
 	double upperRatio = 0.0;
 	double middleRatio = 0.0;
 	double lowerRatio = 0.0;
+	// Divided Colonies: states of an American Republic are free or slave states, whatever they were in our history.
+	enum class SLAVERY
+	{
+		asInHistory,
+		freeState,
+		slaveState
+	};
+	SLAVERY slavery = SLAVERY::asInHistory;
 };
 
 class Province
@@ -60,6 +68,7 @@ class Province
 	void addVanillaPop(std::shared_ptr<Pop> vanillaPop);
 	void addMinorityPop(std::shared_ptr<Pop> minorityPop);
 	void setSlaveProportion(const double _pro) { slaveProportion = _pro; }
+	void setHistoricalSlaves(const std::string& culture) { historicalSlaves = culture; }
 	void increaseRailLevel(const int level) { railLevel += level; }
 	void setFortLevel(const int level) { fortLevel = level; }
 	void setNavalBaseLevel(const int level) { navalBaseLevel = level; }
@@ -132,6 +141,9 @@ class Province
 	std::filesystem::path filename;
 	int vanillaPopulation = 0;
 	double slaveProportion = 0.0;
+	std::string historicalSlaves; // culture of the slaves there in our history
+	double freeStateWeight = 0.0;
+	double slaveStateWeight = 0.0;
 	bool coastal = false;
 	bool resettable = false;
 	bool territorialCore = false;
@@ -171,6 +183,7 @@ class Province
 		double aristocrats = 0;
 	};
 
+	void applySlavery(size_t firstDemographic, Demographic::SLAVERY slavery);
 	void determineDemographics(const EU4::Regions& eu4Regions,
 		 std::vector<EU4::PopRatio>& popRatios,
 		 int eu4ProvID,

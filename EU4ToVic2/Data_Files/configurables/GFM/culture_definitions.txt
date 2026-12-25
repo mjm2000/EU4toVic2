@@ -4250,7 +4250,17 @@ zzz_religions = {
 		first_names = { "FNU" }
 		last_names = { "LNU" }
 	}
+	zzz_religion_fetishist = {
+		color = { 0 0 0 }
+		first_names = { "FNU" }
+		last_names = { "LNU" }
+	}
 	zzz_religion_reformed = {
+		color = { 0 0 0 }
+		first_names = { "FNU" }
+		last_names = { "LNU" }
+	}
+	zzz_religion_tengri = {
 		color = { 0 0 0 }
 		first_names = { "FNU" }
 		last_names = { "LNU" }
@@ -4265,17 +4275,7 @@ zzz_religions = {
 		first_names = { "FNU" }
 		last_names = { "LNU" }
 	}
-	zzz_religion_tengri = {
-		color = { 0 0 0 }
-		first_names = { "FNU" }
-		last_names = { "LNU" }
-	}
-	zzz_religion_fetishist = {
-		color = { 0 0 0 }
-		first_names = { "FNU" }
-		last_names = { "LNU" }
-	}
-	zzz_religion_siberian_pagan_reformed = {
+	zzz_religion_anglican = {
 		color = { 0 0 0 }
 		first_names = { "FNU" }
 		last_names = { "LNU" }
@@ -4285,7 +4285,7 @@ zzz_religions = {
 		first_names = { "FNU" }
 		last_names = { "LNU" }
 	}
-	zzz_religion_anglican = {
+	zzz_religion_siberian_pagan_reformed = {
 		color = { 0 0 0 }
 		first_names = { "FNU" }
 		last_names = { "LNU" }

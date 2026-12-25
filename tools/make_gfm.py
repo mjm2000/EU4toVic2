@@ -709,6 +709,9 @@ def main():
     scripts(P, R, gt, bt, move, clash, fresh, ren)
     static_files(gt, bt, names, move, fresh)
     report["regions unknown to both maps"] = sorted(R.unknown)
+    import make_american_republic
+    make_american_republic.submod()
+    make_american_republic.converter()
     for k, v in report.items():
         s = str(v)
         print(f"{k}: {s if '-v' in sys.argv or len(s) < 700 else s[:700] + ' ...'}")

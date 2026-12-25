@@ -836,6 +836,7 @@ void V2::World::importPopsFromProvince(const int provinceID, const std::vector<m
 {
 	auto provincePopulation = 0;
 	auto provinceSlavePopulation = 0;
+	std::map<std::string, int> slaveCultures;
 
 	auto province = provinces.find(provinceID);
 	if (province == provinces.end())
@@ -853,13 +854,26 @@ void V2::World::importPopsFromProvince(const int provinceID, const std::vector<m
 			// Ie. We've removed yankee from mormons, and we'll fill them later dynamically to become <majority_culture> mormons.
 			province->second->addMinorityPop(newPop);
 		}
+		else if (theConfiguration.isDividedColonies() && newPop->getType() != "slaves" && newPop->getCulture().starts_with("afro_"))
+		{
+			// The New World of that mod has the same peoples as ours, so its free Black communities are where they were.
+			province->second->addMinorityPop(newPop);
+		}
 		province->second->addVanillaPop(std::make_shared<Pop>(popDetails)); // a copy, as the minority may have parts of it blanked.
 
 		totalWorldPopulation += newPop->getSize();
 		provincePopulation += newPop->getSize();
-		if (newPop->isSlavePop())
+		// With that mod the free ones are minorities, see above.
+		if (theConfiguration.isDividedColonies() ? newPop->getType() == "slaves" : newPop->isSlavePop())
 			provinceSlavePopulation += newPop->getSize();
+		if (newPop->getType() == "slaves")
+			slaveCultures[newPop->getCulture()] += newPop->getSize();
 	}
+	const auto& enslaved = std::ranges::max_element(slaveCultures, {}, [](const auto& entry) {
+		return entry.second;
+	});
+	if (enslaved != slaveCultures.end())
+		province->second->setHistoricalSlaves(enslaved->first);
 
 	province->second->setSlaveProportion(1.0 * provinceSlavePopulation / provincePopulation);
 }
@@ -1835,6 +1849,10 @@ void V2::World::output(const commonItems::ConverterVersion& converterVersion, co
 		outputReturnCores(countries);
 		Log(LogLevel::Notice) << "GFM Hybrid created. Do NOT enable GFM in Vic2 launcher, just this mod.";
 	}
+	else if (!theConfiguration.isHybridEnabled())
+	{
+		copyAmericanRepublic();
+	}
 	else if (theConfiguration.isHpmEnabled())
 	{
 		copyHpmFiles();
@@ -2327,6 +2345,15 @@ void V2::World::hideVanillaHistory() const
 	}
 }
 
+void V2::World::copyAmericanRepublic() const
+{
+	// The government with elections on fixed dates, and all files that have to know of it. Made by tools/make_american_republic.py.
+	namespace fs = std::filesystem;
+	fs::copy((theConfiguration.isGfmEnabled() ? theConfiguration.getHybridFolder() : fs::path("configurables")) / "american_republic",
+		 "output" / theConfiguration.getOutputName(),
+		 fs::copy_options::overwrite_existing | fs::copy_options::recursive);
+}
+
 void V2::World::copyGfmFiles() const
 {
 	/* The output is a complete copy of GFM with history, countries, cultures and religions replaced by ours. Files we have to change so they'd work
@@ -2395,6 +2422,7 @@ void V2::World::copyGfmFiles() const
 	}
 
 	fs::copy(theConfiguration.getHybridFolder() / "output", out, overwrite);
+	copyAmericanRepublic();
 
 	// Our names file precedes GFM's, and must not rename nations of GFM which use the same tag as some other nation of ours.
 	std::set<std::string> gfmTags;

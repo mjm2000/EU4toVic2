@@ -97,6 +97,10 @@ void EU4::Province::registerKeys()
 		const auto& projectList = commonItems::getStrings(theStream);
 		greatProjects.insert(projectList.begin(), projectList.end());
 	});
+	registerKeyword("flags", [this](std::istream& theStream) {
+		for (const auto& flag: commonItems::assignments(theStream).getAssignments())
+			flags.insert(flag.first);
+	});
 	registerRegex(commonItems::catchallRegex, commonItems::ignoreItem);
 }
 

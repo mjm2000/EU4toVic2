@@ -140,6 +140,7 @@ class World
 	void updateDeadNations();
 	void copyHpmFiles() const;
 	void copyGfmFiles() const;
+	void copyAmericanRepublic() const;
 	void hideVanillaHistory() const;
 	void updateCountryDetails();
 	void outputGTFO(std::map<std::string, std::shared_ptr<Country>> countries) const;

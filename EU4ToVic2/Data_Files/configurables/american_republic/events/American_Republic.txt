@@ -1,0 +1,70 @@
+# american republic - made by tools/make_american_republic.py
+# The election of the president: every four years, on a date nobody can change.
+country_event = {
+	id = 1776100
+	title = "EVTNAME1776100"
+	desc = "EVTDESC1776100"
+	picture = "meeting3"
+
+	trigger = {
+		government = american_republic
+		month = 4
+		NOT = { month = 5 }
+		NOT = { has_country_modifier = american_presidential_term }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = "EVTOPTA1776100"
+		add_country_modifier = { name = american_presidential_term duration = 1300 }
+		set_country_flag = american_constitution
+		government = american_republic_campaign
+		election = yes
+		country_event = { id = 1776102 days = 185 } # the day after the result: six months from the start of May are 184 days
+	}
+}
+
+# The votes are counted. The game looks at the triggers once a month, which is only for the case that the one above got lost.
+country_event = {
+	id = 1776102
+	title = "EVTNAME1776102"
+	desc = "EVTDESC1776102"
+	picture = "meeting3"
+
+	trigger = {
+		government = american_republic_campaign
+		election = no
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = "EVTOPTA1776102"
+		random_owned = { # not if somebody overthrew the republic in the meantime
+			limit = { owner = { government = american_republic_campaign } }
+			owner = { government = american_republic }
+		}
+	}
+}
+
+# Other events make nations democracies again, after a civil war for instance. A nation that had this constitution gets it back.
+country_event = {
+	id = 1776101
+	title = "EVTNAME1776101"
+	desc = "EVTDESC1776101"
+	picture = "meeting3"
+
+	trigger = {
+		government = democracy
+		has_country_flag = american_constitution
+		election = no
+	}
+
+	mean_time_to_happen = { days = 10 }
+
+	option = {
+		name = "EVTOPTA1776101"
+		government = american_republic
+	}
+}
