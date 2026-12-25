@@ -59,7 +59,7 @@ class CountryDetails: commonItems::parser
 	std::string eu4PrimaryCulture;
 	std::set<std::string> acceptedCultures;
 	std::set<std::string> eu4acceptedCultures;
-	std::string religion = "shamanist";
+	std::string religion = "shamanism";
 	std::string government = "absolute_monarchy";
 	bool civilized = false;
 	bool isReleasableVassal = true;

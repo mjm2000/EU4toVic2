@@ -7,7 +7,17 @@ V2::CountryDetails::CountryDetails(std::filesystem::path _filename): filename(st
 {
 	registerKeys();
 
-	if (commonItems::DoesFileExist("blankMod/output/common/countries/" / filename))
+	const auto gfmFile = theConfiguration.getVic2Path() / "common/countries" / filename;
+	const auto gfmHistoryFile = theConfiguration.getVic2Path() / "history/countries" / filename;
+	if (theConfiguration.isGfmEnabled() && commonItems::DoesFileExist(gfmFile))
+	{
+		parseFile(gfmFile);
+	}
+	else if (theConfiguration.isGfmEnabled() && commonItems::DoesFileExist(gfmHistoryFile))
+	{
+		parseFile(gfmHistoryFile);
+	}
+	else if (commonItems::DoesFileExist("blankMod/output/common/countries/" / filename))
 	{
 		parseFile("blankMod/output/common/countries" / filename);
 	}
@@ -25,9 +35,9 @@ V2::CountryDetails::CountryDetails(std::filesystem::path _filename): filename(st
 		parseFile(theConfiguration.getVic2Path() / "history/countries" / filename);
 	}
 	// what if HPM
-	else if (theConfiguration.isHpmEnabled() && commonItems::DoesFileExist("configurables/HPM/common/countries" / filename))
+	else if (theConfiguration.isHybridEnabled() && commonItems::DoesFileExist(theConfiguration.getHybridFolder() / "common/countries" / filename))
 	{
-		parseFile("configurables/HPM/common/countries" / filename);
+		parseFile(theConfiguration.getHybridFolder() / "common/countries" / filename);
 	}
 	else
 	{

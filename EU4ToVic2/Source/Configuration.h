@@ -59,7 +59,8 @@ class Configuration: commonItems::parser
 	enum class HYBRIDMOD
 	{
 		None = 1,
-		HPM = 2
+		HPM = 2,
+		GFM = 3
 	};
 
 	Configuration() = default;
@@ -86,6 +87,7 @@ class Configuration: commonItems::parser
 	void setEurocentrism(EUROCENTRISM centrism) { euroCentric = centrism; }
 	void setVN() { vn = true; }
 	void verifyHPMInstallPath(bool (*DoesFolderExist)(const std::filesystem::path& path2));
+	void verifyGFMInstallPath(bool (*DoesFolderExist)(const std::filesystem::path& path2));
 	void swapInstallationPathToHPM();
 
 	[[nodiscard]] auto getPopShaping() const { return popShaping; }
@@ -101,7 +103,15 @@ class Configuration: commonItems::parser
 	[[nodiscard]] auto getRandomiseRgos() const { return randomiseRgos; }
 	[[nodiscard]] auto getConvertAll() const { return convertAll; }
 	[[nodiscard]] auto getAfricaReset() const { return africaReset; }
+	void setDividedColonies() { dividedColonies = true; }
+	[[nodiscard]] bool isDividedColonies() const { return dividedColonies; }
 	[[nodiscard]] bool isHpmEnabled() const { return hybridMod == HYBRIDMOD::HPM; }
+	[[nodiscard]] bool isGfmEnabled() const { return hybridMod == HYBRIDMOD::GFM; }
+	// GFM descends from HPM, so everything marked "hpm" in configurables applies to both unless GFM has a file of its own.
+	[[nodiscard]] bool isHybridEnabled() const { return isHpmEnabled() || isGfmEnabled(); }
+	[[nodiscard]] std::filesystem::path getHybridFolder() const { return isGfmEnabled() ? "configurables/GFM" : "configurables/HPM"; }
+	// Returns GFM's own version of a configurable file if there is one, otherwise the common file.
+	[[nodiscard]] std::filesystem::path getConfigurable(const std::filesystem::path& fileName) const;
 	[[nodiscard]] bool isVN() const { return vn; }
 	[[nodiscard]] bool isHPMVerified() const { return HPMverified; }
 
@@ -149,6 +159,7 @@ class Configuration: commonItems::parser
 	HYBRIDMOD hybridMod = HYBRIDMOD::None;
 	double popShapingFactor = 50.0;
 	bool debug = false;
+	bool dividedColonies = false; // the Divided Colonies mod for EU4 is in the save
 	bool randomiseRgos = false;
 	bool convertAll = false;
 

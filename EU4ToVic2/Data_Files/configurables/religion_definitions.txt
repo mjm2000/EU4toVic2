@@ -49,10 +49,26 @@ christian = {
 		color = {0.9 0.1 0.1}
 	}
 	mormon = { #NNM
-		icon = 32
+		icon = 88
 		color = {0 0 0.5}
+	}# Divided Colonies - made by tools/make_divided_colonies.py
+	baptist = {
+		icon = 84
+		color = { 0.18 0.55 0.63 }
 	}
-
+	quaker = {
+		icon = 85
+		color = { 0.59 0.59 0.53 }
+	}
+	methodist = {
+		icon = 86
+		color = { 0.77 0.28 0.24 }
+	}
+	unitarian = {
+		icon = 87
+		color = { 0.87 0.69 0.36 }
+	}
+# end of Divided Colonies
 	orthodox = {
 		icon = 3
 		color = { 0.7 0.5 0 }

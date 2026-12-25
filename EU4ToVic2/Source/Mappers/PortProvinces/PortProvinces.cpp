@@ -1,5 +1,6 @@
 #include "PortProvinces.h"
 #include "CommonRegexes.h"
+#include "Configuration.h"
 #include "Log.h"
 #include "ParserHelpers.h"
 
@@ -7,7 +8,7 @@ mappers::PortProvinces::PortProvinces()
 {
 	Log(LogLevel::Info) << "Parsing black and white ports.";
 	registerKeys();
-	parseFile("configurables/port_provinces.txt");
+	parseFile(theConfiguration.getConfigurable("port_provinces.txt"));
 	clearRegisteredKeywords();
 }
 

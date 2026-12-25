@@ -19,7 +19,7 @@ V2::ProvinceNameParser::ProvinceNameParser()
 			importProvinceLocalizations(locFolder / locFile);
 		}
 	}
-	if (theConfiguration.isHpmEnabled())
+	if (theConfiguration.isHybridEnabled())
 	{
 		importProvinceLocalizations(theConfiguration.getVanillaVic2Path() / "localisation/text.csv");
 	}

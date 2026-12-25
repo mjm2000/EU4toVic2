@@ -21,9 +21,9 @@ void mappers::ReligiousGroup::registerKeys()
 
 		if (const auto& hpm = newReligion->getHpm(); !hpm.empty())
 		{
-			if (!theConfiguration.isHpmEnabled() && hpm == "yes")
+			if (!theConfiguration.isHybridEnabled() && hpm == "yes")
 				return;
-			if (theConfiguration.isHpmEnabled())
+			if (theConfiguration.isHybridEnabled())
 			{
 				if (hpm == "no")
 					return;

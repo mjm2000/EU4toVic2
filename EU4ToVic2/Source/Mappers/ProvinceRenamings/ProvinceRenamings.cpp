@@ -1,5 +1,6 @@
 #include "ProvinceRenamings.h"
 #include "CommonRegexes.h"
+#include "Configuration.h"
 #include "Log.h"
 #include "ParserHelpers.h"
 #include "ProvinceRename.h"
@@ -7,7 +8,7 @@
 mappers::ProvinceRenamings::ProvinceRenamings()
 {
 	registerKeys();
-	parseFile("configurables/province_renamings.txt");
+	parseFile(theConfiguration.getConfigurable("province_renamings.txt"));
 	clearRegisteredKeywords();
 }
 

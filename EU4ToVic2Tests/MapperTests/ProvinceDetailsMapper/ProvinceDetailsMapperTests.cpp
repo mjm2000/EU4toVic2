@@ -1,3 +1,4 @@
+#include "Configuration.h"
 #include "ProvinceDetails/ProvinceDetailsMapper.h"
 #include "gtest/gtest.h"
 
@@ -53,4 +54,17 @@ TEST(Mappers_ProvinceDetailsMapperTests, detailsCanBeLoaded)
 	ASSERT_EQ("socks", mapper.getProvinceDetails().rgoType);
 	ASSERT_TRUE(mapper.getProvinceDetails().slaveState);
 	ASSERT_EQ("rocks", mapper.getProvinceDetails().terrain);
+}
+
+TEST(Mappers_ProvinceDetailsMapperTests, coralIslandsExistOnlyInGFM)
+{
+	std::stringstream vanillaInput("terrain = coral_island");
+	const mappers::ProvinceDetailsMapper vanillaMapper(vanillaInput);
+	EXPECT_TRUE(vanillaMapper.getProvinceDetails().terrain.empty());
+
+	theConfiguration.setHybridMod(Configuration::HYBRIDMOD::GFM);
+	std::stringstream gfmInput("terrain = coral_island");
+	const mappers::ProvinceDetailsMapper gfmMapper(gfmInput);
+	theConfiguration.setHybridMod(Configuration::HYBRIDMOD::None);
+	EXPECT_EQ("coral_island", gfmMapper.getProvinceDetails().terrain);
 }

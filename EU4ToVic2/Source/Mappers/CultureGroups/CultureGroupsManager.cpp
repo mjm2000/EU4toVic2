@@ -28,7 +28,7 @@ void mappers::CultureGroupsManager::initForV2()
 {
 	Log(LogLevel::Info) << "Parsing V2 Cultures and Culture Groups";
 	registerKeys();
-	parseFile("configurables/culture_definitions.txt");
+	parseFile(theConfiguration.getConfigurable("culture_definitions.txt"));
 	clearRegisteredKeywords();
 }
 
@@ -46,9 +46,9 @@ void mappers::CultureGroupsManager::registerKeys()
 
 		if (const auto& hpm = newGroup->getHpm(); !hpm.empty())
 		{
-			if (!theConfiguration.isHpmEnabled() && hpm == "yes")
+			if (!theConfiguration.isHybridEnabled() && hpm == "yes")
 				return;
-			if (theConfiguration.isHpmEnabled())
+			if (theConfiguration.isHybridEnabled())
 			{
 				if (hpm == "no")
 					return;

@@ -1,12 +1,13 @@
 #include "ColonialTagsMapper.h"
 #include "CommonRegexes.h"
+#include "Configuration.h"
 #include "Parser.h"
 #include "ParserHelpers.h"
 
 mappers::ColonialTagMapper::ColonialTagMapper()
 {
 	registerKeys();
-	parseFile("configurables/colonial_tags.txt");
+	parseFile(theConfiguration.getConfigurable("colonial_tags.txt"));
 	clearRegisteredKeywords();
 }
 

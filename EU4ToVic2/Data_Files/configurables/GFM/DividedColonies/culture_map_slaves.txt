@@ -1,0 +1,14 @@
+# Made by tools/make_gfm.py - change that, or the file this was made from, instead.
+# Slaves of the cultures of the EU4 mod Divided Colonies. Used before culture_map_slaves.txt when the save has the mod.
+# Made by tools/make_divided_colonies.py
+
+link = { vic2 = afro_caribbean eu4 = yankee eu4 = dixie eu4 = anglo_canadian eu4 = australian eu4 = caledonian eu4 = wladfan eu4 = english_creole eu4 = hibernian region = carribeans_region }
+link = { vic2 = afro_american eu4 = yankee eu4 = dixie eu4 = anglo_canadian eu4 = australian eu4 = caledonian eu4 = wladfan eu4 = english_creole eu4 = hibernian eu4 = knickerbocker }
+link = { vic2 = afro_french eu4 = acadian eu4 = canadien eu4 = haitian eu4 = french_creole eu4 = french_american eu4 = plantagenian }
+link = { vic2 = afro_brazilian eu4 = nordeste eu4 = sudeste eu4 = gaucho eu4 = lusitanian eu4 = luso_creole eu4 = portuguese_american }
+link = { vic2 = afro_latino eu4 = tejano eu4 = californio eu4 = nuevomexicano eu4 = caribeno eu4 = granadan eu4 = centroamericano eu4 = peruano eu4 = chileno eu4 = chicano eu4 = criollo eu4 = nou_catala eu4 = amerikanuak eu4 = spanish_american eu4 = spanish_mestizo }
+link = { vic2 = afro_norse eu4 = antillean eu4 = boer eu4 = deitsch eu4 = teuto_brazilian eu4 = colonial_german eu4 = nysvensk eu4 = crucian eu4 = nydansk eu4 = vinlander eu4 = uusisuomi eu4 = new_curonian eu4 = new_lithuanian }
+link = { vic2 = afro_italian eu4 = talian eu4 = cocoliche eu4 = italo_american }
+link = { vic2 = afro_slavic eu4 = polonian eu4 = herrnhuter eu4 = russian_creole eu4 = new_ruthenian eu4 = russian_american eu4 = neo_illyrian }
+link = { vic2 = afro_carpathian eu4 = new_magyar eu4 = neo_romanian }
+link = { vic2 = afro_greek eu4 = neo_hellene }

@@ -14,6 +14,8 @@
 #include "ParserHelpers.h"
 #include "Relations/EU4Relations.h"
 #include "V2World/Localisation/Localisation.h"
+#include <algorithm>
+#include <regex>
 #include <cmath>
 
 EU4::Country::Country(std::string countryTag, const GameVersion& theVersion, std::istream& theStream, const mappers::IdeaEffectMapper& ideaEffectMapper):
@@ -43,11 +45,25 @@ EU4::Country::Country(std::string countryTag, const GameVersion& theVersion, std
 		historicalEntry.monarchy = false;
 }
 
+namespace
+{
+// Colonial nations a mod hasn't translated are saved with a raw key: COLONIAL_TASMANIA_Van_Diemens_Land -> Van Diemens Land
+std::string dropColonialPrefix(const std::string& text)
+{
+	static const std::regex rawKey("COLONIAL_(?:[A-Z]+_)+(?:Root_Culture_GetName_)?([A-Z][^A-Z_].*?)(?:_ADJ)?");
+	std::smatch match;
+	if (!std::regex_match(text, match, rawKey))
+		return text;
+	auto cleaned = match[1].str();
+	std::ranges::replace(cleaned, '_', ' ');
+	return cleaned;
+}
+} // namespace
+
 void EU4::Country::registerKeys(const GameVersion& theVersion)
 {
 	registerKeyword("name", [this](const std::string& unused, std::istream& theStream) {
-		name = commonItems::singleString(theStream).getString();
-		name = commonItems::normalizeUTF8Path(name); // normalize due to disk export!
+		name = dropColonialPrefix(commonItems::convertWin1252ToUTF8(commonItems::singleString(theStream).getString()));
 	});
 	// obsolete since 1.30 if not earlier. It used to be tied to random nations, then custom nations.
 	// Now custom nations store their name in the same name field as regular ones, making identification bit more difficult.
@@ -56,7 +72,7 @@ void EU4::Country::registerKeys(const GameVersion& theVersion)
 		customNation = true;
 	});
 	registerKeyword("adjective", [this](const std::string& unused, std::istream& theStream) {
-		adjective = commonItems::singleString(theStream).getString();
+		adjective = dropColonialPrefix(commonItems::convertWin1252ToUTF8(commonItems::singleString(theStream).getString()));
 	});
 	// This is obsolete and not applicable from at least 1.19+, probably further back
 	registerKeyword("map_color", [this](const std::string& unused, std::istream& theStream) {

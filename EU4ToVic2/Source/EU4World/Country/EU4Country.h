@@ -210,7 +210,7 @@ class Country: commonItems::parser
 	double armyProfessionalism;
 
 	// Localization attributes
-	std::string name; // the name of this country - used to export to disk as name.txt, must be normalized!
+	std::string name; // the name of this country, in UTF-8. Normalize it before using it as a file name.
 	std::string adjective;
 
 	// Colors

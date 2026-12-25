@@ -10,7 +10,7 @@ mappers::CultureMappingRule::CultureMappingRule(std::istream& theStream)
 	parseStream(theStream);
 	clearRegisteredKeywords();
 
-	if (theConfiguration.isHpmEnabled() && !hpmCulture.empty())
+	if (theConfiguration.isHybridEnabled() && !hpmCulture.empty())
 		destinationCulture = hpmCulture;
 }
 

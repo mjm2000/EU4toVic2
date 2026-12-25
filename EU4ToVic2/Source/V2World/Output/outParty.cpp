@@ -1,3 +1,4 @@
+#include "Configuration.h"
 #include "output.h"
 
 std::ostream& V2::operator<<(std::ostream& output, const Party& party)
@@ -14,7 +15,8 @@ std::ostream& mappers::operator<<(std::ostream& output, const PartyType& partyDe
 {
 	output << "\tstart_date = " << partyDetails.startDate << "\n";
 	output << "\tend_date = " << partyDetails.endDate << "\n\n";
-	output << "\tideology = " << partyDetails.ideology << "\n\n";
+	const auto isRadical = theConfiguration.isGfmEnabled() && partyDetails.ideology == "anarcho_liberal"; // they are called so in GFM
+	output << "\tideology = " << (isRadical ? "radical" : partyDetails.ideology) << "\n\n";
 	for (const auto& [policy, position]: partyDetails.policies)
 	{
 		output << "\t" << policy << " = " << position << "\n";

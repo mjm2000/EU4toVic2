@@ -10,7 +10,7 @@ mappers::CultureGroup::CultureGroup(std::string theName, std::istream& theStream
 	parseStream(theStream);
 	clearRegisteredKeywords();
 
-	if (theConfiguration.isHpmEnabled())
+	if (theConfiguration.isHybridEnabled())
 	{
 		if (!hpmUnit.empty())
 			unit = hpmUnit;
@@ -57,9 +57,9 @@ void mappers::CultureGroup::registerKeys()
 
 		if (const auto& hpm = newCulture->getHpm(); !hpm.empty())
 		{
-			if (!theConfiguration.isHpmEnabled() && hpm == "yes")
+			if (!theConfiguration.isHybridEnabled() && hpm == "yes")
 				return;
-			if (theConfiguration.isHpmEnabled())
+			if (theConfiguration.isHybridEnabled())
 			{
 				if (hpm == "no")
 					return;

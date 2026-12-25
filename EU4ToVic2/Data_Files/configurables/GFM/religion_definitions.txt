@@ -1,0 +1,487 @@
+# Made by tools/make_gfm.py - change that, or the file this was made from, instead.
+
+christian = {
+	catholic = {
+		icon = 1
+		color = { 0.8 0.8 0 }
+	}
+	protestant = {
+		icon = 2
+		color = { 0 0 0.7 }
+	}
+	reformed = {
+		icon = 89
+		color = { 0.5 0.5 0.7 }
+	}
+	anglican = {
+		icon = 90
+		color = { 1 0.1 1 }
+	}
+	mormon = {
+		icon = 88
+		color = { 0 0 0.5 }
+	}
+	orthodox = {
+		icon = 3
+		color = { 0.7 0.5 0 }
+	}
+	miaphysite = {
+		icon = 91
+		color = { 0 0.5 0.7 }
+	}
+	taiping = {
+		icon = 92
+		color = { 0.5 0.5 0 }
+	}
+	nestorian = {
+		icon = 38
+		color = { 0 0.5 0.7 }
+	}
+	cathar = {
+		icon = 29
+		color = { 0.7 0.7 0.7 }
+	}
+	fraticelli = {
+		icon = 30
+		color = { 0.8 0.5 0.35 }
+	}
+	waldensian = {
+		icon = 31
+		color = { 0 0.6 0.7 }
+	}
+	lollard = {
+		icon = 32
+		color = { 0.6 0.3 0.3 }
+	}
+	catholic_heresy = {
+		icon = 32
+		color = { 0.9 0.1 0.1 }
+	}
+	arian = {
+		icon = 51
+		color = { 0.4 0.4 0 }
+	}
+	protestant_heresy = {
+		icon = 32
+		color = { 0.9 0.1 0.1 }
+	}
+	baptist = {
+		icon = 84
+		color = { 0.18 0.55 0.63 }
+	}
+	quaker = {
+		icon = 85
+		color = { 0.59 0.59 0.53 }
+	}
+	methodist = {
+		icon = 86
+		color = { 0.77 0.28 0.24 }
+	}
+	unitarian = {
+		icon = 87
+		color = { 0.87 0.69 0.36 }
+	}
+	pre_schism = {
+		icon = 55
+		color = { 0.7 0.5 0 }
+	}
+	bogomilist = {
+		icon = 34
+		color = { 0.8 0.4 0.8 }
+	}
+	monothelite = {
+		icon = 35
+		color = { 0.7 0.1 0.1 }
+	}
+	iconoclast = {
+		icon = 36
+		color = { 0.5 0.9 0.5 }
+	}
+	paulician = {
+		icon = 37
+		color = { 0.5 0.5 0.8 }
+	}
+	orthodox_heresy = {
+		icon = 35
+		color = { 0.9 0.1 0.1 }
+	}
+	monophysite = {
+		icon = 33
+		color = { 0.6 0.4 0 }
+	}
+	messalian = {
+		icon = 39
+		color = { 0.9 0.4 0.4 }
+	}
+	hussite = {
+		icon = 59
+		color = { 161 139 40 }
+	}
+	adamites = {
+		icon = 39
+		color = { 0.6 0.8 0.6 }
+	}
+}
+
+muslim = {
+	sunni = {
+		icon = 5
+		color = { 0 0.6 0 }
+	}
+	shiite = {
+		icon = 6
+		color = { 0 0.8 0 }
+	}
+	ibadi = {
+		icon = 27
+		color = { 0.1 0.4 0.6 }
+	}
+	druze = {
+		icon = 43
+		color = { 0.7 0.8 0.6 }
+	}
+	zikri = {
+		icon = 40
+		color = { 0.9 0.2 0.2 }
+	}
+	sunni_heresy = {
+		icon = 40
+		color = { 0.9 0.1 0.1 }
+	}
+	hurufi = {
+		icon = 42
+		color = { 0.7 0.7 0.7 }
+	}
+	shiite_heresy = {
+		icon = 40
+		color = { 0.6 0.1 0.1 }
+	}
+	kharijite = {
+		icon = 44
+		color = { 1.0 0.6 0.1 }
+	}
+}
+
+jewish_group = {
+	jewish = {
+		icon = 7
+		color = { 0.3 0.5 0.3 }
+	}
+	samaritan = {
+		icon = 47
+		color = { 0.3 0.5 0.8 }
+	}
+	karaite = {
+		icon = 48
+		color = { 1.0 0.3 0.3 }
+	}
+	jewish_heresy = {
+		icon = 48
+		color = { 1.0 0.3 0.3 }
+	}
+}
+
+zoroastrian_group = {
+	zoroastrian = {
+		icon = 23
+		color = { 0.7 0.2 0.1 }
+	}
+}
+
+yazidi_group = {
+	yazidi = {
+		icon = 41
+		color = { 0.4 0.0 1.0 }
+	}
+}
+
+eastern = {
+	mahayana = {
+		icon = 8
+		color = { 0.8 0.3 0 }
+	}
+	gelugpa = {
+		icon = 9
+		color = { 0 0.3 0.8 }
+	}
+	theravada = {
+		icon = 10
+		color = { 0.8 0 0.8 }
+	}
+	hindu = {
+		icon = 11
+		color = { 0 0.8 0.8 }
+	}
+	shinto = {
+		icon = 12
+		color = { 0.8 0 0 }
+	}
+	sikh = {
+		icon = 13
+		color = { 0.3 0.8 0 }
+	}
+	jain = {
+		icon = 58
+		color = { 0 0.1 0 }
+	}
+	confucian = {
+		icon = 93
+		color = { 0.8 0.8 0 }
+	}
+	tibet_bon = {
+		icon = 56
+		color = { 0.1 0.3 0.85 }
+		pagan = yes
+	}
+	muism = {
+		icon = 57
+		color = { 0.1 0.3 0.85 }
+		pagan = yes
+	}
+	bamar = {
+		icon = 79
+		color = { 0.57 0.26 0.33 }
+		pagan = yes
+	}
+}
+
+pagan = {
+	animist = {
+		icon = 14
+		color = { 0.5 0.0 0.0 }
+		pagan = yes
+	}
+	fetishist = {
+		icon = 94
+		color = { 0.419 0.247 0.627 }
+		pagan = yes
+	}
+	tengri = {
+		icon = 95
+		color = { 0.1 0.3 0.85 }
+		pagan = yes
+	}
+	shamanism = {
+		icon = 25
+		color = { 0.5 0.3 0.3 }
+		pagan = yes
+	}
+	siberian_pagan_reformed = {
+		icon = 63
+		color = { 0.7 0.7 0.9 }
+		pagan = yes
+	}
+	pagan_religion_reformed = {
+		icon = 64
+		color = { 0 0 0 }
+		pagan = yes
+	}
+	scythian_pagan = {
+		icon = 71
+		color = { 0.5 0.19 0.2 }
+		pagan = yes
+	}
+	ritualistic = {
+		icon = 74
+		color = { 0.05 0.21 0.07 }
+		pagan = yes
+	}
+	waaqi = {
+		icon = 80
+		color = { 0.95 0.10 0.35 }
+		pagan = yes
+	}
+}
+
+gnostic_g = {
+	gnostic = {
+		icon = 60
+		color = { 0.5 0.75 0.3 }
+	}
+}
+
+indian = {
+	ajivika = {
+		icon = 78
+		color = { 0.1 0.6 0.0 }
+	}
+}
+
+mena_pagan = {
+	kemetic = {
+		icon = 52
+		color = { 0.4 0.6 0.6 }
+		pagan = yes
+	}
+	arab_pagan = {
+		icon = 53
+		color = { 0.6 0.1 0.2 }
+		pagan = yes
+	}
+	canaanite = {
+		icon = 61
+		color = { 0.1 0.2 0.3 }
+		pagan = yes
+	}
+	mardukism = {
+		icon = 62
+		color = { 0.3 0.2 0.1 }
+		pagan = yes
+	}
+	cybelene = {
+		icon = 66
+		color = { 0.6 0.05 0.3 }
+		pagan = yes
+	}
+	mithraism = {
+		icon = 68
+		color = { 0.82 0 0 }
+	}
+	megalithic = {
+		icon = 73
+		color = { 0.43 0.13 0.07 }
+		pagan = yes
+	}
+	hurrian = {
+		icon = 82
+		color = { 0.45 0.46 0.92 }
+		pagan = yes
+	}
+	hattian = {
+		icon = 83
+		color = { 0.78 0.78 0.78 }
+		pagan = yes
+	}
+}
+
+euro_pagan = {
+	norse_pagan_reformed = {
+		icon = 15
+		color = { 0.75 0.75 0.75 }
+		pagan = yes
+	}
+	baltic_pagan_reformed = {
+		icon = 17
+		color = { 0.75 0.5 0.35 }
+		pagan = yes
+	}
+	finnish_pagan_reformed = {
+		icon = 18
+		color = { 0.65 0.65 0.1 }
+		pagan = yes
+	}
+	slavic_pagan_reformed = {
+		icon = 20
+		color = { 0.85 0.73 0.4 }
+		pagan = yes
+	}
+	hellenic_pagan = {
+		icon = 22
+		color = { 0.6 0.1 0.1 }
+		pagan = yes
+	}
+	druidist = {
+		icon = 54
+		color = { 0.9 0.6 0.9 }
+		pagan = yes
+	}
+	german_pagan = {
+		icon = 65
+		color = { 0.6 0.6 0.6 }
+		pagan = yes
+	}
+	zamolxism = {
+		icon = 67
+		color = { 0.45 0.29 0.15 }
+		pagan = yes
+	}
+	hetanism = {
+		icon = 69
+		color = { 0.33 0.42 0.18 }
+		pagan = yes
+	}
+	iberian_pagan = {
+		icon = 70
+		color = { 0.91 0.71 0.82 }
+		pagan = yes
+	}
+	illyric = {
+		icon = 75
+		color = { 0.15 0.46 0.6 }
+		pagan = yes
+	}
+	marite = {
+		icon = 76
+		color = { 0.62 0.80 0.80 }
+		pagan = yes
+	}
+	nuragic = {
+		icon = 77
+		color = { 0.57 0.60 0.47 }
+		pagan = yes
+	}
+}
+
+red_pagan = {
+	aztec_reformed = {
+		icon = 19
+		color = { 0.95 0.3 0.3 }
+		pagan = yes
+	}
+	inca_reformed = {
+		icon = 24
+		color = { 0.6 0.1 0.1 }
+		pagan = yes
+	}
+	totemism = {
+		icon = 26
+		color = { 0.5 0.45 0.45 }
+		pagan = yes
+	}
+	mayan = {
+		icon = 19
+		color = { 0.95 0.3 0.3 }
+		pagan = yes
+	}
+	nahuatl = {
+		icon = 49
+		color = { 0.4 0.1 0.1 }
+		pagan = yes
+	}
+	inti = {
+		icon = 50
+		color = { 1.0 0.8 0.0 }
+		pagan = yes
+	}
+}
+
+zoroastrian = {
+	manichean = {
+		icon = 45
+		color = { 0.0 0.8 0.7 }
+	}
+	mazdaki = {
+		icon = 46
+		color = { 0.9 0.3 0.3 }
+	}
+	zoroastrian_heresy = {
+		icon = 46
+		color = { 0.9 0.3 0.3 }
+	}
+	zun_pagan_reformed = {
+		icon = 28
+		color = { 1.0 0.8 0.2 }
+		pagan = yes
+	}
+	mithraic = {
+		icon = 81
+		color = { 0.68 0.87 0.18 }
+	}
+}
+
+dummy_g = {
+	dummy_religion = {
+		icon = 72
+		color = { 1 1 1 }
+	}
+}

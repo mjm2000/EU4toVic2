@@ -85,6 +85,7 @@ class Country
 		 const mappers::ProvinceMapper& provinceMapper);
 
 	void setNewCountry() { newCountry = true; }
+	void setCommonCountryFile(const std::filesystem::path& file) { commonCountryFile = file; }
 	void setColonyOverlord(const std::string& colony) { colonyOverlord = colony; }
 	void addRelation(Relation& newRelation);
 	void addPrestige(const double additionalPrestige) { details.prestige += additionalPrestige; }

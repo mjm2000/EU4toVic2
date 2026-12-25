@@ -1,6 +1,8 @@
 #include "FlagUtils.h"
 #include "Log.h"
 #include "targa.h"
+#include <algorithm>
+#include <vector>
 
 bool V2::createColonialFlag(const std::filesystem::path& colonialOverlordPath,
 	 const std::filesystem::path& colonialBasePath,
@@ -168,5 +170,65 @@ bool V2::createCustomFlag(const commonItems::Color& c1,
 		return false;
 	}
 
+	return true;
+}
+
+bool V2::createResizedFlag(const std::filesystem::path& sourcePath, const std::filesystem::path& targetPath)
+{
+	constexpr int width = 93;
+	constexpr int height = 64;
+
+	tga_image source;
+	auto res = tga_read(&source, sourcePath.string().c_str());
+	if (!res && tga_is_colormapped(&source))
+		res = tga_color_unmap(&source);
+	if (res)
+	{
+		Log(LogLevel::Warning) << "Could not read flag " << sourcePath.string() << ": " << tga_error(res);
+		return false;
+	}
+
+	std::vector<uint8_t> pixels(static_cast<size_t>(width) * height * 3);
+	for (auto y = 0; y < height; ++y)
+	{
+		const auto top = y * source.height / height;
+		const auto bottom = std::max(top + 1, (y + 1) * source.height / height);
+		for (auto x = 0; x < width; ++x)
+		{
+			// average of everything that falls into this pixel
+			const auto left = x * source.width / width;
+			const auto right = std::max(left + 1, (x + 1) * source.width / width);
+			auto tb = 0, tg = 0, tr = 0, count = 0;
+			for (auto sy = top; sy < bottom; ++sy)
+				for (auto sx = left; sx < right; ++sx)
+				{
+					uint8_t b = 0, g = 0, r = 0;
+					res = tga_unpack_pixel(tga_find_pixel(&source, sx, sy), source.pixel_depth, &b, &g, &r, nullptr);
+					if (res)
+					{
+						Log(LogLevel::Warning) << "Could not read pixels of flag " << sourcePath.string() << ": " << tga_error(res);
+						tga_free_buffers(&source);
+						return false;
+					}
+					tb += b;
+					tg += g;
+					tr += r;
+					++count;
+				}
+			// Targa is stored bottom row first
+			auto* target = &pixels[(static_cast<size_t>(height - 1 - y) * width + x) * 3];
+			target[0] = static_cast<uint8_t>(tb / count);
+			target[1] = static_cast<uint8_t>(tg / count);
+			target[2] = static_cast<uint8_t>(tr / count);
+		}
+	}
+	tga_free_buffers(&source);
+
+	res = tga_write_bgr(targetPath.string().c_str(), pixels.data(), width, height, 24);
+	if (res)
+	{
+		Log(LogLevel::Warning) << "Could not write flag " << targetPath.string() << ": " << tga_error(res);
+		return false;
+	}
 	return true;
 }

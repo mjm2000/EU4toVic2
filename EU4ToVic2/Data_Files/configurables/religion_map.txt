@@ -153,3 +153,11 @@ link = { v2 = jewish_heresy eu4 = bosporan_faith } #Hypsistarians
 #Other
 link = { v2 = noreligion eu4 = noreligion }
 link = { v2 = dummy_religion eu4 = r_zombie } #Zombie mod
+
+# Divided Colonies - made by tools/make_divided_colonies.py
+link = { v2 = baptist eu4 = baptist }
+link = { v2 = quaker eu4 = quaker }
+link = { v2 = methodist eu4 = methodist }
+link = { v2 = unitarian eu4 = unitarian }
+link = { v2 = mormon eu4 = mormon }
+# end of Divided Colonies

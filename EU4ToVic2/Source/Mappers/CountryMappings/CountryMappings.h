@@ -5,6 +5,7 @@
 #include "Parser.h"
 #include "Titles/TitleMapper.h"
 #include "V2ProvinceRegionsMapper/V2ProvinceRegionsMapper.h"
+#include <set>
 
 namespace EU4
 {
@@ -22,6 +23,7 @@ class CountryMappings: commonItems::parser
 	explicit CountryMappings(std::istream& mainStream, std::istream& titleMapperStream, std::istream& v2RegionsStream, std::istream& colonialTagStream);
 
 	[[nodiscard]] std::optional<std::string> getV2Tag(const std::string& eu4Tag) const;
+	[[nodiscard]] bool isModTag(const std::string& eu4Tag) const { return modTags.contains(eu4Tag); }
 	[[nodiscard]] std::optional<std::string> getTitle(const std::string& countryName) const;
 	[[nodiscard]] const auto& getTitleMapper() const { return *titleMapper; }
 	[[nodiscard]] static bool tagIsAlphaDigitDigit(const std::string& tag);
@@ -33,6 +35,7 @@ class CountryMappings: commonItems::parser
 
   private:
 	void registerKeys();
+	void loadModMappings();
 	void makeOneMapping(const std::shared_ptr<EU4::Country>& country);
 	void mapToTag(const std::string& eu4Tag, const std::string& vic2Tag);
 
@@ -45,6 +48,8 @@ class CountryMappings: commonItems::parser
 	[[nodiscard]] bool tagIsAlreadyAssigned(const std::string& vic2Tag) const;
 
 	std::vector<std::pair<std::string, CountryMapping>> eu4TagToV2TagsRules; // eu4Tag, related_rule
+	std::vector<std::pair<std::string, CountryMapping>> modTagRules;			  // same, for tags a mod has added.
+	std::set<std::string> modTags;															  // tags a mod has added - vanilla rules don't apply to them.
 	std::map<std::string, std::string> eu4TagToV2TagMap;
 	std::map<std::string, std::string> v2TagToEU4TagMap;
 

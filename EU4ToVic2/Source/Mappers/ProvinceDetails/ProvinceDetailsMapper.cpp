@@ -1,4 +1,5 @@
 #include "ProvinceDetailsMapper.h"
+#include "Configuration.h"
 #include "CommonRegexes.h"
 #include "ParserHelpers.h"
 
@@ -35,7 +36,7 @@ void mappers::ProvinceDetailsMapper::registerKeys()
 	});
 	registerKeyword("terrain", [this](const std::string& unused, std::istream& theStream) {
 		const auto& terrainStr = commonItems::singleString(theStream).getString();
-		if (terrainStr != "coral_island")
+		if (terrainStr != "coral_island" || theConfiguration.isGfmEnabled()) // only GFM has these
 			provinceDetails.terrain = terrainStr;
 	});
 	registerKeyword("colonial", [this](const std::string& unused, std::istream& theStream) {

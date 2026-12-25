@@ -56,6 +56,8 @@ l_latin:
  HYBRIDMOD1: "Nihilo mixta (optio basica)"
  HYBRIDMOD2: "HPM (Correctioni Historici Proiectus) mixta"
  HYBRIDMOD2TIP: "fertur in vic2 HPM debet installed in folder mod"
+ HYBRIDMOD3: "GFM (Greater Flavor Mod)"
+ HYBRIDMOD3TIP: "fertur in vic2 GFM debet installed in folder mod"
  MODNAME: "Nomen correctionis (facultativum):"
  MODNAMETIP: "Quaeso, tantum utere litteris Latinis."
  MODNAMETIP2: "Nomen facultativum correctionis versae (nomen predefinitum est idem conditi ludi)"

@@ -10,7 +10,7 @@ mappers::ReligionMapper::ReligionMapper()
 {
 	Log(LogLevel::Info) << "Parsing religion mappings.";
 	registerKeys();
-	parseFile("configurables/religion_map.txt");
+	parseFile(theConfiguration.getConfigurable("religion_map.txt"));
 	clearRegisteredKeywords();
 }
 

@@ -247,6 +247,12 @@ option = {
 			tooltip = HYBRIDMOD2TIP
 			default = false
 		}
+		radioOption = {
+			name = 3
+			displayName = HYBRIDMOD3
+			tooltip = HYBRIDMOD3TIP
+			default = false
+		}
 	}
 }
 option = {

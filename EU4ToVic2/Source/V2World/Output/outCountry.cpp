@@ -1,3 +1,4 @@
+#include "Configuration.h"
 #include "output.h"
 
 std::ostream& V2::operator<<(std::ostream& output, const Country& country)
@@ -12,7 +13,10 @@ std::ostream& V2::operator<<(std::ostream& output, const Country& country)
 		output << "culture = " << culture << "\n";
 	}
 	output << "religion = " << country.details.religion << "\n";
-	output << "government = " << country.details.government << "\n";
+	if (theConfiguration.isGfmEnabled() && country.details.government == "bourgeois_dictatorship") // GFM hasn't got those
+		output << "government = presidential_dictatorship\n";
+	else
+		output << "government = " << country.details.government << "\n";
 	output << "plurality = " << country.details.plurality << "\n";
 	output << "nationalvalue = " << country.details.nationalValue << "\n";
 	output << "literacy = " << country.details.literacy << "\n";
@@ -37,7 +41,13 @@ std::ostream& V2::operator<<(std::ostream& output, const Country& country)
 
 	if (country.reforms)
 	{
-		output << *country.reforms;
+		auto reforms = *country.reforms;
+		const auto& government = country.details.government;
+		// GFM turns dictatorships and theocracies with legal parties into democracies within weeks, announcing each to the whole world.
+		if (theConfiguration.isGfmEnabled() &&
+			 (government == "presidential_dictatorship" || government == "bourgeois_dictatorship" || government == "theocracy"))
+			reforms.outlawParties();
+		output << reforms;
 	}
 	else
 	{
@@ -60,7 +70,7 @@ std::ostream& V2::operator<<(std::ostream& output, const Country& country)
 	output << "	liberal = " << country.details.upperHouseLiberal << "\n";
 	output << "	conservative = " << country.details.upperHouseConservative << "\n";
 	output << "	reactionary = " << country.details.upperHouseReactionary << "\n";
-	output << "	anarcho_liberal = 0\n";
+	output << (theConfiguration.isGfmEnabled() ? "	radical = 0\n" : "	anarcho_liberal = 0\n");
 	output << "	socialist = 0\n";
 	output << "	communist = 0\n";
 	output << "}\n";

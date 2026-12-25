@@ -1,0 +1,2658 @@
+# Country unit colors. FIRST NUMBER IS COAT COLOUR, SECOND IS HAT COLOUR. THIRD I DONT KNOW.
+
+CIR = {
+    color1 = { 70 70 70  }
+    color2 = { 70 70 70  }
+    color3 = { 70 70 70  }
+}
+
+DAG = {
+    color1 = { 70 70 70  }
+    color2 = { 70 70 70  }
+    color3 = { 70 70 70  }
+}
+
+CHY = {
+    color1 = { 70 70 70  }
+    color2 = { 70 70 70  }
+    color3 = { 70 70 70  }
+}
+
+OSS = {
+    color1 = { 70 70 70  }
+    color2 = { 70 70 70  }
+    color3 = { 70 70 70  }
+}
+
+# Sweden
+SWE = {
+    color1 = { 20 36 52  }
+    color2 = { 20 36 52  }
+    color3 = { 193 26 14  }
+}
+
+# Denmark FIXED (dark-blue coats, blue trousers and hats)
+DEN = {
+	color1 = { 0 0 0 }
+	color2 = { 125 177 217 }
+	color3 = { 137 183 124 }
+}
+
+
+# Finland
+FIN = {
+    color1 = { 30 30 30  }
+    color2 = { 255 255 255  }
+    color3 = { 112 150 105  }
+}
+
+# Norway
+NOR = {
+    color1 = { 0 0 0  }
+    color2 = { 0 0 0  }
+    color3 = { 104 137 140  }
+}
+
+# Albania
+ALB = {
+    color1 = { 181 72 106  }
+    color2 = { 161 126 128  }
+    color3 = { 131 101 85  }
+}
+
+# Awadh FIXED
+AWA = {
+    color1 = { 215 59 53  }
+    color2 = { 255 216 85  }
+    color3 = { 117 127 174  }
+}
+
+# Belgium FIXED
+BEL     = {
+    color1 = { 244 56 49  }
+    color2 = { 248 199 67  }
+    color3 = { 107 170 77  }
+}
+
+
+# Bosnia
+BOS = {
+    color1 = { 240 167 130  }
+    color2 = { 126 203 120  }
+    color3 = { 107 170 77  }
+}
+
+
+# Bulgaria
+BUL = {
+    color1 = { 0 45 4  }
+    color2 = { 0 45 4  }
+    color3 = { 83 149 105  }
+}
+
+# Croatia
+CRO = {
+    color1 = { 174 227 95  }
+    color2 = { 129 177 125  }
+    color3 = { 166 189 199  }
+}
+
+# Cyprus
+CYP = {
+    color1 = { 78 75 39  }
+    color2 = { 236 159 89  }
+    color3 = { 80 79 88  }
+}
+
+# Frankfurt FIXED
+FRM = {
+    color1 = { 244 56 49  }
+    color2 = { 100 100 100  }
+    color3 = { 80 79 88  }
+}
+
+# Greece FIXED
+GRE = {
+    color1 = { 61 85 132  }
+    color2 = { 61 85 132  }
+    color3 = { 197 92 106  }
+}
+
+# Moldavia FIXED
+MOL = {
+    color1 = { 59 96 206  }
+    color2 = { 255 255 255  }
+    color3 = { 187 79 86  }
+}
+
+# Montenegro FIXED
+MON = {
+    color1 = { 109 130 152  }
+    color2 = { 79 100 122  }
+    color3 = { 184 193 89  }
+}
+
+# Serbia FIXED
+SER = {
+    color1 = { 119 73 50  }
+    color2 = { 109 130 152  }
+    color3 = { 10 255 10  }
+}
+
+# Wallachia FIXED
+WAL = {
+    color1 = { 0 47 98  }
+    color2 = { 0 47 98  }
+    color3 = { 187 79 86  }
+}
+
+# Romania
+ROM = {
+    color1 = { 0 47 98  }
+    color2 = { 166 159 177  }
+    color3 = { 187 79 86  }
+}
+
+# Hungary
+HUN = {
+    color1 = { 19 21 60  }
+	color2 = { 93 135 159  }
+    color3 = { 187 79 86  }
+}
+
+# The Ottomans
+TUR = {
+    color1 = { 135 123 85  }
+    color2 = { 135 123 85  }
+    color3 = { 135 123 85  }
+}
+
+
+# United Kingdom
+ENG = {
+    color1 = { 193 26 14  }
+    color2 = { 99 137 153  }
+    color3 = { 83 149 105  }
+}
+
+# Ireland
+IRE = {
+    color1 = { 112 150 105  }
+    color2 = { 112 150 105  }
+    color3 = { 117 127 174  }
+}
+
+# Ionian Islands FIXED
+ION = {
+    color1 = { 69 80 169  }
+    color2 = { 248 199 67  }
+    color3 = { 131 101 85  }
+}
+
+# Scotland
+SCO = {
+    color1 = { 199 175 12  }
+    color2 = { 202 112 85  }
+    color3 = { 104 137 140  }
+}
+
+# Brazil
+#BRZ = {
+#    color1 = { 8 61 26  }
+#    color2 = { 2 2 2  }
+#    color3 = { 8 61 26  }
+#}
+BRZ = {
+    color1 = { 51 70 143  }
+    color2 = { 255 255 255  }
+    color3 = { 8 61 26  }
+}
+
+# Bolivia
+BOL = {
+    color1 = { 66 133 63  }
+    color2 = { 151 41 43  }
+    color3 = { 183 176 194  }
+}
+
+# Canada
+CAN = {
+    color1 = { 94 117 55  }
+    color2 = { 255 87 127  }
+    color3 = { 99 137 153  }
+}
+
+# Chile
+CHL = {
+    color1 = { 143 42 39  }
+    color2 = { 66 66 121  }
+    color3 = { 80 79 88  }
+}
+
+# Paraguay
+PRG = {
+    color1 = { 146 58 35  }
+    color2 = { 66 66 121  }
+    color3 = { 80 79 88  }
+}
+
+
+# Argentina
+
+ARG = {
+    color1 = { 36 89 153  }
+    color2 = { 87 89 153  }
+    color3 = { 121 162 109  }
+}
+
+ARC = {
+    color1 = { 36 89 153  }
+    color2 = { 36 89 153  }
+    color3 = { 121 162 109  }
+}
+
+LPL = {
+    color1 = { 36 89 153  }
+    color2 = { 36 89 153  }
+    color3 = { 121 162 109  }
+}
+
+#ARG = {
+ #   color1 = { 112 145 181  }
+  #  color2 = { 255 255 255  }
+   # color3 = { 80 79 88  }
+#}
+
+#ARC = {
+ #   color1 = { 193 26 14  }
+  #  color2 = { 255 255 255  }
+   # color3 = { 83 149 105  }
+#}
+
+# Uruguay
+URU = {
+    color1 = { 68 79 141  }
+    color2 = { 167 157 94  }
+    color3 = { 80 79 88  }
+}
+
+# Venezuela
+VNZ = {
+    color1 = { 162 145 29  }
+    color2 = { 66 66 121  }
+    color3 = { 197 92 106  }
+}
+
+# Ecuador
+ECU = {
+    color1 = { 97 144 157  }
+    color2 = { 255 255 255  }
+    color3 = { 197 92 106  }
+}
+
+# Colombia
+CLM = {
+    color1 = { 143 42 39  }
+    color2 = { 162 145 29  }
+    color3 = { 197 92 106  }
+}
+
+# Mexico
+MEX = {
+    color1 = { 2 56 98  }
+    color2 = { 23 46 69  }
+    color3 = { 69 157 208  }
+}
+
+# Mewar
+MEW = {
+    color1 = { 157 85 255  }
+    color2 = { 255 216 85  }
+    color3 = { 69 157 208  }
+}
+
+# Peru
+PEU = {
+    color1 = { 124 140 162  }
+    color2 = { 144 52 53  }
+    color3 = { 184 193 89  }
+}
+
+# Quebec
+QUE = {
+    color1 = { 194 140 86  }
+    color2 = { 219 124 139  }
+    color3 = { 17 16 203  }
+}
+
+# USA
+USA = {
+    color1 = { 69 157 208  }
+    color2 = { 124 140 162  }
+    color3 = { 137 183 124  }
+}
+
+# Lithuania
+LIT = {
+    color1 = { 154 69 116  }
+    color2 = { 255 255 255  }
+    color3 = { 210 106 47  }
+}
+
+# Liberia
+LIB = {
+    color1 = { 36 84 245  }
+    color2 = { 255 255 255  }
+    color3 = { 210 106 47  }
+}
+
+# Poland
+POL = {
+    color1 = { 197 92 106  }
+    color2 = { 69 157 208  }
+    color3 = { 187 79 86  }
+}
+
+# Prussia
+PRU = {
+    color1 = { 80 79 88  }
+    color2 = { 154 69 116  }
+    color3 = { 255 255 255  }
+}
+
+# France
+
+# France should have blue primary and red secondary
+FRA = {
+    color1 = { 0 0 60  }
+    color2 = { 115 0 0  }
+    color3 = { 121 162 109  }
+}
+
+# The Bourbons should have blue primary and white secondary
+BOR = {
+    color1 = { 0 0 60  }
+    color2 = { 255 255 255  }
+    color3 = { 121 162 109  }
+}
+
+# Anhalt FIXED
+ANH = {
+    color1 = { 134 224 126  }
+    color2 = { 244 56 49  }
+    color3 = { 134 166 117  }
+}
+
+#  Baden FIXED
+BAD = {
+    color1 = { 52 95 102  }
+    color2 = { 47 90 97  }
+    color3 = { 119 151 122  }
+}
+
+# Bavaria FIXED
+BAV = {
+    color1 = { 122 182 242  }
+    color2 = { 255 255 255  }
+    color3 = { 187 79 86  }
+}
+
+# Braunschweig FIXED
+BRA = {
+    color1 = { 47 51 55  }
+    color2 = { 63 70 73  }
+    color3 = { 210 106 47  }
+}
+
+# Bremen FIXED
+BRE = {
+    color1 = { 111 108 93  }
+    color2 = { 255 255 255  }
+    color3 = { 137 183 124  }
+}
+
+# Germany
+GER = {
+    color1 = { 255 255 255  }
+    color2 = { 80 79 88  }
+    color3 = { 17 16 203  }
+}
+
+# Austria
+AUS = {
+    color1 = { 170 43 21  }
+    color2 = { 99 137 153  }
+    color3 = { 17 16 203  }
+}
+
+# Hamburg FIXED
+HAM = {
+    color1 = { 59 90 134  }
+    color2 = { 255 255 255  }
+    color3 = { 69 157 208  }
+}
+
+# Hannover FIXED
+HAN = {
+    color1 = { 248 199 67  }
+    color2 = { 255 255 255  }
+    color3 = { 154 69 116  }
+}
+
+# Hesse-Darmstadt FIXED
+HES = {
+    color1 = { 101 115 152  }
+    color2 = { 101 115 152  }
+    color3 = { 195 149 155  }
+}
+
+# Hesse-Kassel FIXED
+HEK = {
+    color1 = { 10 53 60  }
+    color2 = { 255 255 255  }
+    color3 = { 195 149 155  }
+}
+
+# Mecklenburg FIXED
+MEC = {
+    color1 = { 29 69 130  }
+    color2 = { 97 114 121  }
+    color3 = { 112 150 105  }
+}
+
+# Mecklenburg-Strelitz
+MST = {
+    color1 = { 54 59 101  }
+    color2 = { 155 142 145  }
+    color3 = { 112 150 105  }
+}
+
+
+# Reuss
+REU = {
+    color1 = { 255 255 255  }
+    color2 = { 127 193 220  }
+    color3 = { 112 150 105  }
+}
+
+# Saxe-Meiningen FIXED
+MEI = {
+    color1 = { 54 94 68  }
+    color2 = { 131 120 100  }
+    color3 = { 112 150 105  }
+}
+
+# Oldenburg FIXED
+OLD = {
+    color1 = { 27 67 128  }
+    color2 = { 168 184 200  }
+    color3 = { 104 137 140  }
+}
+
+# Saxony FIXED
+SAX = {
+    color1 = { 61 118 151  }
+    color2 = { 164 148 115  }
+    color3 = { 117 127 174  }
+}
+
+# Saxe-Weimar FIXED
+WEI = {
+    color1 = { 34 96 49  }
+    color2 = { 144 142 149  }
+    color3 = { 117 127 174  }
+}
+
+# Saxe-Coburg-Gotha FIXED
+COB = {
+    color1 = { 47 98 57  }
+    color2 = { 120 205 246  }
+    color3 = { 117 127 174  }
+}
+
+# Switzerland FIXED
+SWI = {
+    color1 = { 2 54 130  }
+    color2 = { 2 54 130  }
+    color3 = { 107 170 77  }
+}
+
+# Wurttemberg
+WUR = {
+    color1 = { 25 38 73  }
+    color2 = { 25 38 73  }
+    color3 = { 119 151 122  }
+}
+
+# Catalonia
+CAT = {
+    color1 = { 213 132 76  }
+    color2 = { 183 176 194  }
+    color3 = { 137 183 124  }
+}
+
+# Nassau FIXED
+NAS = {
+    color1 = { 49 95 46  }
+    color2 = { 255 255 255  }
+    color3 = { 17 16 203  }
+}
+
+# Portugal FIXED
+POR = {
+
+    color1 = { 103 123 204  }
+    color2 = { 103 123 204  }
+    color3 = { 69 157 208  }
+}
+
+# Spain FIXED
+SPA = {
+    color1 = { 0 47 98  }
+    color2 = { 201 35 42  }
+    color3 = { 121 162 109  }
+}
+SPC = {
+    color1 = { 0 47 98  }
+    color2 = { 201 35 42  }
+    color3 = { 121 162 109  }
+}
+
+# Italy
+ITA = {
+    color1 = { 0 10 50  }
+    color2 = { 88 115 182  }
+    color3 = { 104 137 140  }
+}
+
+# Manhattan Commune
+#MAN = {
+#    color1 = { 191 83 101  }
+#    color2 = { 126 203 120  }
+#    color3 = { 99 137 153  }
+#}
+
+# Modena
+MOD = {
+    color1 = { 59 96 206  }
+    color2 = { 255 255 255  }
+    color3 = { 193 26 14  }
+}
+
+# Lucca
+LUC = {
+    color1 = { 59 96 206  }
+    color2 = { 154 178 182  }
+    color3 = { 193 26 14  }
+}
+
+# The Papal State FIXED
+PAP = {
+	color1 = { 166 2 26  }
+    color2 = { 20 36 52  }
+    color3 = { 131 101 85  }
+}
+
+# Parma FIXED
+PAR = {
+    color1 = { 134 155 204  }
+    color2 = { 134 155 204  }
+    color3 = { 112 150 105  }
+}
+
+# Sardinia FIXED
+SAR = {
+    color1 = { 0 10 50  }
+    color2 = { 88 115 182  }
+    color3 = { 104 137 140  }
+}
+
+# Two Sicilies
+SIC = {
+    color1 = { 81 96 135  }
+    color2 = { 166 2 26  }
+    color3 = { 131 101 85  }
+}
+
+# Siebenbürgen
+SIE = {
+    color1 = { 75 111 205  }
+    color2 = { 124 140 162  }
+    color3 = { 117 127 174  }
+}
+
+# Tuscany FIXED
+TUS = {
+    color1 = { 30 30 30  }
+    color2 = { 189 189 189  }
+    color3 = { 107 170 77  }
+}
+
+# Venice
+VEN = {
+    color1 = { 54 167 156  }
+    color2 = { 69 157 208  }
+    color3 = { 166 189 199  }
+}
+
+# Flanders
+FLA = {
+    color1 = { 43 141 172  }
+    color2 = { 195 149 155  }
+    color3 = { 134 166 117  }
+}
+
+# Haiti
+HAI = {
+	color1 = { 88 115 182  }
+    color2 = { 0 10 50  }
+    color3 = { 187 79 86  }
+}
+
+# Dominican Republic
+DOM = {
+	color1 = { 60 60 100  }
+    color2 = { 82 6 20  }
+    color3 = { 82 6 20  }
+}
+
+# Schleswig-Holstein
+SWH = {
+    color1 = { 226 131 83  }
+    color2 = { 131 147 150  }
+    color3 = { 122 179 97  }
+}
+
+# Holstein FIXED
+HOL = {
+    color1 = { 69 80 169  }
+    color2 = { 244 56 49  }
+    color3 = { 122 179 97  }
+}
+
+# Lippe-Detmold FIXED
+LIP = {
+    color1 = { 54 64 48  }
+    color2 = { 183 166 144  }
+    color3 = { 255 255 255  }
+}
+
+# Luxembourg FIXED
+LUX = {
+    color1 = { 55 72 107 }
+    color2 = { 121 125 135  }
+    color3 = { 132 11 11  }
+}
+
+# Lubeck FIXED
+LUB = {
+    color1 = { 0 63 29  }
+    color2 = { 96 106 108  }
+    color3 = { 195 149 155  }
+}
+
+# Netherlands FIXED
+NET = {
+    color1 = { 25 24 49  }
+    color2 = { 95 111 134  }
+    color3 = { 255 255 255  }
+}
+
+# Aldjazair
+ALD = {
+    color1 = { 55 100 195  }
+    color2 = { 123 16 21  }
+    color3 = { 17 16 203  }
+}
+
+
+
+# Armenia
+ARM = {
+    color1 = { 128 170 63  }
+    color2 = { 166 72 57  }
+    color3 = { 17 16 203  }
+}
+
+# Australia
+AST = {
+    color1 = { 26 27 154  }
+    color2 = { 161 126 128  }
+    color3 = { 69 157 208  }
+}
+
+# Crimea
+CRI = {
+    color1 = { 59 158 125  }
+    color2 = { 152 85 92  }
+    color3 = { 193 26 14  }
+}
+
+# Georgia
+GEO = {
+    color1 = { 36 132 247  }
+    color2 = { 126 203 120  }
+    color3 = { 48 164 51  }
+}
+
+# Russia
+RUS = {
+    color1 = { 65 90 69  }
+    color2 = { 255 255 255  }
+    color3 = { 107 170 77  }
+}
+
+# Ukraine
+UKR = {
+    color1 = { 213 6 99  }
+    color2 = { 14 42 74  }
+    color3 = { 134 166 117  }
+}
+
+#Belarus
+BYE = {
+    color1 = { 120 10 10  }
+    color2 = { 255 255 255  }
+    color3 = { 107 170 77  }
+}
+
+# Yemen
+YEM = {
+    color1 = { 213 155 81  }
+    color2 = { 80 79 88  }
+    color3 = { 122 179 97  }
+}
+
+# Oman
+OMA = {
+    color1 = { 78 55 50  }
+    color2 = { 35 55 45  }
+    color3 = { 78 55 50  }
+}
+
+# Hedjaz
+HDJ = {
+    color1 = { 83 167 56  }
+    color2 = { 123 16 21  }
+    color3 = { 69 157 208  }
+}
+
+# Krakow FIXED
+KRA = {
+    color1 = { 255 255 255  }
+    color2 = { 128 146 202  }
+    color3 = { 255 255 255  }
+}
+
+# Burma FIXED
+BUR = {
+    color1 = { 255 255 255  }
+    color2 = { 193 224 126  }
+    color3 = { 112 150 105  }
+}
+
+# Morocco FIXED
+MOR = {
+    color1 = { 179 54 57  }
+    color2 = { 123 16 21  }
+    color3 = { 48 164 51  }
+}
+
+# Egypt FIXED
+EGY = {
+    color1 = { 179 54 57  }
+    color2 = { 123 16 21  }
+    color3 = { 48 164 51  }
+}
+
+# Transvaal FIXED
+TRN = {
+    color1 = { 65 60 51  }
+    color2 = { 50 42 36  }
+    color3 = { 65 60 51  }
+}
+
+# Nieuwe Republiek FIXED
+NRB = {
+    color1 = { 65 60 51  }
+    color2 = { 50 42 36  }
+    color3 = { 65 60 51  }
+}
+
+# Griqua FIXED
+ZOU = {
+    color1 = { 65 60 51  }
+    color2 = { 50 42 36  }
+    color3 = { 65 60 51  }
+}
+
+# Tripoli FIXED
+TRI = {
+    color1 = { 87 146 87  }
+    color2 = { 123 16 21  }
+    color3 = { 112 150 105  }
+}
+
+# Tunisia FIXED
+TUN = {
+    color1 = { 179 54 57  }
+    color2 = { 69 80 169  }
+    color3 = { 121 162 109  }
+}
+
+# Sokoto FIXED
+SOK = {
+    color1 = { 49 244 76  }
+    color2 = { 94 117 55  }
+    color3 = { 112 150 105  }
+}
+
+# Oranje
+ORA = {
+    color1 = { 65 60 51  }
+    color2 = { 50 42 36  }
+    color3 = { 65 60 51  }
+}
+
+# Madagascar FIXED
+MAD = {
+    color1 = { 158 67 63  }
+    color2 = { 137 188 188  }
+    color3 = { 121 162 109  }
+}
+
+# Khiva
+KHI = {
+    color1 = { 121 159 109  }
+    color2 = { 101 102 163  }
+    color3 = { 199 175 12  }
+}
+
+# Kokand
+KOK = {
+    color1 = { 98 140 84  }
+    color2 = { 219 124 139  }
+    color3 = { 117 127 174  }
+}
+
+# Persia
+PER = {
+    color1 = { 30 144 255  }
+    color2 = { 255 255 0  }
+    color3 = { 205 51 51  }
+}
+
+# Cherokee (Indian Territory/Indian Confederation)
+CHE = {
+    color1 = { 255 0 0 }
+    color2 = { 255 255 255  }
+    color3 = { 0 0 0  }
+}
+
+# Siam FIXED
+SIA = {
+    color1 = { 244 56 49  }
+    color2 = { 255 255 255  }
+    color3 = { 166 189 199  }
+}
+
+# Ethiopia FIXED
+ETH = {
+    color1 = { 255 246 82  }
+    color2 = { 39 108 140  }
+    color3 = { 121 162 109  }
+}
+
+# Zanzibar FIXED
+MZR = {
+    color1 = { 255 255 255  }
+    color2 = { 152 85 92  }
+    color3 = { 187 79 86  }
+}
+
+# Atjeh FIXED
+ATJ = {
+    color1 = { 255 255 255  }
+    color2 = { 244 56 49  }
+    color3 = { 80 79 88  }
+}
+
+# Bali FIXED
+BAL = {
+    color1 = { 69 80 169  }
+    color2 = { 255 255 255  }
+    color3 = { 193 26 14  }
+}
+
+# Brunei FIXED
+BRU = {
+    color1 = { 248 199 67  }
+    color2 = { 255 255 255  }
+    color3 = { 112 150 105  }
+}
+
+# Cambodia FIXED
+CAM = {
+    color1 = { 244 56 49  }
+    color2 = { 69 80 169  }
+    color3 = { 121 162 109  }
+}
+
+# Dai nam FIXED
+DAI = {
+    color1 = { 248 199 67  }
+    color2 = { 122 182 242 }
+    color3 = { 131 101 85  }
+}
+
+# Japan
+JAP = {
+    color1 = { 64 96 137 }
+    color2 = { 209 0 0  }
+    color3 = { 219 192 50  }
+}
+
+#TKG = {
+#    color1 = { 64 96 137 }
+#    color2 = { 64 96 137  }
+#    color3 = { 219 192 50  }
+#}
+
+SAT = {
+    color1 = { 64 96 137 }
+    color2 = { 64 96 137  }
+    color3 = { 219 192 50  }
+}
+
+TOS = {
+    color1 = { 64 96 137 }
+    color2 = { 209 0 0  }
+    color3 = { 219 192 50  }
+}
+
+CHO = {
+    color1 = { 64 96 137 }
+    color2 = { 194 103 47  }
+    color3 = { 219 192 50  }
+}
+
+KAG = {
+    color1 = { 64 96 137 }
+    color2 = { 214 183 67  }
+    color3 = { 219 192 50  }
+}
+
+YZW = {
+    color1 = { 64 96 137 }
+    color2 = { 214 143 47  }
+    color3 = { 219 192 50  }
+}
+
+SEN = {
+    color1 = { 64 96 137 }
+    color2 = { 154 123 47  }
+    color3 = { 219 192 50  }
+}
+
+EZO = {
+    color1 = { 64 96 137 }
+    color2 = { 154 123 47  }
+    color3 = { 219 192 50  }
+}
+
+SOC = {
+    color1 = { 64 96 137 }
+    color2 = { 151 125 73  }
+    color3 = { 219 192 50  }
+}
+
+#Johore FIXED
+JOH = {
+    color1 = { 69 80 169  }
+    color2 = { 244 56 49  }
+    color3 = { 107 170 77  }
+}
+
+# Korea
+KOR = {
+    color1= { 244 56 49  }
+    color2= { 255 193 70  }
+    color3= { 219 192 50  }
+}
+
+# LuangPrabang FIXED
+LUA = {
+    color1 = { 244 56 49  }
+    color2 = { 248 199 67  }
+    color3 = { 48 164 51  }
+}
+
+# Panjab
+PNJ = {
+    color1 = { 193 26 14  }
+    color2 = { 193 26 14  }
+    color3 = { 83 149 105  }
+}
+
+# Tibet FIXED
+TIB = {
+    color1 = { 255 255 255  }
+    color2 = { 248 199 67  }
+    color3 = { 122 179 97  }
+}
+
+# Bastar FIXED (not confirmed)
+BAS = {
+    color1 = { 103 123 204  }
+    color2 = { 255 255 255  }
+    color3 = { 195 149 155  }
+}
+
+# Beroda FIXED
+BER = {
+    color1 = { 215 93 53  }
+    color2 = { 255 255 255  }
+    color3 = { 80 79 88  }
+}
+
+# Bhopal FIXED (not confirmed)
+BHO = {
+    color1 = { 78 150 91  }
+    color2 = { 255 255 255  }
+    color3 = { 99 137 153  }
+}
+
+#  Bikaner FIXED
+BIK = {
+    color1 = { 229 165 69  }
+    color2 = { 202 0 0  }
+    color3 = { 99 137 153  }
+}
+
+# Bhutan
+BHU = {
+    color1 = { 93 180 76  }
+    color2 = { 107 94 169  }
+    color3 = { 183 176 194  }
+}
+
+# Bundelkhand FIXED
+BUN = {
+    color1 = { 255 216 85  }
+    color2 = { 255 255 255  }
+    color3 = { 48 164 51  }
+}
+
+# Gwailor FIXED
+GWA = {
+    color1 = { 255 216 85  }
+    color2 = { 202 0 0  }
+    color3 = { 121 162 109  }
+}
+
+# Hyderabad FIXED
+HYD = {
+    color1 = { 251 159 86  }
+    color2 = { 78 150 91  }
+    color3 = { 131 101 85  }
+}
+
+# Kashmir
+KAS = {
+    color1 = { 63 150 30  }
+    color2 = { 101 102 163  }
+    color3 = { 83 149 105  }
+}
+
+# Mughalistan
+MUG = {
+    color1 = { 154 133 153  }
+    color2 = { 197 92 106  }
+    color3 = { 137 183 124  }
+}
+
+# Mysore FIXED
+MYS = {
+    color1 = { 244 56 49  }
+    color2 = { 110 70 60  }
+    color3 = { 69 157 208  }
+}
+
+# Nepal FIXED
+NEP = {
+    color1 = { 255 255 255  }
+    color2 = { 255 255 255  }
+    color3 = { 69 157 208  }
+}
+
+# Nagpur
+NAG = {
+    color1 = { 215 93 53  }
+    color2 = { 100 100 100  }
+    color3 = { 69 157 208  }
+}
+
+# Nejd
+NEJ = {
+    color1 = { 87 146 87  }
+    color2 = { 0 0 0  }
+    color3 = { 69 157 208  }
+}
+
+# Orissa FIXED
+ORI = {
+    color1 = { 255 255 255  }
+    color2 = { 210 106 47  }
+    color3 = { 154 69 116  }
+}
+
+# Sind FIXED
+SIN = {
+    color1 = { 72 119 80  }
+    color2 = { 255 255 255  }
+    color3 = { 99 137 153  }
+}
+
+# Indore FIXED
+IND = {
+    color1 = { 244 56 49  }
+    color2 = { 255 255 255  }
+    color3 = { 99 137 153  }
+}
+
+# Jaipur FIXED
+JAI = {
+    color1 = { 255 216 85  }
+    color2 = { 69 80 169  }
+    color3 = { 99 137 153  }
+}
+
+# Jaisalmer FIXED
+JAS = {
+    color1 = { 244 56 49  }
+    color2 = { 157 85 255  }
+    color3 = { 99 137 153  }
+}
+
+# Jodhpur FIXED
+JOD = {
+    color1 = { 244 56 49  }
+    color2 = { 87 187 128  }
+    color3 = { 99 137 153  }
+}
+
+# Kalat FIXED
+KAL = {
+    color1 = { 90 164 107  }
+    color2 = { 244 56 49  }
+    color3 = { 99 137 153  }
+}
+
+# Kutch FIXED
+KUT = {
+    color1 = { 244 56 49  }
+    color2 = { 255 255 255  }
+    color3 = { 69 157 208  }
+}
+
+# Makran
+MAK = {
+    color1 = { 90 164 107  }
+    color2 = { 69 80 169  }
+    color3 = { 99 137 153  }
+}
+
+# Travanacore FIXED
+TRA = {
+    color1 = { 215 59 53  }
+    color2 = { 122 182 242 }
+    color3 = { 255 255 255  }
+}
+
+# Kingdom of Boina
+BOI = {
+	color1 = { 33 49 78 }
+    color2 = { 121 181 249 }
+    color3 = { 254 255 251 }
+}
+
+# Kingdom of Antankarana
+AKR = {
+	color1 = { 40 40 40 }
+    color2 = { 121 181 249 }
+    color3 = { 254 255 251 }
+}
+
+# Scandinavia
+SCA = {
+	color1 = { 81  86  255 }
+    color2 = { 121 181 249 }
+    color3 = { 254 255 251 }
+}
+
+# Hawaii
+HAW = {
+	color1 = { 20 36 52 }
+    color2 = { 255 255 255 }
+    color3 = { 254 255 251 }
+}
+
+# Slovakia
+SLV = {
+    color1 = { 61 126 232 }
+    color2 = { 255 255 255 }
+    color3 = { 193 26 14  }
+}
+
+#Bohemia
+BOH = {
+    color1 = { 22 46 84 }
+    color2 = { 255 255 255 }
+    color3 = { 193 26 14  }
+}
+
+#Czechoslovakia
+CZH = {
+    color1 = { 63 85 119 }
+    color2 = { 63 85 119 }
+    color3 = { 193 26 14  }
+}
+
+#Texas
+TEX = {
+    color1 = { 110 100 90 }
+    color2 = { 110 100 90 }
+    color3 = { 0 0 0 }
+}
+
+TRE = {
+    color1 = { 40 164 157 }
+    color2 = { 161 126 128 }
+    color3 = { 80 79 88 }
+}
+
+ZAN = {
+    color1 = { 255 255 255 }
+    color2 = { 152 85 92 }
+    color3 = { 187 79 86 }
+}
+
+PAN = {
+    color1 = { 229 165 69 }
+    color2 = { 100 100 100 }
+    color3 = { 166 189 199 }
+}
+
+AAA = {
+    color1 = { 0 0 0 }
+    color2 = { 0 0 0 }
+    color3 = { 0 0 0 }
+}
+
+AAC = {
+    color1 = { 247 206 12 }
+    color2 = { 50 50 50 }
+    color3 = { 193 26 14 }
+}
+
+ABO = {
+    color1 = { 0 0 0 }
+    color2 = { 128 0 0 }
+    color3 = { 0 0 0 }
+}
+
+ACH = {
+    color1 = { 128 0 128 }
+    color2 = { 255 255 0 }
+    color3 = { 128 0 128 }
+}
+
+ADU = {
+    color1 = { 0 128 0 }
+    color2 = { 255 255 255 }
+    color3 = { 0 128 0 }
+}
+
+AES = {
+    color1 = { 255 0 0 }
+    color2 = { 255 255 0 }
+    color3 = { 255 0 0 }
+}
+
+AGU = {
+    color1 = { 0 255 255 }
+    color2 = { 255 255 255 }
+    color3 = { 0 255 255 }
+}
+
+AIN = {
+    color1 = { 0 128 128 }
+    color2 = { 255 255 255 }
+    color3 = { 0 128 128 }
+}
+
+AKH = {
+    color1 = { 26 27 154 }
+    color2 = { 161 126 128 }
+    color3 = { 69 157 208 }
+}
+
+AKK = {
+    color1 = { 4 144 178 }
+    color2 = { 107 94 169 }
+    color3 = { 195 149 155 }
+}
+
+ALE = {
+    color1 = { 0 0 255 }
+    color2 = { 255 0 0 }
+    color3 = { 0 0 255 }
+}
+
+ALI = {
+    color1 = { 0 255 0 }
+    color2 = { 0 0 0 }
+    color3 = { 0 255 0 }
+}
+
+ISL = {
+    color1 = { 0 128 0 }
+    color2 = { 0 0 0 }
+    color3 = { 0 128 0 }
+}
+
+QZA = {
+    color1 = { 255 255 0 }
+    color2 = { 255 0 0 }
+    color3 = { 255 255 0 }
+}
+
+ALW = {
+    color1 = { 0 128 0 }
+    color2 = { 0 128 0 }
+    color3 = { 0 128 0 }
+}
+
+AMG = {
+    color1 = { 252 233 58 }
+    color2 = { 183 176 194 }
+    color3 = { 119 151 122 }
+}
+
+ANN = {
+    color1 = { 186 14 92 }
+    color2 = { 101 102 163 }
+    color3 = { 195 149 155 }
+}
+
+ANS = {
+    color1 = { 120 77 119 }
+    color2 = { 144 52 53 }
+    color3 = { 135 104 85 }
+}
+
+AOM = {
+    color1 = { 0 128 128 }
+    color2 = { 0 128 128 }
+    color3 = { 0 128 128 }
+}
+
+AOT = {
+    color1 = { 0 0 0 }
+    color2 = { 128 0 0 }
+    color3 = { 0 0 0 }
+}
+
+AQU = {
+    color1 = { 0 0 255 }
+    color2 = { 255 255 0 }
+    color3 = { 0 0 255 }
+}
+
+ARK = {
+    color1 = { 212 211 151 }
+    color2 = { 144 52 53 }
+    color3 = { 197 92 106 }
+}
+
+ARN = {
+    color1 = { 166 68 72 }
+    color2 = { 80 79 88 }
+    color3 = { 122 179 97 }
+}
+
+QZB = {
+    color1 = { 255 0 0 }
+    color2 = { 0 0 0 }
+    color3 = { 255 0 0 }
+}
+
+ATH = {
+    color1 = { 45 84 173 }
+    color2 = { 255 255 255 }
+    color3 = { 255 255 255 }
+}
+
+ATR = {
+    color1 = { 0 255 255 }
+    color2 = { 255 255 0 }
+    color3 = { 0 255 255 }
+}
+
+AUG = {
+    color1 = { 255 0 0 }
+    color2 = { 0 128 128 }
+    color3 = { 255 0 0 }
+}
+
+AUV = {
+    color1 = { 81 122 125 }
+    color2 = { 136 157 23 }
+    color3 = { 135 104 85 }
+}
+
+AVI = {
+    color1 = { 105 106 182 }
+    color2 = { 39 108 140 }
+    color3 = { 134 166 117 }
+}
+
+AYD = {
+    color1 = { 150 0 0 }
+    color2 = { 255 255 255 }
+    color3 = { 99 137 153 }
+}
+
+AZT = {
+    color1 = { 48 149 21 }
+    color2 = { 195 149 155 }
+    color3 = { 131 101 85 }
+}
+
+BAR = {
+    color1 = { 168 40 110 }
+    color2 = { 255 255 255 }
+    color3 = { 100 30 154 }
+}
+
+BHM = {
+    color1 = { 255 0 0 }
+    color2 = { 255 0 0 }
+    color3 = { 255 0 0 }
+}
+
+BIA = {
+    color1 = { 255 0 0 }
+    color2 = { 0 0 0 }
+    color3 = { 255 0 0 }
+}
+
+BIJ = {
+    color1 = { 40 50 66 }
+    color2 = { 202 112 85 }
+    color3 = { 193 26 14 }
+}
+
+BNT = {
+    color1 = { 130 25 74 }
+    color2 = { 194 140 86 }
+    color3 = { 48 164 51 }
+}
+
+BOU = {
+    color1 = { 120 148 140 }
+    color2 = { 107 94 169 }
+    color3 = { 166 189 199 }
+}
+
+BRB = {
+    color1 = { 118 193 153 }
+    color2 = { 154 69 116 }
+    color3 = { 166 189 199 }
+}
+
+BRG = {
+    color1 = { 220 220 220 }
+    color2 = { 99 26 44 }
+    color3 = { 220 220 220 }
+}
+
+BRR = {
+    color1 = { 255 255 255 }
+    color2 = { 136 157 23 }
+    color3 = { 80 79 88 }
+}
+
+BSG = {
+    color1 = { 0 0 255 }
+    color2 = { 255 255 0 }
+    color3 = { 0 0 255 }
+}
+
+CAS = {
+    color1 = { 0 0 255 }
+    color2 = { 0 255 0 }
+    color3 = { 0 0 255 }
+}
+
+CAY = {
+    color1 = { 255 255 0 }
+    color2 = { 0 255 0 }
+    color3 = { 255 255 0 }
+}
+
+CEG = {
+    color1 = { 255 255 0 }
+    color2 = { 255 255 0 }
+    color3 = { 255 255 0 }
+}
+
+CGO = {
+    color1 = { 0 255 0 }
+    color2 = { 255 0 0 }
+    color3 = { 0 255 0 }
+}
+
+CHG = {
+    color1 = { 87 92 104 }
+    color2 = { 195 149 155 }
+    color3 = { 104 137 140 }
+}
+
+CHM = {
+    color1 = { 39 123 126 }
+    color2 = { 255 255 255 }
+    color3 = { 104 137 140 }
+}
+
+CND = {
+    color1 = { 114 70 103 }
+    color2 = { 202 112 85 }
+    color3 = { 197 92 106 }
+}
+
+CNN = {
+    color1 = { 45 84 173 }
+    color2 = { 255 255 255 }
+    color3 = { 60 60 60 }
+}
+
+COP = {
+    color1 = { 255 255 255 }
+    color2 = { 0 0 255 }
+    color3 = { 255 255 255 }
+}
+
+CPG = {
+    color1 = { 193 237 85 }
+    color2 = { 161 126 128 }
+    color3 = { 117 127 174 }
+}
+
+CPL = {
+    color1 = { 175 15 15 }
+    color2 = { 175 15 15 }
+    color3 = { 175 15 15 }
+}
+
+CRK = {
+    color1 = { 108 139 208 }
+    color2 = { 134 166 117 }
+    color3 = { 121 162 109 }
+}
+
+CTI = {
+    color1 = { 255 255 0 }
+    color2 = { 255 0 0 }
+    color3 = { 255 255 0 }
+}
+
+CST = {
+    color1 = { 193 26 14 }
+    color2 = { 247 206 12 }
+    color3 = { 255 255 255 }
+}
+
+CUR = {
+    color1 = { 0 0 255 }
+    color2 = { 255 255 0 }
+    color3 = { 0 0 255 }
+}
+
+DAU = {
+    color1 = { 93 194 122 }
+    color2 = { 126 203 120 }
+    color3 = { 199 175 12 }
+}
+
+DJI = {
+    color1 = { 0 0 128 }
+    color2 = { 0 128 0 }
+    color3 = { 0 0 128 }
+}
+
+DKU = {
+    color1 = { 255 0 255 }
+    color2 = { 255 255 0 }
+    color3 = { 255 0 255 }
+}
+
+DLH = {
+    color1 = { 58 181 55 }
+    color2 = { 175 15 15 }
+    color3 = { 26 56 141 }
+}
+
+DMN = {
+    color1 = { 0 128 0 }
+    color2 = { 255 0 0 }
+    color3 = { 0 128 0 }
+}
+
+DRU = {
+    color1 = { 0 255 0 }
+    color2 = { 0 255 0 }
+    color3 = { 0 255 0 }
+}
+
+DUL = {
+    color1 = { 97 119 31 }
+    color2 = { 166 72 57 }
+    color3 = { 80 79 88 }
+}
+
+DUR = {
+    color1 = { 30 45 13 }
+    color2 = { 124 140 162 }
+    color3 = { 107 170 77 }
+}
+
+ENR = {
+    color1 = { 193 26 14 }
+    color2 = { 99 137 153 }
+    color3 = { 83 149 105 }
+}
+
+ERI = {
+    color1 = { 180 215 244 }
+    color2 = { 180 215 244 }
+    color3 = { 180 215 244 }
+}
+
+ETR = {
+    color1 = { 74 126 117 }
+    color2 = { 194 140 86 }
+    color3 = { 107 170 77 }
+}
+
+FER = {
+    color1 = { 192 102 151 }
+    color2 = { 166 72 57 }
+    color3 = { 195 149 155 }
+}
+
+FEZ = {
+    color1 = { 191 110 62 }
+    color2 = { 126 203 120 }
+    color3 = { 183 176 194 }
+}
+
+FOI = {
+    color1 = { 175 15 15 }
+    color2 = { 230 191 12 }
+    color3 = { 90 79 103 }
+}
+
+QZC = {
+    color1 = { 62 122 189 }
+    color2 = { 248 229 12 }
+    color3 = { 62 122 189 }
+}
+
+FRR = {
+    color1 = { 62 122 189 }
+    color2 = { 248 229 12 }
+    color3 = { 62 122 189 }
+}
+
+GBI = {
+    color1 = { 255 255 0 }
+    color2 = { 255 0 0 }
+    color3 = { 255 255 0 }
+}
+
+GBR = {
+    color1 = { 175 15 15 }
+    color2 = { 26 56 141 }
+    color3 = { 175 15 15 }
+}
+
+GDL = {
+    color1 = { 0 0 0 }
+    color2 = { 0 0 255 }
+    color3 = { 0 0 0 }
+}
+
+GDW = {
+    color1 = { 70 70 70 }
+    color2 = { 255 255 255 }
+    color3 = { 14 101 15 }
+}
+
+GLR = {
+    color1 = { 248 229 12 }
+    color2 = { 62 122 189 }
+    color3 = { 50 50 50 }
+}
+
+GOC = {
+    color1 = { 255 255 255 }
+    color2 = { 255 87 127 }
+    color3 = { 104 137 140 }
+}
+
+GOL = {
+    color1 = { 193 179 127 }
+    color2 = { 255 87 127 }
+    color3 = { 112 150 105 }
+}
+
+GOT = {
+    color1 = { 191 113 133 }
+    color2 = { 107 94 169 }
+    color3 = { 121 162 109 }
+}
+
+GRA = {
+    color1 = { 194 205 83 }
+    color2 = { 136 157 23 }
+    color3 = { 17 16 203 }
+}
+
+GRD = {
+    color1 = { 255 255 0 }
+    color2 = { 0 255 0 }
+    color3 = { 255 255 0 }
+}
+
+GRH = {
+    color1 = { 193 179 127 }
+    color2 = { 255 87 127 }
+    color3 = { 112 150 105 }
+}
+
+GUJ = {
+    color1 = { 189 63 67 }
+    color2 = { 186 166 104 }
+    color3 = { 255 255 255 }
+}
+
+GYN = {
+    color1 = { 32 144 204 }
+    color2 = { 255 255 255 }
+    color3 = { 104 137 140 }
+}
+
+GYP = {
+    color1 = { 0 0 128 }
+    color2 = { 0 255 0 }
+    color3 = { 0 0 128 }
+}
+
+HAT = {
+    color1 = { 43 42 130 }
+    color2 = { 99 137 153 }
+    color3 = { 187 79 86 }
+}
+
+HAU = {
+    color1 = { 48 169 96 }
+    color2 = { 129 177 125 }
+    color3 = { 137 183 124 }
+}
+
+HDU = {
+    color1 = { 0 0 0 }
+    color2 = { 255 255 255 }
+    color3 = { 190 10 10 }
+}
+
+HKG = {
+    color1 = { 255 0 0 }
+    color2 = { 255 0 0 }
+    color3 = { 255 0 0 }
+}
+
+HLL = {
+    color1 = { 156 96 100 }
+    color2 = { 183 176 194 }
+    color3 = { 122 179 97 }
+}
+
+HNS = {
+    color1 = { 190 20 20 }
+    color2 = { 255 255 255 }
+    color3 = { 100 30 30 }
+}
+
+HOH = {
+    color1 = { 0 0 0 }
+    color2 = { 255 255 255 }
+    color3 = { 0 0 0 }
+}
+
+HLR = {
+    color1 = { 255 255 0 }
+    color2 = { 255 255 0 }
+    color3 = { 255 255 0 }
+}
+
+IDO = {
+    color1 = { 255 255 0 }
+    color2 = { 255 255 0 }
+    color3 = { 255 255 0 }
+}
+
+INC = {
+    color1 = { 125 92 110 }
+    color2 = { 195 149 155 }
+    color3 = { 119 151 122 }
+}
+
+IRO = {
+    color1 = { 87 182 80 }
+    color2 = { 69 157 208 }
+    color3 = { 135 104 85 }
+}
+
+ITP = {
+    color1 = { 193 26 14 }
+    color2 = { 248 229 12 }
+    color3 = { 255 255 255 }
+}
+
+IZH = {
+    color1 = { 255 255 0 }
+    color2 = { 0 0 255 }
+    color3 = { 255 255 0 }
+}
+
+JER = {
+    color1 = { 255 255 255 }
+    color2 = { 255 255 0 }
+    color3 = { 255 255 255 }
+}
+
+QZD = {
+    color1 = { 26 56 141 }
+    color2 = { 175 15 15 }
+    color3 = { 70 70 70 }
+}
+
+KHD = {
+    color1 = { 255 255 255 }
+    color2 = { 144 52 53 }
+    color3 = { 166 189 199 }
+}
+
+KID = {
+    color1 = { 255 255 255 }
+    color2 = { 255 0 0 }
+    color3 = { 255 255 255 }
+}
+
+KLE = {
+    color1 = { 173 176 113 }
+    color2 = { 107 94 169 }
+    color3 = { 197 92 106 }
+}
+
+KNI = {
+    color1 = { 193 26 14 }
+    color2 = { 255 255 255 }
+    color3 = { 193 26 14 }
+}
+
+KOL = {
+    color1 = { 60 60 60 }
+    color2 = { 255 255 255 }
+    color3 = { 255 255 255 }
+}
+
+KOS = {
+    color1 = { 0 0 255 }
+    color2 = { 0 0 255 }
+    color3 = { 0 0 255 }
+}
+
+KRM = {
+    color1 = { 153 141 117 }
+    color2 = { 255 255 255 }
+    color3 = { 99 137 153 }
+}
+
+KRT = {
+    color1 = { 128 0 128 }
+    color2 = { 255 255 255 }
+    color3 = { 128 0 128 }
+}
+
+KUR = {
+    color1 = { 99 137 153 }
+    color2 = { 195 149 155 }
+    color3 = { 255 255 255 }
+}
+
+KZN = {
+    color1 = { 230 191 12 }
+    color2 = { 71 71 71 }
+    color3 = { 220 124 0 }
+}
+
+LAU = {
+    color1 = { 0 0 0 }
+    color2 = { 255 255 0 }
+    color3 = { 0 0 0 }
+}
+
+LEI = {
+    color1 = { 48 164 51 }
+    color2 = { 183 176 194 }
+    color3 = { 107 170 77 }
+}
+
+LGB = {
+    color1 = { 146 108 146 }
+    color2 = { 255 87 127 }
+    color3 = { 183 176 194 }
+}
+
+LIG = {
+    color1 = { 149 186 37 }
+    color2 = { 136 157 23 }
+    color3 = { 255 255 255 }
+}
+
+LIV = {
+    color1 = { 175 15 15 }
+    color2 = { 112 45 60 }
+    color3 = { 62 122 189 }
+}
+
+LNA = {
+    color1 = { 74 92 128 }
+    color2 = { 39 108 140 }
+    color3 = { 193 26 14 }
+}
+
+LOU = {
+    color1 = { 144 52 53 }
+    color2 = { 89 140 176 }
+    color3 = { 154 69 116 }
+}
+
+LTN = {
+    color1 = { 128 0 128 }
+    color2 = { 128 0 128 }
+    color3 = { 128 0 128 }
+}
+
+LVN = {
+    color1 = { 255 255 255 }
+    color2 = { 255 255 255 }
+    color3 = { 255 255 255 }
+}
+
+LXA = {
+    color1 = { 210 46 28 }
+    color2 = { 202 112 85 }
+    color3 = { 112 150 105 }
+}
+
+MAG = {
+    color1 = { 189 115 89 }
+    color2 = { 152 85 92 }
+    color3 = { 193 26 14 }
+}
+
+MAI = {
+    color1 = { 178 145 87 }
+    color2 = { 126 203 120 }
+    color3 = { 48 164 51 }
+}
+
+MAW = {
+    color1 = { 255 255 255 }
+    color2 = { 175 15 15 }
+    color3 = { 38 88 169 }
+}
+
+MAY = {
+    color1 = { 94 136 191 }
+    color2 = { 197 92 106 }
+    color3 = { 134 166 117 }
+}
+
+MAZ = {
+    color1 = { 175 15 15 }
+    color2 = { 255 255 255 }
+    color3 = { 230 191 12 }
+}
+
+MCH = {
+    color1 = { 165 132 57 }
+    color2 = { 250 250 0 }
+    color3 = { 0 0 0 }
+}
+
+MDV = {
+    color1 = { 193 26 14 }
+    color2 = { 60 60 60 }
+    color3 = { 247 206 12 }
+}
+
+MEM = {
+    color1 = { 255 255 0 }
+    color2 = { 255 255 255 }
+    color3 = { 255 255 0 }
+}
+
+MFA = {
+    color1 = { 255 255 255 }
+    color2 = { 255 0 0 }
+    color3 = { 255 255 255 }
+}
+
+MKS = {
+    color1 = { 117 179 128 }
+    color2 = { 152 85 92 }
+    color3 = { 199 175 12 }
+}
+
+MLC = {
+    color1 = { 100 146 197 }
+    color2 = { 126 203 120 }
+    color3 = { 131 101 85 }
+}
+
+ML1 = {
+    color1 = { 153 210 135 }
+    color2 = { 112 73 185 }
+    color3 = { 94 231 187 }
+}
+
+MML = {
+    color1 = { 255 255 0 }
+    color2 = { 255 0 0 }
+    color3 = { 255 255 0 }
+}
+
+MNR = {
+    color1 = { 0 0 128 }
+    color2 = { 0 0 128 }
+    color3 = { 0 0 128 }
+}
+
+MNS = {
+    color1 = { 104 137 140 }
+    color2 = { 107 94 169 }
+    color3 = { 199 175 12 }
+}
+
+MOE = {
+    color1 = { 113 150 11 }
+    color2 = { 144 52 53 }
+    color3 = { 154 69 116 }
+}
+
+MRI = {
+    color1 = { 190 180 93 }
+    color2 = { 124 140 162 }
+    color3 = { 135 104 85 }
+}
+
+MRT = {
+    color1 = { 255 165 0 }
+    color2 = { 255 165 0 }
+    color3 = { 255 165 0 }
+}
+
+MTA = {
+    color1 = { 191 83 101 }
+    color2 = { 126 203 120 }
+    color3 = { 99 137 153 }
+}
+
+MTQ = {
+    color1 = { 0 0 128 }
+    color2 = { 255 255 255 }
+    color3 = { 0 0 128 }
+}
+
+MTR = {
+    color1 = { 227 162 94 }
+    color2 = { 129 177 125 }
+    color3 = { 107 170 77 }
+}
+
+MUN = {
+    color1 = { 85 112 167 }
+    color2 = { 129 177 125 }
+    color3 = { 121 162 109 }
+}
+
+MUR = {
+    color1 = { 0 0 128 }
+    color2 = { 255 255 0 }
+    color3 = { 0 0 128 }
+}
+
+MUS = {
+    color1 = { 206 181 97 }
+    color2 = { 94 117 55 }
+    color3 = { 104 137 140 }
+}
+
+NAP = {
+    color1 = { 0 0 255 }
+    color2 = { 255 0 0 }
+    color3 = { 0 0 255 }
+}
+
+NAV = {
+    color1 = { 154 182 242 }
+    color2 = { 39 108 140 }
+    color3 = { 17 16 203 }
+}
+
+NAX = {
+    color1 = { 255 255 255 }
+    color2 = { 62 122 189 }
+    color3 = { 255 255 255 }
+}
+
+NEH = {
+    color1 = { 255 255 0 }
+    color2 = { 0 0 0 }
+    color3 = { 255 255 0 }
+}
+
+NEV = {
+    color1 = { 207 111 64 }
+    color2 = { 255 87 127 }
+    color3 = { 199 175 12 }
+}
+
+NOG = {
+    color1 = { 144 181 106 }
+    color2 = { 195 149 155 }
+    color3 = { 187 79 86 }
+}
+
+NOL = {
+    color1 = { 83 149 105 }
+    color2 = { 126 203 120 }
+    color3 = { 193 26 14 }
+}
+
+NOV = {
+    color1 = { 97 126 37 }
+    color2 = { 236 159 89 }
+    color3 = { 199 175 12 }
+}
+
+NRM = {
+    color1 = { 131 138 116 }
+    color2 = { 129 177 125 }
+    color3 = { 131 101 85 }
+}
+
+NUB = {
+    color1 = { 48 20 111 }
+    color2 = { 166 72 57 }
+    color3 = { 135 104 85 }
+}
+
+NUM = {
+    color1 = { 255 0 0 }
+    color2 = { 255 255 255 }
+    color3 = { 255 0 0 }
+}
+
+NZH = {
+    color1 = { 205 32 26 }
+    color2 = { 255 255 255 }
+    color3 = { 70 50 40 }
+}
+
+OGO = {
+    color1 = { 0 0 0 }
+    color2 = { 0 0 0 }
+    color3 = { 0 0 0 }
+}
+
+OIR = {
+    color1 = { 204 184 177 }
+    color2 = { 94 117 55 }
+    color3 = { 83 149 105 }
+}
+
+OKA = {
+    color1 = { 182 143 46 }
+    color2 = { 64 27 3 }
+    color3 = { 179 13 0 }
+}
+
+ORL = {
+    color1 = { 61 136 66 }
+    color2 = { 94 117 55 }
+    color3 = { 117 127 174 }
+}
+
+PAE = {
+    color1 = { 0 255 0 }
+    color2 = { 255 255 0 }
+    color3 = { 0 255 0 }
+}
+
+PEG = {
+    color1 = { 255 255 255 }
+    color2 = { 175 15 15 }
+    color3 = { 230 191 12 }
+}
+
+PIN = {
+    color1 = { 0 128 0 }
+    color2 = { 255 0 0 }
+    color3 = { 0 128 0 }
+}
+
+PIS = {
+    color1 = { 177 150 109 }
+    color2 = { 89 140 176 }
+    color3 = { 121 162 109 }
+}
+
+PLT = {
+    color1 = { 52 110 196 }
+    color2 = { 230 191 12 }
+    color3 = { 230 242 16 }
+}
+
+PSK = {
+    color1 = { 82 123 95 }
+    color2 = { 89 140 176 }
+    color3 = { 131 101 85 }
+}
+
+PYO = {
+    color1 = { 255 0 0 }
+    color2 = { 255 0 0 }
+    color3 = { 255 0 0 }
+}
+
+QAR = {
+    color1 = { 116 153 8 }
+    color2 = { 69 157 208 }
+    color3 = { 107 170 77 }
+}
+
+QIN = {
+    color1 = { 191 133 24 }
+    color2 = { 15 85 150 }
+    color3 = { 255 0 0 }
+}
+
+RAG = {
+    color1 = { 255 255 255 }
+    color2 = { 193 42 31 }
+    color3 = { 255 255 255 }
+}
+
+RAJ = {
+    color1 = { 119 151 122 }
+    color2 = { 202 112 85 }
+    color3 = { 80 79 88 }
+}
+
+RFR = {
+    color1 = { 45 60 71 }
+    color2 = { 97 97 184 }
+    color3 = { 255 10 18 }
+}
+
+RVA = {
+    color1 = { 255 255 255 }
+    color2 = { 0 0 128 }
+    color3 = { 255 255 255 }
+}
+
+RYA = {
+    color1 = { 145 72 107 }
+    color2 = { 219 124 139 }
+    color3 = { 83 149 105 }
+}
+
+SAO = {
+    color1 = { 0 255 0 }
+    color2 = { 255 255 0 }
+    color3 = { 0 255 0 }
+}
+
+SDT = {
+    color1 = { 0 0 0 }
+    color2 = { 255 0 0 }
+    color3 = { 0 0 0 }
+}
+
+SEY = {
+    color1 = { 0 0 255 }
+    color2 = { 255 0 0 }
+    color3 = { 0 0 255 }
+}
+
+SGH = {
+    color1 = { 62 175 151 }
+    color2 = { 161 126 128 }
+    color3 = { 119 151 122 }
+}
+
+SGP = {
+    color1 = { 255 255 255 }
+    color2 = { 255 0 0 }
+    color3 = { 255 255 255 }
+}
+
+QZE = {
+    color1 = { 255 69 0 }
+    color2 = { 255 69 0 }
+    color3 = { 255 69 0 }
+}
+
+SHG = {
+    color1 = { 255 255 0 }
+    color2 = { 0 0 0 }
+    color3 = { 255 255 0 }
+}
+
+SHX = {
+    color1 = { 212 105 118 }
+    color2 = { 80 79 88 }
+    color3 = { 166 189 199 }
+}
+
+SIH = {
+    color1 = { 139 138 160 }
+    color2 = { 197 92 106 }
+    color3 = { 122 179 97 }
+}
+
+SKN = {
+    color1 = { 0 0 0 }
+    color2 = { 255 255 255 }
+    color3 = { 0 0 0 }
+}
+
+SLA = {
+    color1 = { 96 131 80 }
+    color2 = { 144 52 53 }
+    color3 = { 107 170 77 }
+}
+
+SLZ = {
+    color1 = { 149 119 9 }
+    color2 = { 219 124 139 }
+    color3 = { 83 149 105 }
+}
+
+SMK = {
+    color1 = { 106 160 43 }
+    color2 = { 233 219 146 }
+    color3 = { 255 255 255 }
+}
+
+SNA = {
+    color1 = { 75 111 205 }
+    color2 = { 124 140 162 }
+    color3 = { 117 127 174 }
+}
+
+SPQ = {
+    color1 = { 128 0 128 }
+    color2 = { 128 0 128 }
+    color3 = { 128 0 128 }
+}
+
+SRU = {
+    color1 = { 0 120 0 }
+    color2 = { 255 255 255 }
+    color3 = { 99 137 153 }
+}
+
+SSU = {
+    color1 = { 201 205 208 }
+    color2 = { 24 29 23 }
+    color3 = { 201 205 208 }
+}
+
+STL = {
+    color1 = { 0 0 128 }
+    color2 = { 0 0 255 }
+    color3 = { 0 0 128 }
+}
+
+STV = {
+    color1 = { 255 255 0 }
+    color2 = { 0 0 128 }
+    color3 = { 255 255 0 }
+}
+
+STY = {
+    color1 = { 40 63 102 }
+    color2 = { 89 140 176 }
+    color3 = { 117 127 174 }
+}
+
+SUR = {
+    color1 = { 255 255 255 }
+    color2 = { 255 255 255 }
+    color3 = { 255 255 255 }
+}
+
+SWA = {
+    color1 = { 255 255 255 }
+    color2 = { 152 85 92 }
+    color3 = { 187 79 86 }
+}
+
+TAH = {
+    color1 = { 255 255 255 }
+    color2 = { 255 0 0 }
+    color3 = { 255 255 255 }
+}
+
+TAJ = {
+    color1 = { 60 112 134 }
+    color2 = { 255 234 117 }
+    color3 = { 60 112 134 }
+}
+
+TBZ = {
+    color1 = { 40 164 157 }
+    color2 = { 161 126 128 }
+    color3 = { 80 79 88 }
+}
+
+TER = {
+    color1 = { 208 104 44 }
+    color2 = { 154 69 116 }
+    color3 = { 134 166 117 }
+}
+
+TEU = {
+    color1 = { 60 60 60 }
+    color2 = { 255 255 255 }
+    color3 = { 247 206 12 }
+}
+
+THU = {
+    color1 = { 146 155 156 }
+    color2 = { 194 140 86 }
+    color3 = { 83 149 105 }
+}
+
+TIM = {
+    color1 = { 75 75 75 }
+    color2 = { 255 0 0 }
+    color3 = { 75 75 75 }
+}
+
+TIR = {
+    color1 = { 214 224 213 }
+    color2 = { 69 157 208 }
+    color3 = { 166 189 199 }
+}
+
+TKG = {
+    color1 = { 209 0 0 }
+    color2 = { 37 37 37 }
+    color3 = { 219 192 50 }
+}
+
+TOK = {
+    color1 = { 81 144 126 }
+    color2 = { 69 157 208 }
+    color3 = { 255 255 255 }
+}
+
+TTB = {
+    color1 = { 255 0 0 }
+    color2 = { 0 0 0 }
+    color3 = { 255 0 0 }
+}
+
+TUL = {
+    color1 = { 127 170 146 }
+    color2 = { 89 140 176 }
+    color3 = { 166 189 199 }
+}
+
+TVE = {
+    color1 = { 180 20 20 }
+    color2 = { 220 215 45 }
+    color3 = { 166 189 199 }
+}
+
+TYR = {
+    color1 = { 60 60 60 }
+    color2 = { 255 255 255 }
+    color3 = { 193 26 14 }
+}
+
+UCV = {
+    color1 = { 0 0 0 }
+    color2 = { 0 0 0 }
+    color3 = { 0 0 0 }
+}
+
+ULM = {
+    color1 = { 0 0 0 }
+    color2 = { 255 255 255 }
+    color3 = { 0 0 0 }
+}
+
+ULS = {
+    color1 = { 255 255 0 }
+    color2 = { 255 0 0 }
+    color3 = { 255 255 0 }
+}
+
+UND = {
+    color1 = { 0 0 0 }
+    color2 = { 0 0 0 }
+    color3 = { 0 0 0 }
+}
+
+UNY = {
+    color1 = { 69 157 208 }
+    color2 = { 124 140 162 }
+    color3 = { 137 183 124 }
+}
+
+URB = {
+    color1 = { 61 152 180 }
+    color2 = { 255 255 255 }
+    color3 = { 83 149 105 }
+}
+
+UTR = {
+    color1 = { 223 198 64 }
+    color2 = { 202 112 85 }
+    color3 = { 17 16 203 }
+}
+
+UYG = {
+    color1 = { 0 0 128 }
+    color2 = { 255 255 255 }
+    color3 = { 0 0 128 }
+}
+
+UZB = {
+    color1 = { 0 0 128 }
+    color2 = { 0 128 0 }
+    color3 = { 0 0 128 }
+}
+
+VIJ = {
+    color1 = { 166 189 199 }
+    color2 = { 255 87 127 }
+    color3 = { 183 176 194 }
+}
+
+WBG = {
+    color1 = { 147 146 106 }
+    color2 = { 195 149 155 }
+    color3 = { 135 104 85 }
+}
+
+WSH = {
+    color1 = { 93 90 75 }
+    color2 = { 93 90 75 }
+    color3 = { 93 90 75 }
+}
+
+YAR = {
+    color1 = { 220 220 0 }
+    color2 = { 70 70 70 }
+    color3 = { 70 70 70 }
+}
+
+YOR = {
+    color1 = { 107 170 77 }
+    color2 = { 152 85 92 }
+    color3 = { 48 164 51 }
+}
+
+YUA = {
+    color1 = { 188 19 14 }
+    color2 = { 0 0 0 }
+    color3 = { 188 19 14 }
+}
+
+ZAP = {
+    color1 = { 255 255 255 }
+    color2 = { 99 137 153 }
+    color3 = { 255 255 255 }
+}
+
+ZAZ = {
+    color1 = { 117 112 131 }
+    color2 = { 154 69 116 }
+    color3 = { 119 151 122 }
+}
+
+ZIM = {
+    color1 = { 255 255 255 }
+    color2 = { 126 203 120 }
+    color3 = { 122 179 97 }
+}

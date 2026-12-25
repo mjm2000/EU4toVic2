@@ -39,7 +39,7 @@ std::ostream& V2::operator<<(std::ostream& output, const Province& province)
 	{
 		output << "railroad = " << province.railLevel << "\n";
 	}
-	if (province.details.slaveState)
+	if (province.details.slaveState && !province.details.owner.empty()) // Only a nation can keep slaves.
 	{
 		output << "is_slave = yes\n";
 	}

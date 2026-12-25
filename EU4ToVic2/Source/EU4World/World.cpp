@@ -248,6 +248,11 @@ void EU4::World::registerKeys(const mappers::IdeaEffectMapper& ideaEffectMapper,
 			theConfiguration.setMods(modLoader.getMods());
 			for (const auto& mod: theConfiguration.getMods())
 			{
+				if (mod.name.starts_with("Divided Colonies") && !theConfiguration.isDividedColonies())
+				{
+					Log(LogLevel::Notice) << "Divided Colonies detected. Using its own country and culture mappings.";
+					theConfiguration.setDividedColonies();
+				}
 				if (mod.name == "Voltaire's Nightmare")
 				{
 					Log(LogLevel::Notice) << "Voltaire's Nightmare detected. Enabling VN support.";
@@ -695,6 +700,13 @@ void EU4::World::readCommonCountriesFile(std::istream& in, const std::filesystem
 				// Parse the country file.
 				auto fullFilename = rootPath / "common" / fileName;
 				auto localFileName = fullFilename.filename();
+				if (!commonItems::DoesFileExist(fullFilename))
+				{
+					// A submod can carry the tag list while the country file sits in another loaded mod.
+					for (const auto& mod: theConfiguration.getMods())
+						if (commonItems::DoesFileExist(mod.path / "common" / fileName))
+							fullFilename = mod.path / "common" / fileName;
+				}
 				if (commonItems::DoesFileExist(fullFilename))
 				{
 					country->readFromCommonCountry(localFileName, fullFilename);

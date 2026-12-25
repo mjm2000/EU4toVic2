@@ -1,3 +1,4 @@
+#include "Configuration.h"
 #include "CountryMappings/CountryMapping.h"
 #include "gtest/gtest.h"
 
@@ -77,4 +78,32 @@ TEST(Mappers_CountryMappingTests, ReformsCanBeLoaded)
 	ASSERT_EQ(2, countryMapping.getReforms().size());
 	ASSERT_TRUE(countryMapping.getReforms().contains("reform1"));
 	ASSERT_TRUE(countryMapping.getReforms().contains("reform2"));
+}
+
+class Mappers_CountryMappingHybridTests: public ::testing::Test
+{
+  protected:
+	static std::string mapWith(const Configuration::HYBRIDMOD mod, const std::string& link)
+	{
+		theConfiguration.setHybridMod(mod);
+		std::stringstream input(link);
+		return mappers::CountryMapping(input).getVic2Tag();
+	}
+	void TearDown() override { theConfiguration.setHybridMod(Configuration::HYBRIDMOD::None); }
+};
+
+TEST_F(Mappers_CountryMappingHybridTests, EachHybridModPicksItsOwnTag)
+{
+	const std::string link = "eu4 = AAA v2 = VAN hpm = HPT gfm = GFT";
+
+	EXPECT_EQ("VAN", mapWith(Configuration::HYBRIDMOD::None, link));
+	EXPECT_EQ("HPT", mapWith(Configuration::HYBRIDMOD::HPM, link));
+	EXPECT_EQ("GFT", mapWith(Configuration::HYBRIDMOD::GFM, link));
+}
+
+TEST_F(Mappers_CountryMappingHybridTests, GFMFallsBackToHPMThenVanilla)
+{
+	EXPECT_EQ("HPT", mapWith(Configuration::HYBRIDMOD::GFM, "eu4 = AAA v2 = VAN hpm = HPT"));
+	EXPECT_EQ("VAN", mapWith(Configuration::HYBRIDMOD::GFM, "eu4 = AAA v2 = VAN"));
+	EXPECT_EQ("VAN", mapWith(Configuration::HYBRIDMOD::HPM, "eu4 = AAA v2 = VAN gfm = GFT"));
 }

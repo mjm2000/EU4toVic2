@@ -10,7 +10,7 @@ mappers::DeadDefinitionMapper::DeadDefinitionMapper()
 	{
 		parseFile("configurables/HPM/dead_definitions.txt");
 	}
-	parseFile("configurables/dead_definitions.txt");
+	parseFile(theConfiguration.getConfigurable("dead_definitions.txt"));
 	clearRegisteredKeywords();
 }
 

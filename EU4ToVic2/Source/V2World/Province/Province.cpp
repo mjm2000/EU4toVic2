@@ -50,7 +50,7 @@ V2::Province::Province(std::filesystem::path _filename,
 		}
 	}
 
-	if (details.terrain.empty() && !theConfiguration.isHpmEnabled())
+	if (details.terrain.empty() && !theConfiguration.isHybridEnabled())
 	{
 		auto terrain = terrainDataMapper.getTerrainForID(provinceID);
 		if (terrain)

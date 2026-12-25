@@ -1,5 +1,6 @@
 #include "CountryMappings.h"
 #include "CommonRegexes.h"
+#include "Configuration.h"
 #include "CountryMapping.h"
 #include "CultureGroups/CultureGroup.h"
 #include "CultureGroups/CultureGroupsManager.h"
@@ -7,8 +8,10 @@
 #include "Log.h"
 #include "ParserHelpers.h"
 #include "ProvinceMappings/ProvinceMapper.h"
+#include "OSCompatibilityLayer.h"
 #include "V2World/Localisation/Localisation.h"
 #include <algorithm>
+#include <fstream>
 #include <iomanip>
 #include <locale>
 
@@ -26,8 +29,46 @@ mappers::CountryMappings::CountryMappings():
 
 	Log(LogLevel::Info) << "Parsing Country Mapping Rules.";
 	registerKeys();
-	parseFile("configurables/country_mappings.txt");
+	if (theConfiguration.isDividedColonies())
+		loadModMappings();
+	parseFile(theConfiguration.getConfigurable("country_mappings.txt"));
 	clearRegisteredKeywords();
+}
+
+void mappers::CountryMappings::loadModMappings()
+{
+	/* Divided Colonies adds thousands of tags. Many of them are the same three letters we use for something else entirely (TUR, ALC, NYO...),
+	 * either for vanilla nations, for older versions of EU4 or for CK imports. So, tags coming from the mod are matched against its own rules only.
+	 */
+	parseFile(theConfiguration.getConfigurable("DividedColonies/country_mappings.txt"));
+	modTagRules.swap(eu4TagToV2TagsRules);
+
+	const auto readTags = [](const std::filesystem::path& folder) {
+		std::set<std::string> tags;
+		for (const auto& fileName: commonItems::GetAllFilesInFolder(folder))
+		{
+			std::ifstream tagFile(folder / fileName);
+			std::string line;
+			while (std::getline(tagFile, line))
+			{
+				const auto start = line.find_first_not_of(" \t");
+				if (start == std::string::npos || line[start] == '#' || line.size() < start + 4 || line.find('=') == std::string::npos)
+					continue;
+				tags.insert(line.substr(start, 3));
+			}
+		}
+		return tags;
+	};
+	const auto vanillaTags = readTags(theConfiguration.getEU4Path() / "common/country_tags");
+	for (const auto& mod: theConfiguration.getMods())
+	{
+		if (!mod.name.starts_with("Divided Colonies"))
+			continue;
+		for (const auto& tag: readTags(mod.path / "common/country_tags"))
+			if (!vanillaTags.contains(tag))
+				modTags.insert(tag);
+	}
+	Log(LogLevel::Info) << "<> " << modTags.size() << " tags belong to Divided Colonies.";
 }
 
 mappers::CountryMappings::CountryMappings(std::istream& mainStream,
@@ -117,7 +158,7 @@ void mappers::CountryMappings::makeOneMapping(const std::shared_ptr<EU4::Country
 	// There was no functional mapping in country_mapping.txt. Let's see if we can locate a CK title from the country's name or
 	// from title_map.txt that we can map into vic2.
 
-	const auto& potentialCKTitle = determineMappableCKTitle(*country);
+	const auto& potentialCKTitle = isModTag(EU4Tag) ? std::nullopt : determineMappableCKTitle(*country);
 	if (potentialCKTitle)
 		mapped = attemptStraightMapping(*country, *potentialCKTitle);
 	if (mapped)
@@ -133,7 +174,7 @@ bool mappers::CountryMappings::attemptStraightMapping(const EU4::Country& countr
 	/* Step 4. Here we finally try to match against one of our known mappings.
 	 */
 	auto mapped = false;
-	for (const auto& mappingRule: eu4TagToV2TagsRules)
+	for (const auto& mappingRule: isModTag(EU4Identifier) ? modTagRules : eu4TagToV2TagsRules)
 	{
 		if (mappingRule.first != "---custom---" && mappingRule.first != EU4Identifier)
 			continue;

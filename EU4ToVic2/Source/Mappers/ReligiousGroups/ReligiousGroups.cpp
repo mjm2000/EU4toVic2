@@ -9,7 +9,7 @@ mappers::ReligiousGroups::ReligiousGroups()
 {
 	Log(LogLevel::Info) << "Parsing V2 Religions";
 	registerKeys();
-	parseFile("configurables/religion_definitions.txt");
+	parseFile(theConfiguration.getConfigurable("religion_definitions.txt"));
 	clearRegisteredKeywords();
 }
 
@@ -27,9 +27,9 @@ void mappers::ReligiousGroups::registerKeys()
 
 		if (const auto& hpm = newGroup->getHpm(); !hpm.empty())
 		{
-			if (!theConfiguration.isHpmEnabled() && hpm == "yes")
+			if (!theConfiguration.isHybridEnabled() && hpm == "yes")
 				return;
-			if (theConfiguration.isHpmEnabled())
+			if (theConfiguration.isHybridEnabled())
 			{
 				if (hpm == "no")
 					return;

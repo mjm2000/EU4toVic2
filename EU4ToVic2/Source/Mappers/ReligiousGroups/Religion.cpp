@@ -9,7 +9,7 @@ mappers::Religion::Religion(std::istream& theStream)
 	parseStream(theStream);
 	clearRegisteredKeywords();
 
-	if (theConfiguration.isHpmEnabled() && !hpmColorString.empty())
+	if (theConfiguration.isHybridEnabled() && !hpmColorString.empty())
 		colorString = hpmColorString;
 }
 

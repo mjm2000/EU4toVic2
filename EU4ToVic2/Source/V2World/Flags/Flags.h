@@ -4,6 +4,7 @@
 #include "CountryMappings/CountryMappings.h"
 #include "EU4World/Country/EU4NationalSymbol.h"
 #include "FlagColors/FlagColorMapper.h"
+#include <filesystem>
 #include <map>
 #include <set>
 #include <string>
@@ -23,16 +24,20 @@ class Flags
 	static std::set<std::filesystem::path> determineAvailableFlags();
 	void getRequiredTags(const std::map<std::string, std::shared_ptr<Country>>& V2Countries);
 	void mapTrivialTags();
+	void mapModFlags(const std::map<std::string, std::shared_ptr<Country>>& V2Countries, const mappers::CountryMappings& countryMapper);
 
 	static void createOutputFolders();
 	void copyFlags() const;
 	void createCustomFlags() const;
 	void createColonialFlags() const;
+	void createModFlags() const;
+	void createSlotFlags() const;
 
 	std::set<std::string> usableFlagTags;
 	std::set<std::string> requiredTags;
 
 	std::map<std::string, std::string> tagMap;
+	std::map<std::string, std::filesystem::path> modFlagMapping;		// tag, flag file of the EU4 mod
 	std::map<std::string, mappers::ColonialFlag> colonialFlagMapping; // tag, {base,overlordtag}
 	std::map<std::string, EU4::CustomColors> customFlagMapping;
 

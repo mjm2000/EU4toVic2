@@ -9,7 +9,9 @@ mappers::CountryMapping::CountryMapping(std::istream& theStream)
 	parseStream(theStream);
 	clearRegisteredKeywords();
 
-	if (theConfiguration.isHpmEnabled() && !hpmTag.empty())
+	if (theConfiguration.isGfmEnabled() && !gfmTag.empty())
+		vic2Tag = gfmTag;
+	else if (theConfiguration.isHybridEnabled() && !hpmTag.empty())
 		vic2Tag = hpmTag;
 }
 
@@ -23,6 +25,9 @@ void mappers::CountryMapping::registerKeys()
 	});
 	registerKeyword("hpm", [this](const std::string& unused, std::istream& theStream) {
 		hpmTag = commonItems::singleString(theStream).getString();
+	});
+	registerKeyword("gfm", [this](const std::string& unused, std::istream& theStream) {
+		gfmTag = commonItems::singleString(theStream).getString();
 	});
 	registerKeyword("reform", [this](const std::string& unused, std::istream& theStream) {
 		reforms.insert(commonItems::singleString(theStream).getString());

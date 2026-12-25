@@ -1,0 +1,37 @@
+# Nations of the EU4 mod Divided Colonies which exist in Vic2. All others added by the mod get a new Vic2 tag, with their name, colors and flag.
+# Rules in ../country_mappings.txt aren't used for tags the mod adds. Made by tools/make_divided_colonies.py
+
+link = { eu4 = ACD v2 = ACA } # Acadia
+link = { eu4 = ALK v2 = LSK } # Alaska
+link = { eu4 = ERU v2 = RPL } # Rupert's Land
+link = { eu4 = ATC v2 = CRB } # Antillean Confederation
+link = { eu4 = BLV v2 = BOL } # Bolivia
+link = { eu4 = CTR v2 = COS } # Costa Rica
+link = { eu4 = DOM v2 = DOM } # Dominican Republic
+link = { eu4 = ECU v2 = ECU } # Ecuador
+link = { eu4 = ELS v2 = ELS } # El Salvador
+link = { eu4 = ENI v2 = MSK } # Mosquito Coast
+link = { eu4 = EOE v2 = UOR } # Oregon Country
+link = { eu4 = GCL v2 = GCO } # Gran Colombia
+link = { eu4 = GTL v2 = GUA } # Guatemala
+link = { eu4 = GYA v2 = GUY } # Guyana
+link = { eu4 = NGY v2 = SUR } # Suriname
+link = { eu4 = HND v2 = HON } # Honduras
+link = { eu4 = ILN v2 = UIL } # Illinois Country
+link = { eu4 = MRT v2 = MRU } # Maritime Union
+link = { eu4 = NEG v2 = NEN } # New England
+link = { eu4 = NFL v2 = NEW } # Newfoundland
+link = { eu4 = ENY v2 = UNY } # New York
+link = { eu4 = NRG v2 = NIC } # Nicaragua
+link = { eu4 = PBC v2 = PBC } # Peru Bolivia
+link = { eu4 = PGN v2 = PTG } # Patagonia
+link = { eu4 = PMN v2 = MGR } # Minas Gerais
+link = { eu4 = PMR v2 = MAR } # Maranhão
+link = { eu4 = PMT v2 = MGO } # Mato Grosso
+link = { eu4 = RGR v2 = RGR } # Rio Grande
+link = { eu4 = RGS v2 = RGS } # Rio Grand Do Sul
+link = { eu4 = SAF v2 = SAF } # South Africa
+link = { eu4 = TXS v2 = TEX } # Texas
+link = { eu4 = URU v2 = URU } # Uruguay
+link = { eu4 = YUC v2 = YUC } # Yucatan
+link = { eu4 = VAS v2 = NOV } # Nova Scotia

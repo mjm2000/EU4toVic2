@@ -1,0 +1,364 @@
+# Made by tools/make_gfm.py - change that, or the file this was made from, instead.
+link = { tag = ERF primary_culture = north_german add_accepted_culture = south_german religion = protestant government = prussian_constitutionalism civilized = yes capital = 549 }
+link = { tag = AAA government = theocracy capital = 322 }
+link = { tag = AAC government = presidential_dictatorship civilized = yes capital = 576 }
+link = { tag = ABB capital = 1835 }
+link = { tag = ABO primary_culture = aborigine religion = animist capital = 2468 }
+link = { tag = ACH civilized = yes capital = 842 }
+link = { tag = ADA capital = 2068 }
+link = { tag = ADU primary_culture = andalucian civilized = yes capital = 510 }
+link = { tag = AES primary_culture = anglo_saxon civilized = yes capital = 300 }
+link = { tag = AGU government = democracy civilized = yes capital = 45 }
+link = { tag = AIN primary_culture = ainu capital = 1642 }
+link = { tag = AKH capital = 1036 }
+link = { tag = AKK capital = 893 }
+link = { tag = ALE civilized = yes capital = 417 }
+link = { tag = ALH capital = 1157 }
+link = { tag = QZA primary_culture = alan civilized = yes capital = 1054 }
+link = { tag = ALW capital = 905 civilized = yes }
+link = { tag = AMD capital = 1297 }
+link = { tag = AMG civilized = yes capital = 457 }
+link = { tag = ANA civilized = yes primary_culture = greek government = absolute_monarchy capital = 860 }
+link = { tag = AND capital = 1283 }
+link = { tag = ANN capital = 1375 }
+link = { tag = ANS civilized = yes capital = 595 }
+link = { tag = QZB government = democracy civilized = yes capital = 2224 }
+link = { tag = AOM government = hms_government civilized = yes capital = 1493 }
+link = { tag = AOT primary_culture = maori religion = animist capital = 2512 }
+link = { tag = AQU government = theocracy civilized = yes capital = 736 }
+link = { tag = ARK capital = 1345 }
+link = { tag = ARN civilized = yes capital = 498 }
+link = { tag = ASR civilized = yes capital = 1155 }
+link = { tag = ATH civilized = yes capital = 834 }
+link = { tag = ATM capital = 2115 }
+link = { tag = ATR government = hms_government civilized = yes capital = 475 }
+link = { tag = AUG civilized = yes capital = 592 }
+link = { tag = AUR primary_culture = laessin government = presidential_dictatorship civilized = yes capital = 619 }
+link = { tag = AUV civilized = yes capital = 448 }
+link = { tag = AVI government = theocracy civilized = yes capital = 3432 }
+link = { tag = AYD capital = 869 }
+link = { tag = AZT primary_culture = nahua capital = 2176 }
+link = { tag = BMN capital = 1283 }
+link = { tag = BXR civilized = yes capital = 408 }
+link = { tag = BAR government = democracy civilized = yes capital = 2229 }
+link = { tag = BHM government = democracy civilized = yes capital = 2219 }
+link = { tag = BIA capital = 1935 primary_culture = ibo religion = animist }
+link = { tag = BIJ capital = 1300 }
+link = { tag = BIM capital = 1440 }
+link = { tag = BMK government = democracy capital = 2609 }
+link = { tag = BNT capital = 1413 }
+link = { tag = BOU civilized = yes capital = 430 }
+link = { tag = BRB civilized = yes capital = 387 }
+link = { tag = BRG civilized = yes capital = 428 }
+link = { tag = BRR capital = 1277 }
+link = { tag = BEY civilized = yes capital = 439 }
+link = { tag = BSG capital = 2019 }
+link = { tag = BTS capital = 2115 }
+link = { tag = CAS capital = 79 government = democracy civilized = yes }
+link = { tag = CAY government = democracy civilized = yes capital = 2241 }
+link = { tag = CEG capital = 1751 civilized = yes }
+link = { tag = CEL primary_culture = irish government = absolute_monarchy civilized = yes capital = 300 add_accepted_culture = welsh add_accepted_culture = pictish add_accepted_culture = breton }
+link = { tag = CEQ government = democracy civilized = yes capital = 2432 }
+link = { tag = CGO government = democracy civilized = yes capital = 3923 }
+link = { tag = CHG capital = 1195 }
+link = { tag = CHM capital = 2292 }
+link = { tag = CKW capital = 1982 }
+link = { tag = CLA capital = 1962 }
+link = { tag = CND capital = 880 }
+link = { tag = CNN civilized = yes capital = 258 }
+link = { tag = CPG civilized = yes capital = 406 }
+link = { tag = CPL civilized = yes capital = 706 }
+link = { tag = CRK capital = 3654 }
+link = { tag = KER primary_culture = welsh add_accepted_culture = british civilized = yes capital = 3268 }
+link = { tag = CTI civilized = yes capital = 618 }
+link = { tag = CST civilized = yes capital = 489 }
+link = { tag = CUR government = democracy civilized = yes capital = 2235 }
+link = { tag = CZE primary_culture = czech religion = catholic civilized = yes capital = 3334 }
+link = { tag = D01 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D02 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D03 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D04 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D05 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D06 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D07 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D08 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D09 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D10 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D11 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D12 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D13 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D14 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D15 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D16 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D17 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D18 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D19 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D20 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D21 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D22 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D23 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D24 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D25 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D26 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D27 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D28 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D29 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D30 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D31 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D32 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D33 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D34 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D35 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D36 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D37 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D38 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D39 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D40 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D41 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D42 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D43 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D44 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D45 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D46 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D47 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D48 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D49 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = D50 government = presidential_dictatorship civilized = yes capital = 322 }
+link = { tag = DAU civilized = yes capital = 451 }
+link = { tag = DJI government = democracy civilized = yes capital = 1875 }
+link = { tag = DKU primary_culture = north_caucasian civilized = yes government = democracy capital = 1048 }
+link = { tag = DLH civilized = yes capital = 1227 }
+link = { tag = DMN government = democracy civilized = yes capital = 2232 }
+link = { tag = DMS civilized = yes capital = 260 }
+link = { tag = DOG primary_culture = dog_culture government = democracy civilized = yes capital = 2599 }
+link = { tag = DRK primary_culture = dragon_culture civilized = yes capital = 1612 }
+link = { tag = DRU capital = 906 civilized = yes religion = druze }
+link = { tag = DTT government = proletarian_dictatorship civilized = yes  }
+link = { tag = DUK primary_culture = duck_culture government = bourgeois_dictatorship civilized = yes capital = 84 }
+link = { tag = DUL capital = 921 }
+link = { tag = DUR primary_culture = pashtun add_accepted_culture = hazara government = absolute_monarchy religion = sunni civilized = yes capital = 1215 }
+link = { tag = ELE primary_culture = elephant_culture civilized = yes capital = 1236 }
+link = { tag = ENR primary_culture = brithenig government = presidential_dictatorship civilized = yes capital = 300 }
+link = { tag = EPI civilized = yes capital = 826 }
+link = { tag = ERI government = democracy civilized = yes capital = 1848 }
+link = { tag = ETR primary_culture = etrurian civilized = yes capital = 744 }
+link = { tag = FER civilized = yes capital = 742 }
+link = { tag = FEZ civilized = yes capital = 1680 }
+link = { tag = FLR government = democracy civilized = yes capital = 199 }
+link = { tag = FOI civilized = yes capital = 457 }
+link = { tag = QZC primary_culture = frankish civilized = yes capital = 425 }
+link = { tag = FRR primary_culture = gaul government = presidential_dictatorship civilized = yes capital = 425 }
+link = { tag = GAK capital = 1227 }
+link = { tag = GBI government = democracy civilized = yes capital = 3964 }
+link = { tag = GBR primary_culture = british government = hms_government civilized = yes capital = 300 }
+link = { tag = GDL government = democracy civilized = yes capital = 2230 }
+link = { tag = GDW capital = 1262 }
+link = { tag = GLR civilized = yes capital = 578 }
+link = { tag = GMJ capital = 1559 }
+link = { tag = GOC civilized = yes capital = 1283 }
+link = { tag = GOL primary_culture = mongol capital = 1012 }
+link = { tag = GOT civilized = yes capital = 331 }
+link = { tag = GRA civilized = yes capital = 513 }
+link = { tag = GRD government = democracy civilized = yes capital = 2233 }
+link = { tag = GRH primary_culture = mongol civilized = yes capital = 1012 }
+link = { tag = GUJ capital = 1236 }
+link = { tag = GYN civilized = yes capital = 458 }
+link = { tag = GYP primary_culture = gypsy government = democracy civilized = yes capital = 807 }
+link = { tag = HAT civilized = yes capital = 394 }
+link = { tag = HAU capital = 1948 }
+link = { tag = HDU civilized = yes capital = 1240 }
+link = { tag = HDY capital = 1854 }
+link = { tag = HEG primary_culture = hedgehog_culture government = democracy civilized = yes capital = 232 }
+link = { tag = HKG government = hms_government civilized = yes capital = 1496 }
+link = { tag = HLL civilized = yes capital = 375 }
+link = { tag = HNS capital = 369 government = democracy civilized = yes }
+link = { tag = HOH capital = 594 civilized = yes }
+link = { tag = HLR government = prussian_constitutionalism civilized = yes capital = 576 }
+link = { tag = HSC primary_culture = pictish civilized = yes capital = 266 }
+link = { tag = IDO civilized = yes capital = 1346 }
+link = { tag = INC capital = 2302 }
+link = { tag = IRO capital = 57 }
+link = { tag = ISL religion = sunni government = theocracy civilized = yes capital = 1159 }
+link = { tag = ITP capital = 749 government = theocracy civilized = yes primary_culture = south_italian religion = catholic }
+link = { tag = IZH primary_culture = estonian government = democracy civilized = yes capital = 994 }
+link = { tag = JER primary_culture = outremer religion = catholic government = theocracy civilized = yes capital = 917 }
+link = { tag = JJI capital = 1854 }
+link = { tag = QZD primary_culture = mongol civilized = yes capital = 1465 }
+link = { tag = KHD capital = 1313 }
+link = { tag = KID civilized = yes capital = 264 }
+link = { tag = KIK capital = 1982 }
+link = { tag = KLE civilized = yes capital = 577 }
+link = { tag = KNI religion = catholic government = theocracy civilized = yes capital = 854 }
+link = { tag = KOL government = theocracy civilized = yes capital = 575 }
+link = { tag = KOS civilized = yes capital = 802 }
+link = { tag = KRM capital = 873 }
+link = { tag = KRT primary_culture = maghrebi civilized = yes capital = 1725 }
+link = { tag = KSJ capital = 1999 }
+link = { tag = KUR civilized = yes capital = 359 }
+link = { tag = KZN capital = 1030 }
+link = { tag = LAU civilized = yes capital = 369 }
+link = { tag = LDU capital = 1959 }
+link = { tag = LEI civilized = yes capital = 263 }
+link = { tag = LGB primary_culture = lombard civilized = yes capital = 726 }
+link = { tag = LIG government = theocracy civilized = yes capital = 395 }
+link = { tag = LIV religion = catholic government = theocracy civilized = yes capital = 355 }
+link = { tag = LNA capital = 1355 }
+link = { tag = LOU government = democracy civilized = yes capital = 139 }
+link = { tag = LTN civilized = yes capital = 860 }
+link = { tag = LNB civilized = yes capital = 532 }
+link = { tag = LVN capital = 729 civilized = yes }
+link = { tag = LXA capital = 1356 }
+link = { tag = MAG civilized = yes capital = 553 }
+link = { tag = MAI government = theocracy civilized = yes capital = 570 }
+link = { tag = MAW capital = 1271 }
+link = { tag = MAY primary_culture = mayan capital = 2183 }
+link = { tag = MAZ civilized = yes capital = 706 }
+link = { tag = MCH primary_culture = manchu capital = 1002 }
+link = { tag = MDV primary_culture = romanian government = presidential_dictatorship civilized = yes capital = 677 }
+link = { tag = MEM government = democracy civilized = yes capital = 593 }
+link = { tag = MEN capital = 867 }
+link = { tag = MFA civilized = yes capital = 723 }
+link = { tag = MFY capital = 2115 }
+link = { tag = MIA primary_culture = cat government = theocracy civilized = yes capital = 1761 }
+link = { tag = MIR capital = 2115 }
+link = { tag = MJP capital = 1418 }
+link = { tag = MKS capital = 1431 }
+link = { tag = MLC capital = 1386 }
+link = { tag = MML government = presidential_dictatorship civilized = yes capital = 698 }
+link = { tag = MNX civilized = yes capital = 1612 }
+link = { tag = MNR government = democracy civilized = yes capital = 2225 }
+link = { tag = MNS civilized = yes capital = 260 }
+link = { tag = MOE civilized = yes capital = 841 }
+link = { tag = MRI capital = 1313 }
+link = { tag = MRT capital = 1297 }
+link = { tag = MTA civilized = yes capital = 728 }
+link = { tag = MTQ government = democracy civilized = yes capital = 2228 }
+link = { tag = MTR capital = 1416 }
+link = { tag = MUN civilized = yes capital = 581 }
+link = { tag = MUR civilized = yes capital = 1013 }
+link = { tag = MUS civilized = yes capital = 1008 }
+link = { tag = NAP civilized = yes capital = 754 }
+link = { tag = NAV primary_culture = basque civilized = yes capital = 493 }
+link = { tag = NAX civilized = yes capital = 845 }
+link = { tag = NEH government = presidential_dictatorship civilized = yes capital = 608 }
+link = { tag = NEV civilized = yes capital = 430 }
+link = { tag = NIZ capital = 1254 }
+link = { tag = NOG capital = 1012 }
+link = { tag = NOL civilized = yes capital = 280 }
+link = { tag = NOV government = democracy civilized = yes capital = 71 }
+link = { tag = NRM civilized = yes capital = 415 }
+link = { tag = NUB capital = 3698 }
+link = { tag = NUM civilized = yes capital = 595 }
+link = { tag = NVG government = presidential_dictatorship civilized = yes capital = 1003 }
+link = { tag = NZH civilized = yes capital = 1020 }
+link = { tag = OGO primary_culture = ostrogothic civilized = yes capital = 640 }
+link = { tag = OIR capital = 1465 }
+link = { tag = OKA civilized = yes capital = 1011 }
+link = { tag = ORL civilized = yes capital = 438 }
+link = { tag = PEG capital = 1332 }
+link = { tag = PIN capital = 824 civilized = yes primary_culture = aromanian }
+link = { tag = PIS government = presidential_dictatorship civilized = yes capital = 745 }
+link = { tag = PLT civilized = yes capital = 946 }
+link = { tag = PML civilized = yes capital = 694 }
+link = { tag = PSK civilized = yes capital = 1006 }
+link = { tag = PYO government = proletarian_dictatorship civilized = yes capital = 1619 }
+link = { tag = QAR capital = 1108 }
+link = { tag = QIN primary_culture = manchu capital = 1612 }
+link = { tag = RAG government = presidential_dictatorship civilized = yes capital = 788 }
+link = { tag = RAM capital = 3345 }
+link = { tag = RFR capital = 1668 }
+link = { tag = RJX primary_culture = marathi religion = hindu government = hms_government civilized = yes capital = 1251 }
+link = { tag = RMG civilized = yes capital = 741 }
+link = { tag = RML government = hms_government civilized = yes capital = 815 }
+link = { tag = RPN primary_culture = red_panda civilized = yes capital = 1612 }
+link = { tag = RVA government = democracy civilized = yes capital = 593 }
+link = { tag = RYA civilized = yes capital = 1012 }
+link = { tag = RZW capital = 2068 }
+link = { tag = SAO government = democracy civilized = yes capital = 1954 }
+link = { tag = SDT primary_culture = north_german government = fascist_dictatorship civilized = yes capital = 3333 }
+link = { tag = SEY government = democracy civilized = yes capital = 2127 }
+link = { tag = SGH primary_culture = songhai capital = 1805 }
+link = { tag = SGP government = democracy civilized = yes capital = 1385 }
+link = { tag = QZE civilized = yes capital = 1563 }
+link = { tag = SHG civilized = yes capital = 1538 }
+link = { tag = SHX capital = 223 }
+link = { tag = SIH capital = 2658 }
+link = { tag = SKA capital = 2115 }
+link = { tag = SKN government = democracy civilized = yes capital = 2227 }
+link = { tag = SLA primary_culture = russian government = prussian_constitutionalism civilized = yes capital = 960 }
+link = { tag = SLN civilized = yes capital = 259 }
+link = { tag = SLZ government = theocracy civilized = yes capital = 613 }
+link = { tag = SMK government = presidential_dictatorship civilized = yes capital = 943 }
+link = { tag = SNA government = presidential_dictatorship civilized = yes capital = 747 }
+link = { tag = SNZ capital = 2513 government = democracy civilized = yes }
+link = { tag = SOF capital = 3678 }
+link = { tag = SPQ primary_culture = latin civilized = yes capital = 749 }
+link = { tag = SRU capital = 869 }
+link = { tag = SSU government = democracy civilized = yes capital = 1844 }
+link = { tag = STL government = democracy civilized = yes capital = 2231 }
+link = { tag = STV government = democracy civilized = yes capital = 2409 }
+link = { tag = STY civilized = yes capital = 616 }
+link = { tag = SUE primary_culture = suebi civilized = yes capital = 518 }
+link = { tag = SUK capital = 1355 }
+link = { tag = SUR government = hms_government civilized = yes capital = 2240 }
+link = { tag = SWA primary_culture = swahili capital = 2024 }
+link = { tag = SYO capital = 1982 }
+link = { tag = TAH capital = 801 primary_culture = polynesian }
+link = { tag = TAJ primary_culture = tajik government = democracy civilized = yes capital = 1207 }
+link = { tag = TAM civilized = yes capital = 1082 }
+link = { tag = TBK capital = 2067 }
+link = { tag = TBZ civilized = yes capital = 882 }
+link = { tag = TER government = theocracy civilized = yes capital = 572 }
+link = { tag = TEU government = theocracy civilized = yes capital = 695 }
+link = { tag = THU civilized = yes capital = 554 }
+link = { tag = TIM capital = 1199 }
+link = { tag = TIR government = theocracy civilized = yes capital = 612 }
+link = { tag = TKG capital = 1649 }
+link = { tag = TOK capital = 1369 }
+link = { tag = TRL primary_culture = horse government = theocracy civilized = yes capital = 2131 }
+link = { tag = TTB government = democracy civilized = yes capital = 2237 }
+link = { tag = TUL civilized = yes capital = 455 }
+link = { tag = TVE civilized = yes capital = 998 }
+link = { tag = TYR civilized = yes capital = 255 }
+link = { tag = UGR primary_culture = ugrian civilized = yes capital = 1077 }
+link = { tag = ULM civilized = yes capital = 593 }
+link = { tag = ULS civilized = yes capital = 254 }
+link = { tag = UND primary_culture = undead government = theocracy civilized = yes capital = 744 }
+link = { tag = UNY government = democracy civilized = yes capital = 232 }
+link = { tag = URB civilized = yes capital = 752 }
+link = { tag = UTR civilized = yes capital = 377 }
+link = { tag = UYG primary_culture = uighur civilized = yes capital = 1594 }
+link = { tag = UZB primary_culture = uzbek civilized = yes capital = 1195 }
+link = { tag = VGO primary_culture = visigothic civilized = yes capital = 455 }
+link = { tag = VIJ civilized = yes capital = 1313 }
+link = { tag = VRM government = democracy civilized = yes capital = 246 }
+link = { tag = WBG government = theocracy civilized = yes capital = 597 }
+link = { tag = WLY capital = 1854 }
+link = { tag = WSF primary_culture = polish civilized = yes capital = 706 }
+link = { tag = WSH government = democracy civilized = yes capital = 3833 }
+link = { tag = WSI government = democracy civilized = yes capital = 2237 }
+link = { tag = WUU capital = 1612 }
+link = { tag = XEO primary_culture = ashkenazi government = democracy civilized = yes capital = 706 }
+link = { tag = XIA capital = 1612 }
+link = { tag = YAR civilized = yes capital = 1001 }
+link = { tag = YOR civilized = yes capital = 282 }
+link = { tag = YUA primary_culture = mongol civilized = yes capital = 1612 }
+link = { tag = ZAP primary_culture = zapotec capital = 2177 }
+link = { tag = ZAZ government = presidential_dictatorship capital = 976 }
+link = { tag = ZIM capital = 2068 }
+link = { tag = OSP capital = 487 primary_culture = oldspain }
+link = { tag = VAN capital = 706 primary_culture = vandal civilized = yes }
+link = { tag = ENS primary_culture = danish add_accepted_culture = british civilized = yes capital = 372 }
+link = { tag = SRB primary_culture = sorbian religion = catholic capital = 549 civilized = yes }
+link = { tag = DNL primary_culture = elsinorian add_accepted_culture = danish civilized = yes capital = 3608 }
+link = { tag = SAB primary_culture = sabellian civilized = yes }
+link = { tag = LGU primary_culture = old_ligurian civilized = yes }
+link = { tag = VNT primary_culture = venetic civilized = yes }
+link = { tag = SKL primary_culture = siculian civilized = yes }
+link = { tag = LEP primary_culture = lepontic civilized = yes }
+link = { tag = MRL primary_culture = morlach add_accepted_culture = north_italian civilized = yes capital = 780 religion = catholic }
+link = { tag = PHO government = democracy primary_culture = phoenician religion = canaanite civilized = yes capital = 3361 }
+link = { tag = PRT primary_culture = pruthenian religion = catholic civilized = yes capital = 695 }
+link = { tag = PCH primary_culture = pecheneg }
+link = { tag = SMT primary_culture = sarmatian }
+link = { tag = TOC primary_culture = tocharian }

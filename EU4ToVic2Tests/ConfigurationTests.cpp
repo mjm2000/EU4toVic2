@@ -439,3 +439,30 @@ TEST(EU4ToVic2_ConfigurationTests, HybridCanBeEnabled)
 
 	ASSERT_TRUE(testConfiguration.isHpmEnabled());
 }
+
+TEST(EU4ToVic2_ConfigurationTests, GFMSwapsVic2PathToTheMod)
+{
+	Configuration testConfiguration;
+	std::stringstream input("Vic2directory = \"C:\\Vic2Path\"\nhybrid_mod = \"3\"");
+	commonItems::ConverterVersion converterVersion;
+	const auto folderExists = [](const std::filesystem::path& folder) {
+		return folder == "C:\\Vic2Path/mod/GFM" || fakeDoesFolderExist(folder);
+	};
+	testConfiguration.instantiate(input, converterVersion, folderExists, fakeDoesFileExist);
+
+	EXPECT_TRUE(testConfiguration.isGfmEnabled());
+	EXPECT_TRUE(testConfiguration.isHybridEnabled());
+	EXPECT_FALSE(testConfiguration.isHpmEnabled());
+	EXPECT_EQ("C:\\Vic2Path/mod/GFM", testConfiguration.getVic2Path());
+	EXPECT_EQ("C:\\Vic2Path", testConfiguration.getVanillaVic2Path());
+	EXPECT_EQ("configurables/GFM", testConfiguration.getHybridFolder());
+}
+
+TEST(EU4ToVic2_ConfigurationTests, MissingGFMFails)
+{
+	Configuration testConfiguration;
+	std::stringstream input("Vic2directory = \"C:\\Vic2Path\"\nhybrid_mod = \"3\"");
+	commonItems::ConverterVersion converterVersion;
+
+	EXPECT_THROW(testConfiguration.instantiate(input, converterVersion, fakeDoesFolderExist, fakeDoesFileExist), std::runtime_error);
+}

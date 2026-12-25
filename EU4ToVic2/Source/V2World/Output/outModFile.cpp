@@ -6,6 +6,12 @@ std::ostream& V2::operator<<(std::ostream& output, const ModFile& modFile)
 	output << "name = \"Converted - " << Localisation::convert(theConfiguration.getActualName().string()) << "\"\n";
 	output << "path = \"mod/" << theConfiguration.getOutputName().string() << "\"\n";
 	output << "user_dir = \"" << theConfiguration.getOutputName().string() << "\"\n";
+	if (theConfiguration.isGfmEnabled())
+	{
+		// GFM does the same. Vanilla events and decisions would otherwise run next to GFM's.
+		for (const auto* folder: {"history", "events", "decisions", "tutorial"})
+			output << "replace_path = \"" << folder << "\"\n";
+	}
 	output << "replace = \"history/provinces\"\n";
 	output << "replace = \"history/countries\"\n";
 	output << "replace = \"history/diplomacy\"\n";

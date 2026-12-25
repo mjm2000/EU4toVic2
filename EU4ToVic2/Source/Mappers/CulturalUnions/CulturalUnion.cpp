@@ -9,7 +9,7 @@ mappers::CulturalUnion::CulturalUnion(std::istream& theStream)
 	parseStream(theStream);
 	clearRegisteredKeywords();
 
-	if (theConfiguration.isHpmEnabled() && !hpm.empty())
+	if (theConfiguration.isHybridEnabled() && !hpm.empty())
 	{
 		tags = hpm;
 	}

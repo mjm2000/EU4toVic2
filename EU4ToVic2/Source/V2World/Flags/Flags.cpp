@@ -21,6 +21,7 @@ void V2::Flags::setV2Tags(const std::map<std::string, std::shared_ptr<Country>>&
 	determineUseableFlags();
 	getRequiredTags(V2Countries);
 	mapTrivialTags();
+	mapModFlags(V2Countries, countryMapper);
 
 	std::vector<std::shared_ptr<Country>> colonialFail;
 
@@ -278,8 +279,62 @@ void V2::Flags::output() const
 {
 	createOutputFolders();
 	copyFlags();
+	createModFlags();
 	createCustomFlags();
 	createColonialFlags();
+	if (theConfiguration.isGfmEnabled())
+		createSlotFlags();
+}
+
+void V2::Flags::mapModFlags(const std::map<std::string, std::shared_ptr<Country>>& V2Countries, const mappers::CountryMappings& countryMapper)
+{
+	// Nations added by a mod which have no Vic2 counterpart come with flags of their own.
+	for (const auto& [tag, country]: V2Countries)
+	{
+		const auto& sourceCountry = country->getSourceCountry();
+		if (!sourceCountry || !requiredTags.contains(tag) || !countryMapper.isModTag(sourceCountry->getTag()))
+			continue;
+		for (const auto& mod: theConfiguration.getMods())
+		{
+			const auto flagFile = mod.path / "gfx/flags" / (sourceCountry->getTag() + ".tga");
+			if (commonItems::DoesFileExist(flagFile))
+				modFlagMapping[tag] = flagFile;
+		}
+		if (modFlagMapping.contains(tag))
+			requiredTags.erase(tag);
+	}
+}
+
+void V2::Flags::createSlotFlags() const
+{
+	// GFM gives its four forms of colonial companies separate flags.
+	const auto flagFolder = "output" / theConfiguration.getOutputName() / "gfx/flags";
+	std::set<std::string> tags;
+	for (const auto& file: commonItems::GetAllFilesInFolder(flagFolder))
+		tags.insert(file.string().substr(0, 3));
+	for (const auto& tag: tags)
+		for (const auto* slot: {"_slot1.tga", "_slot2.tga", "_slot3.tga", "_slot4.tga"})
+		{
+			const auto& tagItr = tagMap.find(tag);
+			auto source = theConfiguration.getVic2Path() / "gfx/flags" / ((tagItr != tagMap.end() ? tagItr->second : tag) + slot);
+			if (!commonItems::DoesFileExist(source) || tagItr == tagMap.end())
+				source = flagFolder / (tag + ".tga");
+			if (commonItems::DoesFileExist(source))
+				std::filesystem::copy_file(source, flagFolder / (tag + slot), std::filesystem::copy_options::overwrite_existing);
+		}
+}
+
+void V2::Flags::createModFlags() const
+{
+	const auto flagFolder = "output" / theConfiguration.getOutputName() / "gfx/flags";
+	for (const auto& [tag, flagFile]: modFlagMapping)
+	{
+		if (!createResizedFlag(flagFile, flagFolder / (tag + ".tga")))
+			throw std::runtime_error("Could not convert flag " + flagFile.string() + " for " + tag);
+		for (const auto& suffix: flagFileSuffixes)
+			if (suffix != ".tga")
+				std::filesystem::copy_file(flagFolder / (tag + ".tga"), flagFolder / (tag + suffix), std::filesystem::copy_options::overwrite_existing);
+	}
 }
 
 void V2::Flags::createOutputFolders()
@@ -289,7 +344,9 @@ void V2::Flags::createOutputFolders()
 
 void V2::Flags::copyFlags() const
 {
-	const std::vector<std::filesystem::path> availableFlagFolders = {"flags", theConfiguration.getVic2Path() / "gfx/flags"};
+	std::vector<std::filesystem::path> availableFlagFolders = {"flags", theConfiguration.getVic2Path() / "gfx/flags"};
+	if (theConfiguration.isGfmEnabled()) // GFM uses some of our tags for other nations
+		std::ranges::reverse(availableFlagFolders);
 	for (const auto& tagMapping: tagMap)
 	{
 		const auto V2Tag = tagMapping.first;
@@ -410,23 +467,14 @@ void V2::Flags::createColonialFlags() const
 			{
 				auto sourceFlagPath = folderPath / (baseFlag + suffix);
 
-				auto overlordFlag = tagMap.find(overlord);
-				if (overlordFlag == tagMap.end())
-					throw std::runtime_error("No flag exists for " + V2Tag + "'s overlord " + overlord + ". Cannot create colony flag.");
-
-				auto overlordFlagPath = folderPath / (overlordFlag->second + ".tga");
-				flagFileFound = commonItems::DoesFileExist(sourceFlagPath) && commonItems::DoesFileExist(overlordFlagPath);
-				if (flagFileFound)
-				{
-					auto destFlagPath = "output" / theConfiguration.getOutputName() / "gfx/flags" / (V2Tag + suffix);
-					createColonialFlag(overlordFlagPath, sourceFlagPath, destFlagPath);
-				}
-				else
-				{
-					if (!commonItems::DoesFileExist(sourceFlagPath))
-						throw std::runtime_error("Could not find " + sourceFlagPath.string());
-					throw std::runtime_error("Could not find " + overlordFlagPath.string());
-				}
+				// flags are already in the output, whether ours, of the hybrid mod or from EU4.
+				auto overlordFlagPath = "output" / theConfiguration.getOutputName() / "gfx/flags" / (overlord + ".tga");
+				if (!commonItems::DoesFileExist(sourceFlagPath))
+					throw std::runtime_error("Could not find " + sourceFlagPath.string());
+				auto destFlagPath = "output" / theConfiguration.getOutputName() / "gfx/flags" / (V2Tag + suffix);
+				// The overlord may itself be a colony whose flag is not drawn yet, then we go without the corner.
+				if (!commonItems::DoesFileExist(overlordFlagPath) || !createColonialFlag(overlordFlagPath, sourceFlagPath, destFlagPath))
+					std::filesystem::copy_file(sourceFlagPath, destFlagPath, std::filesystem::copy_options::overwrite_existing);
 			}
 			else
 			{

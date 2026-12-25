@@ -10,7 +10,7 @@ mappers::Culture::Culture(std::istream& theStream)
 	parseStream(theStream);
 	clearRegisteredKeywords();
 
-	if (theConfiguration.isHpmEnabled() && !hpmLastNames.empty())
+	if (theConfiguration.isHybridEnabled() && !hpmLastNames.empty())
 		lastNames = hpmLastNames;
 }
 

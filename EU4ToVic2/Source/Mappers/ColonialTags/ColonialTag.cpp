@@ -9,7 +9,7 @@ mappers::ColonialTag::ColonialTag(std::istream& theStream)
 	parseStream(theStream);
 	clearRegisteredKeywords();
 
-	if (theConfiguration.isHpmEnabled())
+	if (theConfiguration.isHybridEnabled())
 	{
 		if (!colonyTag.hpm.empty())
 		{

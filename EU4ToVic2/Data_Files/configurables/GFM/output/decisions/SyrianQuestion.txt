@@ -1,0 +1,96 @@
+political_decisions = {
+	syrian_question = {
+		potential = {
+			always = no
+		}
+		allow = {
+		}
+		effect = {
+			TUR_855 = {
+				limit = {
+					is_core = GRE
+					NOT = {
+						owned_by = BYZ
+					}
+				}
+				remove_core = GRE
+				add_core = CYP
+			}
+			EGY_843 = {
+				limit = {
+					is_core = GRE
+					NOT = {
+						owned_by = BYZ
+					}
+				}
+				add_core = CRE
+			}
+			EGY_897 = {
+				limit = {
+					is_core = IRQ
+					NOT = {
+						owned_by = IRQ
+					}
+				}
+				remove_core = IRQ
+				add_core = SYR
+			}
+			EGY_903 = {
+				limit = {
+					is_core = IRQ
+					NOT = {
+						owned_by = IRQ
+					}
+				}
+				remove_core = IRQ
+				add_core = SYR
+			}
+			900 = {
+				limit = {
+					is_core = IRQ
+					NOT = {
+						owned_by = IRQ
+					}
+				}
+				remove_core = IRQ
+				add_core = SYR
+			}
+			EGY_921 = {
+				limit = {
+					is_core = IRQ
+					NOT = {
+						owned_by = IRQ
+					}
+				}
+				remove_core = IRQ
+			}
+			EGY_921 = {
+				add_core = JOR
+			}
+			EGY_915 = {
+				limit = {
+					is_core = IRQ
+					NOT = {
+						owned_by = IRQ
+					}
+				}
+				remove_core = IRQ
+			}
+			EGY_915 = {
+				add_core = LBN
+			}
+			EGY_921 = {
+				limit = {
+					is_core = IRQ
+					NOT = {
+						owned_by = IRQ
+					}
+				}
+				remove_core = IRQ
+			}
+			EGY_921 = {
+				add_core = PLS
+			}
+		}
+	}
+}

@@ -19,7 +19,7 @@ void mappers::CustomPopShaping::loadFile(const std::filesystem::path& fileName)
 
 void mappers::CustomPopShaping::registerKeys()
 {
-	if (theConfiguration.isHpmEnabled())
+	if (theConfiguration.isHybridEnabled())
 		registerKeyword("HPM", [this](const std::string& unused, std::istream& theStream) {
 			popShapeTypesForRegions(theStream);
 		});

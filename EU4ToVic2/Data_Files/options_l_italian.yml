@@ -56,6 +56,8 @@ l_italian:
  HYBRIDMOD1: "Nessuna (opzione default)"
  HYBRIDMOD2: "HPM (Mod Progetto Storico)"
  HYBRIDMOD2TIP: "HPM deve essere installato localmente nella cartella mod di Vic2"
+ HYBRIDMOD3: "GFM (Greater Flavor Mod)"
+ HYBRIDMOD3TIP: "GFM deve essere installato localmente nella cartella mod di Vic2"
  MODNAME: "Nome della mod (opzionale):"
  MODNAMETIP: "Per favore, usa solo lettere latine"
  MODNAMETIP2: "Nome facoltativo per la mod convertita (il nome predefinito è quello del salvataggio)"

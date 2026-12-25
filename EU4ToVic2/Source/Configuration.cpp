@@ -107,6 +107,7 @@ void Configuration::instantiate(std::istream& theStream,
 	clearRegisteredKeywords();
 	setOutputName();
 	verifyHPMInstallPath(DoesFolderExist);
+	verifyGFMInstallPath(DoesFolderExist);
 	Log(LogLevel::Progress) << "3 %";
 }
 
@@ -122,6 +123,27 @@ void Configuration::verifyHPMInstallPath(bool (*DoesFolderExist)(const std::file
 		else
 			throw std::runtime_error("HPM installation cannot be found in " + Vic2Path.string() + "/mod/HPM");
 	}
+}
+
+void Configuration::verifyGFMInstallPath(bool (*DoesFolderExist)(const std::filesystem::path& path2))
+{
+	if (!isGfmEnabled())
+		return;
+	if (!DoesFolderExist(Vic2Path / "mod/GFM"))
+		throw std::runtime_error("Greater Flavor Mod installation cannot be found in " + Vic2Path.string() + "/mod/GFM");
+	VanillaVic2Path = Vic2Path; // necessary for importing province localisations
+	Vic2Path = Vic2Path / "mod/GFM";
+}
+
+std::filesystem::path Configuration::getConfigurable(const std::filesystem::path& fileName) const
+{
+	if (isGfmEnabled())
+	{
+		const auto ownFile = getHybridFolder() / fileName;
+		if (commonItems::DoesFileExist(ownFile))
+			return ownFile;
+	}
+	return "configurables" / fileName;
 }
 
 void Configuration::swapInstallationPathToHPM()

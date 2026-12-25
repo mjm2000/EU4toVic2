@@ -22,7 +22,7 @@ mappers::StartingTech::StartingTech(std::istream& theStream)
 	parseStream(theStream);
 	clearRegisteredKeywords();
 
-	if (theConfiguration.isHpmEnabled() && !hpm.empty())
+	if (theConfiguration.isHybridEnabled() && !hpm.empty())
 	{
 		name = hpm;
 	}

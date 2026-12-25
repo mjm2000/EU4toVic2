@@ -139,6 +139,8 @@ class World
 	void convertCountryFlags();
 	void updateDeadNations();
 	void copyHpmFiles() const;
+	void copyGfmFiles() const;
+	void hideVanillaHistory() const;
 	void updateCountryDetails();
 	void outputGTFO(std::map<std::string, std::shared_ptr<Country>> countries) const;
 	void outputReturnCores(std::map<std::string, std::shared_ptr<V2::Country>> countries) const;

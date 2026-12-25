@@ -10,11 +10,13 @@
 #include "Flags/Flags.h"
 #include "Log.h"
 #include "OSCompatibilityLayer.h"
+#include <algorithm>
 #include <cfloat>
 #include <filesystem>
 #include <fstream>
 #include <queue>
 #include <ranges>
+#include <regex>
 
 constexpr int MAX_EQUALITY_COUNTRIES = 5;
 constexpr int MAX_LIBERTY_COUNTRIES = 20;
@@ -28,9 +30,9 @@ V2::World::World(const EU4::World& sourceWorld,
 	Log(LogLevel::Progress) << "45 %";
 
 	Log(LogLevel::Info) << "Parsing cultural union mappings.";
-	culturalUnionMapper = std::make_unique<mappers::CulturalUnionMapper>("configurables/unions.txt");
+	culturalUnionMapper = std::make_unique<mappers::CulturalUnionMapper>(theConfiguration.getConfigurable("unions.txt"));
 	Log(LogLevel::Info) << "Parsing nationalities mappings.";
-	culturalNationalitiesMapper = std::make_unique<mappers::CulturalUnionMapper>("configurables/nationals.txt");
+	culturalNationalitiesMapper = std::make_unique<mappers::CulturalUnionMapper>(theConfiguration.getConfigurable("nationals.txt"));
 	religionMapper.scrapeCustomReligions();
 
 	Log(LogLevel::Info) << "*** Hello Vicky 2, creating world. ***";
@@ -149,7 +151,7 @@ V2::World::World(const EU4::World& sourceWorld,
 	convertCountryFlags();
 	Log(LogLevel::Progress) << "71 %";
 
-	if (theConfiguration.isHpmEnabled())
+	if (theConfiguration.isHybridEnabled())
 	{
 		Log(LogLevel::Info) << "-> Update country details";
 		updateCountryDetails();
@@ -785,7 +787,7 @@ void V2::World::importDefaultPops()
 	totalWorldPopulation = 0;
 	std::filesystem::path popsFolder;
 
-	if (theConfiguration.isHpmEnabled())
+	if (theConfiguration.isHybridEnabled())
 	{
 		popsFolder = theConfiguration.getVic2Path() / "history/pops/1836.1.1";
 	}
@@ -808,7 +810,7 @@ void V2::World::importPopsFromFile(const std::filesystem::path& filename)
 	std::list<int> popProvinces;
 	std::filesystem::path popsFolder;
 
-	if (theConfiguration.isHpmEnabled())
+	if (theConfiguration.isHybridEnabled())
 	{
 		popsFolder = theConfiguration.getVic2Path() / "history/pops/1836.1.1";
 	}
@@ -821,6 +823,8 @@ void V2::World::importPopsFromFile(const std::filesystem::path& filename)
 
 	for (const auto& [provinceID, popDetails]: popMapper.getProvincePops())
 	{
+		if (theConfiguration.isGfmEnabled() && !provinces.contains(provinceID)) // GFM lists seas and lakes with no pops.
+			continue;
 		popProvinces.push_back(provinceID);
 
 		importPopsFromProvince(provinceID, popDetails);
@@ -849,7 +853,7 @@ void V2::World::importPopsFromProvince(const int provinceID, const std::vector<m
 			// Ie. We've removed yankee from mormons, and we'll fill them later dynamically to become <majority_culture> mormons.
 			province->second->addMinorityPop(newPop);
 		}
-		province->second->addVanillaPop(newPop);
+		province->second->addVanillaPop(std::make_shared<Pop>(popDetails)); // a copy, as the minority may have parts of it blanked.
 
 		totalWorldPopulation += newPop->getSize();
 		provincePopulation += newPop->getSize();
@@ -867,12 +871,13 @@ void V2::World::importPotentialCountries()
 
 	std::ifstream v2CountriesInput;
 	std::vector<std::filesystem::path> countriesFiles;
-	if (theConfiguration.isHpmEnabled())
+	if (theConfiguration.isHybridEnabled())
 	{
 		countriesFiles.emplace_back(theConfiguration.getVic2Path() / "common/countries.txt");
-		countriesFiles.emplace_back("configurables/HPM/common/countries.txt");
+		countriesFiles.emplace_back(theConfiguration.getHybridFolder() / "common/countries.txt");
 	}
-	countriesFiles.emplace_back("blankMod/output/common/countries.txt");
+	if (!theConfiguration.isGfmEnabled()) // its list includes those of ours that are any good there.
+		countriesFiles.emplace_back("blankMod/output/common/countries.txt");
 
 	for (const auto& countriesFile: countriesFiles)
 	{
@@ -921,10 +926,14 @@ void V2::World::importPotentialCountry(const std::string& line, bool dynamicCoun
 void V2::World::initializeCultureMappers()
 {
 	Log(LogLevel::Info) << "Parsing culture mappings.";
-	cultureMapper.loadFile("configurables/culture_map.txt");
+	if (theConfiguration.isDividedColonies())
+		cultureMapper.loadFile(theConfiguration.getConfigurable("DividedColonies/culture_map.txt")); // first matching rule wins
+	cultureMapper.loadFile(theConfiguration.getConfigurable("culture_map.txt"));
 
 	Log(LogLevel::Info) << "Parsing slave culture mappings.";
-	slaveCultureMapper.loadFile("configurables/culture_map_slaves.txt");
+	if (theConfiguration.isDividedColonies())
+		slaveCultureMapper.loadFile(theConfiguration.getConfigurable("DividedColonies/culture_map_slaves.txt"));
+	slaveCultureMapper.loadFile(theConfiguration.getConfigurable("culture_map_slaves.txt"));
 
 	cultureGroupsMapper.initForV2();
 }
@@ -971,7 +980,12 @@ std::shared_ptr<V2::Country> V2::World::createOrLocateCountry(const std::string&
 	const auto& potentialCountry = potentialCountries.find(V2Tag);
 	if (potentialCountry == potentialCountries.end())
 	{
-		auto countryFileName = sourceCountry.getName() + ".txt";
+		// Files get ASCII names, both because Vic2 reads them so and because the disk may be of another opinion on accents.
+		auto countryFileName = commonItems::normalizeUTF8Path(sourceCountry.getName());
+		// Several formables of Divided Colonies share a name, and would share the file.
+		if (countryMapper.isModTag(sourceCountry.getTag()))
+			countryFileName += " " + V2Tag;
+		countryFileName += ".txt";
 		destCountry = std::make_shared<Country>(V2Tag, countryFileName, partyNameMapper, partyTypeMapper);
 	}
 	else
@@ -1042,7 +1056,7 @@ void V2::World::convertNationalValues()
 	// The rest will default anyway.
 
 	// Mod NVs override base game
-	if (theConfiguration.isHpmEnabled())
+	if (theConfiguration.isHybridEnabled())
 	{
 		for (const auto& [unused, country]: countries)
 		{
@@ -1091,6 +1105,18 @@ void V2::World::addAllPotentialCountries()
 			potentialCountry.second->initFromHistory(unreleasablesMapper, partyNameMapper, partyTypeMapper);
 			countries.insert(make_pair(potentialCountry.first, potentialCountry.second));
 		}
+	}
+
+	// Nations sharing a file would overwrite each other's parties and colors.
+	std::set<std::string> usedFiles;
+	for (const auto& [tag, country]: countries)
+	{
+		auto fileName = clipCountryFileName(country->getCommonCountryFile()).string();
+		std::ranges::transform(fileName, fileName.begin(), [](const unsigned char ch) {
+			return static_cast<char>(std::tolower(ch));
+		});
+		if (!usedFiles.insert(fileName).second)
+			country->setCommonCountryFile(country->getCommonCountryFile().stem().string().substr(0, 70) + " " + tag + ".txt");
 	}
 }
 
@@ -1605,7 +1631,7 @@ void V2::World::setupPops(const EU4::World& sourceWorld)
 
 	if (theConfiguration.getPopShaping() == Configuration::POPSHAPES::Custom)
 	{
-		popMapper.loadFile("configurables/pop_shaping.txt");
+		popMapper.loadFile(theConfiguration.getConfigurable("pop_shaping.txt"));
 	}
 	for (const auto& country: countries)
 		country.second->setupPops(popWeightRatio, popAlgorithm, provinceMapper, popMapper);
@@ -1802,13 +1828,22 @@ void V2::World::output(const commonItems::ConverterVersion& converterVersion, co
 	Log(LogLevel::Info) << "<- Writing dynamically created content";
 	outputDynamicContent();
 
-	if (theConfiguration.isHpmEnabled())
+	if (theConfiguration.isGfmEnabled())
+	{
+		copyGfmFiles();
+		outputGTFO(countries);
+		outputReturnCores(countries);
+		Log(LogLevel::Notice) << "GFM Hybrid created. Do NOT enable GFM in Vic2 launcher, just this mod.";
+	}
+	else if (theConfiguration.isHpmEnabled())
 	{
 		copyHpmFiles();
 		outputGTFO(countries);
 		outputReturnCores(countries);
 		Log(LogLevel::Notice) << "HPM Hybrid created. Do NOT enable HPM in Vic2 launcher, just this mod.";
 	}
+
+	hideVanillaHistory();
 
 	// verify countries got written
 	Log(LogLevel::Info) << "-> Verifying All Countries Written";
@@ -2104,11 +2139,11 @@ void V2::World::modifyDefines() const
 	std::ostringstream incomingDefines, incomingBookmarks;
 
 	// Edit starting date in defines + adjust GP count if needed
-	if (theConfiguration.isHpmEnabled())
+	if (theConfiguration.isHybridEnabled())
 	{
 		bool definesRemoved = std::filesystem::remove("output" / theConfiguration.getOutputName() / "common/defines.lua");
 		if (definesRemoved)
-			std::filesystem::copy_file("configurables/HPM/common/defines.lua", "output" / theConfiguration.getOutputName() / "common/defines.lua");
+			std::filesystem::copy_file(theConfiguration.getHybridFolder() / "common/defines.lua", "output" / theConfiguration.getOutputName() / "common/defines.lua");
 		else
 			throw std::runtime_error("Could not replace defines.lua");
 	}
@@ -2233,6 +2268,157 @@ std::filesystem::path V2::World::clipCountryFileName(const std::filesystem::path
 		return incoming;
 	else
 		return std::filesystem::path(incoming.stem().string().substr(0, 76) + ".txt");
+}
+
+void V2::World::hideVanillaHistory() const
+{
+	/* Vic2 reads vanilla's history alongside ours regardless of what the .mod file says, unless we have a file with the very same path.
+	 * Provinces read twice with two different owners crash the game, and vanilla's wars would start in saves from before 1836.
+	 */
+	namespace fs = std::filesystem;
+	const auto& vanilla = (theConfiguration.isHybridEnabled() ? theConfiguration.getVanillaVic2Path() : theConfiguration.getVic2Path()) / "history";
+	const auto& ours = "output" / theConfiguration.getOutputName() / "history";
+	const auto toLower = [](std::string text) {
+		std::transform(text.begin(), text.end(), text.begin(), [](const unsigned char ch) {
+			return static_cast<char>(std::tolower(ch));
+		});
+		return text;
+	};
+
+	std::set<std::string> ourPaths;
+	std::map<int, fs::path> ourProvinces;
+	for (const auto& folder: {ours / "provinces", ours / "wars"})
+	{
+		if (!commonItems::DoesFolderExist(folder))
+			continue;
+		for (const auto& entry: fs::recursive_directory_iterator(folder))
+		{
+			if (!entry.is_regular_file())
+				continue;
+			ourPaths.insert(toLower(entry.path().lexically_relative(ours).generic_string()));
+			if (const auto name = entry.path().filename().string(); std::isdigit(static_cast<unsigned char>(name[0])))
+				ourProvinces.emplace(std::stoi(name), entry.path());
+		}
+	}
+
+	for (const auto* folder: {"provinces", "wars"})
+	{
+		if (!commonItems::DoesFolderExist(vanilla / folder))
+			continue;
+		for (const auto& entry: fs::recursive_directory_iterator(vanilla / folder))
+		{
+			const auto path = entry.path().lexically_relative(vanilla);
+			if (!entry.is_regular_file() || entry.path().extension() != ".txt" || ourPaths.contains(toLower(path.generic_string())))
+				continue;
+			fs::create_directories((ours / path).parent_path());
+			const auto name = path.filename().string();
+			const auto province = std::isdigit(static_cast<unsigned char>(name[0])) ? ourProvinces.find(std::stoi(name)) : ourProvinces.end();
+			if (province != ourProvinces.end())
+				fs::copy_file(province->second, ours / path, fs::copy_options::overwrite_existing);
+			else if (folder == std::string("wars"))
+			{
+				// An empty file would be a war without any goals, and those crash the game. A war of the far future is fine.
+				std::ifstream vanillaFile(entry.path());
+				std::stringstream content;
+				content << vanillaFile.rdbuf();
+				std::ofstream(ours / path) << std::regex_replace(content.str(), std::regex(R"(\b1(\d{3}\.\d+\.\d+))"), "2$1");
+			}
+		}
+	}
+}
+
+void V2::World::copyGfmFiles() const
+{
+	/* The output is a complete copy of GFM with history, countries, cultures and religions replaced by ours. Files we have to change so they'd work
+	 * with those are in configurables/GFM/output (made by tools/make_gfm.py out of an installed GFM), and get copied over everything else.
+	 */
+	Log(LogLevel::Info) << "<- Copying GFM files";
+	namespace fs = std::filesystem;
+	constexpr auto overwrite = fs::copy_options::overwrite_existing | fs::copy_options::recursive;
+	const auto& gfm = theConfiguration.getVic2Path();
+	const auto& out = "output" / theConfiguration.getOutputName();
+
+	// map
+	fs::copy(gfm / "map", out / "map", overwrite);
+	std::ifstream gfmDefaultMap(gfm / "map/default.map");
+	std::ofstream defaultMap(out / "map/default.map");
+	if (!gfmDefaultMap.is_open() || !defaultMap.is_open())
+		throw std::runtime_error("Could not create default.map!");
+	std::string line;
+	while (std::getline(gfmDefaultMap, line))
+	{
+		if (line.starts_with("definitions"))
+			line = "definitions = \"../mod/" + theConfiguration.getOutputName().string() + "/map/definition.csv\"";
+		defaultMap << line << "\n";
+	}
+	defaultMap.close();
+
+	// Our events and decisions are made for the vanilla map and rules, except for those generated for this very save.
+	for (const auto& [folder, dynamicFiles]: {std::pair("events", &events), std::pair("decisions", &decisions)})
+	{
+		for (const auto& file: commonItems::GetAllFilesInFolder(out / folder))
+			if (!dynamicFiles->contains(file.string()))
+				fs::remove(out / folder / file);
+	}
+	fs::remove_all(out / "technologies");
+
+	for (const auto* folder: {"battleplans", "decisions", "events", "interface", "inventions", "news", "poptypes", "technologies", "tutorial", "units"})
+	{
+		if (commonItems::DoesFolderExist(gfm / folder))
+			fs::copy(gfm / folder, out / folder, overwrite);
+	}
+
+	// Vic2 uses the first translation it finds, going by file name. Ours start with 0_, and GFM has some of those as well.
+	for (const auto& file: commonItems::GetAllFilesInFolder(gfm / "localisation"))
+	{
+		auto target = out / "localisation" / file;
+		if (commonItems::DoesFileExist(target))
+			target = out / "localisation" / ("0_z_GFM_" + file.string());
+		fs::copy_file(gfm / "localisation" / file, target, fs::copy_options::overwrite_existing);
+	}
+
+	// gfx. Flags are already done.
+	for (const auto& folder: commonItems::GetAllSubfolders(gfm / "gfx"))
+	{
+		if (folder == "flags")
+			continue;
+		fs::create_directories(out / "gfx" / folder);
+		fs::copy(gfm / "gfx" / folder, out / "gfx" / folder, overwrite);
+	}
+
+	// common
+	const std::set<std::string> ourFiles = {"bookmarks.txt", "countries.txt", "country_colors.txt", "cultures.txt", "defines.lua", "religion.txt"};
+	for (const auto& file: commonItems::GetAllFilesInFolder(gfm / "common"))
+	{
+		if (!ourFiles.contains(file.string()))
+			fs::copy_file(gfm / "common" / file, out / "common" / file, fs::copy_options::overwrite_existing);
+	}
+
+	fs::copy(theConfiguration.getHybridFolder() / "output", out, overwrite);
+
+	// Our names file precedes GFM's, and must not rename nations of GFM which use the same tag as some other nation of ours.
+	std::set<std::string> gfmTags;
+	std::ifstream gfmCountries(gfm / "common/countries.txt");
+	while (std::getline(gfmCountries, line))
+	{
+		if (line.size() > 3 && line[0] != '#' && line.find("countries/") != std::string::npos)
+			gfmTags.insert(line.substr(0, 3));
+	}
+	std::ifstream namesIn(out / "localisation/0_Names.csv");
+	std::stringstream names;
+	while (std::getline(namesIn, line))
+	{
+		if (line.size() > 3 && (line[3] == ';' || line[3] == '_') && gfmTags.contains(line.substr(0, 3)))
+			continue;
+		names << line << "\n";
+	}
+	namesIn.close();
+	std::ofstream namesOut(out / "localisation/0_Names.csv");
+	if (!namesOut.is_open())
+		throw std::runtime_error("Could not update 0_Names.csv!");
+	namesOut << names.str();
+	namesOut.close();
+	// No hybridization.txt here: Vic2ToHoI4 takes its presence for an HPM map.
 }
 
 void V2::World::copyHpmFiles() const

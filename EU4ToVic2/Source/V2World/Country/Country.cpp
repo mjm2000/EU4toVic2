@@ -117,7 +117,11 @@ void V2::Country::initFromEU4Country(const EU4::Regions& eu4Regions,
 	if (!srcCountry->getRandomName().empty())
 		newCountry = true;
 
-	auto possibleFilename = getFileFromTag("blankMod/output/history/countries", tag);
+	std::optional<std::filesystem::path> possibleFilename;
+	if (theConfiguration.isGfmEnabled())
+		possibleFilename = getFileFromTag(theConfiguration.getVic2Path() / "history/countries", tag);
+	if (!possibleFilename)
+		possibleFilename = getFileFromTag("blankMod/output/history/countries", tag);
 	if (!possibleFilename)
 	{
 		possibleFilename = getFileFromTag(theConfiguration.getVic2Path() / "history/countries", tag);
@@ -188,7 +192,7 @@ void V2::Country::initFromEU4Country(const EU4::Regions& eu4Regions,
 
 void V2::Country::setHPMFlags()
 {
-	if (!theConfiguration.isHpmEnabled())
+	if (!theConfiguration.isHybridEnabled())
 		return;
 
 	if (srcCountry->getNewWorld())
@@ -552,7 +556,11 @@ void V2::Country::initFromHistory(const mappers::Unreleasables& unreleasablesMap
 	details.isReleasableVassal = unreleasablesMapper.isTagReleasable(tag);
 
 	// Don't fire up Details if there's no point.
-	auto possibleFilename = getFileFromTag("blankMod/output/history/countries", tag);
+	std::optional<std::filesystem::path> possibleFilename;
+	if (theConfiguration.isGfmEnabled())
+		possibleFilename = getFileFromTag(theConfiguration.getVic2Path() / "history/countries", tag);
+	if (!possibleFilename)
+		possibleFilename = getFileFromTag("blankMod/output/history/countries", tag);
 	if (!possibleFilename)
 		possibleFilename = getFileFromTag(theConfiguration.getVic2Path() / "history/countries", tag);
 	if (!possibleFilename)
@@ -772,7 +780,7 @@ void V2::Country::newCivConversionMethod(double topTech, int topInstitutions, co
 		totalTechs = totalTechs - srcCountry->getDipTech();
 		const auto militaryDev = srcCountry->getMilTech() / totalTechs;
 		const auto socioEconDev = srcCountry->getAdmTech() / totalTechs;
-		uncivReforms = UncivReforms(lround(civLevel), militaryDev, socioEconDev, this, theConfiguration.isHpmEnabled());
+		uncivReforms = UncivReforms(lround(civLevel), militaryDev, socioEconDev, this, theConfiguration.isHybridEnabled());
 	}
 }
 

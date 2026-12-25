@@ -30,8 +30,8 @@ mappers::TechGroups::TechGroups(std::istream& theStream)
 	parseStream(theStream);
 	clearRegisteredKeywords();
 
-	if (theConfiguration.isHpmEnabled() && !hpmCultures.empty())
+	if (theConfiguration.isHybridEnabled() && !hpmCultures.empty())
 		cultures = hpmCultures;
-	if (theConfiguration.isHpmEnabled() && hpmWesternization != 0)
+	if (theConfiguration.isHybridEnabled() && hpmWesternization != 0)
 		westernization = hpmWesternization;
 }

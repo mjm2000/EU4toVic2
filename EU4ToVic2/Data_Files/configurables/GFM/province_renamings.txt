@@ -1,0 +1,1655 @@
+# Made by tools/make_gfm.py - change that, or the file this was made from, instead.
+# This file is used to renale vic2 provinces according to vic2 cultures.
+# This is an UTF8 file, take heed it stays that way. Do NOT use any characters
+# that do not have win1252 representation though! Vic2 is same as EU4 in this regard,
+# its fonts are limited to 255 latin1 characters!
+
+link = { province = 1 culture = americano name = "Juan Bodega" }
+link = { province = 1 culture = brazilian name = "Juan Bodega" }
+link = { province = 1 culture = byelorussian name = "Novy Arkhangelsk" }
+link = { province = 1 culture = caddoan name = "Sheet'ká" }
+link = { province = 1 culture = caribeno name = "Juan Bodega" }
+link = { province = 1 culture = catalan name = "Juan Bodega" }
+link = { province = 1 culture = central_algonquian name = "Sheet'ká" }
+link = { province = 1 culture = central_american name = "Juan Bodega" }
+link = { province = 1 culture = cherokee name = "Sheet'ká" }
+link = { province = 1 culture = eastern_algonquian name = "Sheet'ká" }
+link = { province = 1 culture = eskaleut name = "Sheet'ká" }
+link = { province = 1 culture = galician name = "Juan Bodega" }
+link = { province = 1 culture = iroquoian name = "Sheet'ká" }
+link = { province = 1 culture = metis name = "Sheet'ká" }
+link = { province = 1 culture = mexican name = "Juan Bodega" }
+link = { province = 1 culture = morado name = "Juan Bodega" }
+link = { province = 1 culture = muskogean name = "Sheet'ká" }
+link = { province = 1 culture = na_dene name = "Sheet'ká" }
+link = { province = 1 culture = native_american_minor name = "Sheet'ká" }
+link = { province = 1 culture = north_andean name = "Juan Bodega" }
+link = { province = 1 culture = novvymir name = "Novy Arkhangelsk" }
+link = { province = 1 culture = penutian name = "Sheet'ká" }
+link = { province = 1 culture = plains_algonquian name = "Sheet'ká" }
+link = { province = 1 culture = portuguese name = "Juan Bodega" }
+link = { province = 1 culture = russian name = "Novy Arkhangelsk" }
+link = { province = 1 culture = siouan name = "Sheet'ká" }
+link = { province = 1 culture = smugly name = "Novy Arkhangelsk" }
+link = { province = 1 culture = sonoran name = "Sheet'ká" }
+link = { province = 1 culture = south_andean name = "Juan Bodega" }
+link = { province = 1 culture = spanish name = "Juan Bodega" }
+link = { province = 1 culture = sureno name = "Juan Bodega" }
+link = { province = 1 culture = ukrainian name = "Novy Arkhangelsk" }
+link = { province = 1 culture = yuzhny name = "Novy Arkhangelsk" }
+link = { province = 6 culture = afer name = "Albus Equus" }
+link = { province = 6 culture = africaine name = "Blancheval" }
+link = { province = 6 culture = africano name = "Biancavallo" }
+link = { province = 6 culture = afro_french name = "Blancheval" }
+link = { province = 6 culture = afro_brazilian name = "Cavalo Branco" }
+link = { province = 6 culture = afro_greek name = "Aspro Álogo" }
+link = { province = 6 culture = afro_italian name = "Biancavallo" }
+link = { province = 6 culture = afro_norse name = "Hvíthestur" }
+link = { province = 6 culture = afro_slavic name = "Belaya Loshad" }
+link = { province = 6 culture = albanian name = "Kalë i Bardhë" }
+link = { province = 6 culture = alexandrine name = "Aspro Álogo" }
+link = { province = 6 culture = all_italian name = "Biancavallo" }
+link = { province = 6 culture = americano name = "Caballo Blanco" }
+link = { province = 6 culture = amerikaner name = "Weißpferd" }
+link = { province = 6 culture = anatolian name = "Aspro Álogo" }
+link = { province = 6 culture = andalucian name = "Hisan 'Abyad" }
+link = { province = 6 culture = armenian name = "Spitak Dzin" }
+link = { province = 6 culture = ashkenazi name = "Sus-Lavan" }
+link = { province = 6 culture = assamese name = "Saphed Ghoda" }
+link = { province = 6 culture = australiano name = "Biancavallo" }
+link = { province = 6 culture = australienne name = "Blancheval" }
+link = { province = 6 culture = australus name = "Albus Equus" }
+link = { province = 6 culture = avadhi name = "Saphed Ghoda" }
+link = { province = 6 culture = azerbaijani name = "Ag' At" }
+link = { province = 6 culture = bai name = "Bai Ma" }
+link = { province = 6 culture = bedouin name = "Hisan 'Abyad" }
+link = { province = 6 culture = han_chinese name = "Bai Ma" }
+link = { province = 6 culture = bengali name = "Sâdâ Ghôrâ" }
+link = { province = 6 culture = bihari name = "Saphed Ghoda" }
+link = { province = 6 culture = boer name = "Witperd" }
+link = { province = 6 culture = dayak name = "Kuda Putih" }
+link = { province = 6 culture = bosniak name = "Beli Konj" }
+link = { province = 6 culture = brazilian name = "Cavalo Branco" }
+link = { province = 6 culture = bulgarian name = "Byal Kon" }
+link = { province = 6 culture = burmese name = "Myinn Hpyauu" }
+link = { province = 6 culture = byelorussian name = "Biely Kon" }
+link = { province = 6 culture = camite name = "Sus-Lavan" }
+link = { province = 6 culture = caribeno name = "Caballo Blanco" }
+link = { province = 6 culture = catalan name = "Cavall Blanc" }
+link = { province = 6 culture = central_american name = "Caballo Blanco" }
+link = { province = 6 culture = crni name = "Beli Konj" }
+link = { province = 6 culture = croat name = "Bijeli Konj" }
+link = { province = 6 culture = czarny name = "Bialy Kon" }
+link = { province = 6 culture = czech name = "Bílý Kun" }
+link = { province = 6 culture = dakshin name = "Saphed Ghoda" }
+link = { province = 6 culture = danish name = "Hvidehest" }
+link = { province = 6 culture = delian name = "Fehér Ló" }
+link = { province = 6 culture = dhen name = "Bach Mã" }
+link = { province = 6 culture = dinajidad name = "Asp Safêd" }
+link = { province = 6 culture = dongren name = "Bai Ma" }
+link = { province = 6 culture = dutch name = "Witpaard" }
+link = { province = 6 culture = ealimi name = "Hisan 'Abyad" }
+link = { province = 6 culture = elsinorian name = "Hvidehest" }
+link = { province = 6 culture = esmer name = "Beyaz At" }
+link = { province = 6 culture = estonian name = "Valge Hobune" }
+link = { province = 6 culture = fekete name = "Fehér Ló" }
+link = { province = 6 culture = filipino name = "Puting Kabayo" }
+link = { province = 6 culture = finnish name = "Valkoinen Hevonen" }
+link = { province = 6 culture = flemish name = "Witpaard" }
+link = { province = 6 culture = foederatus name = "Albus Equus" }
+link = { province = 6 culture = frankish name = "Witpaard" }
+link = { province = 6 culture = french name = "Blancheval" }
+link = { province = 6 culture = french_canadian name = "Blancheval" }
+link = { province = 6 culture = frencharab name = "Hisan 'Abyad" }
+link = { province = 6 culture = galician name = "Cabalo Branco" }
+link = { province = 6 culture = georgian name = "T'etri Tskheni" }
+link = { province = 6 culture = german name = "Weißpferd" }
+link = { province = 6 culture = greek name = "Aspro Álogo" }
+link = { province = 6 culture = gujarati name = "Saphêda Ghôdô" }
+link = { province = 6 culture = guney name = "Beyaz At" }
+link = { province = 6 culture = hakka name = "Bai Ma" }
+link = { province = 6 culture = hawaiian name = "Lio Ke'oke'o" }
+link = { province = 6 culture = heiren name = "Bai Ma" }
+link = { province = 6 culture = hnedy name = "Bílý Kun" }
+link = { province = 6 culture = hulwud name = "Sus-Lavan" }
+link = { province = 6 culture = hungarian name = "Fehér Ló" }
+link = { province = 6 culture = icelandic name = "Hvíthestur" }
+link = { province = 6 culture = ifriqi name = "Hisan 'Abyad" }
+link = { province = 6 culture = illyrian name = "Kalë i Bardhë" }
+link = { province = 6 culture = irish name = "Capall Bán" }
+link = { province = 6 culture = israeli name = "Sus-Lavan" }
+link = { province = 6 culture = italoamericano name = "Biancavallo" }
+link = { province = 6 culture = janalem name = "Tsagaan Mori" }
+link = { province = 6 culture = janub name = "Asp Safêd" }
+link = { province = 6 culture = janubii name = "Hisan 'Abyad" }
+link = { province = 6 culture = japanese name = "Hakuba" }
+link = { province = 6 culture = javan name = "Kuda Putih" }
+link = { province = 6 culture = jizni name = "Bílý Kun" }
+link = { province = 6 culture = juzhno name = "Beli Konj" }
+link = { province = 6 culture = kaala name = "Saphed Ghoda" }
+link = { province = 6 culture = kaifeng name = "Sus-Lavan" }
+link = { province = 6 culture = kanauji name = "Saphed Ghoda" }
+link = { province = 6 culture = kannada name = "Bili Kudure" }
+link = { province = 6 culture = kashmiri name = "Saphed Ghoda" }
+link = { province = 6 culture = kazak name = "Aq Jïlqï" }
+link = { province = 6 culture = khmer name = "Sehs" }
+link = { province = 6 culture = kirgiz name = "Ak At" }
+link = { province = 6 culture = knaanic name = "Sus-Lavan" }
+link = { province = 6 culture = korean name = "Baegma" }
+link = { province = 6 culture = kurdish name = "Hespê Spî" }
+link = { province = 6 culture = laaz name = "Sus-Lavan" }
+link = { province = 6 culture = lao name = "Ma Khav" }
+link = { province = 6 culture = latin name = "Albus Equus" }
+link = { province = 6 culture = latvian name = "Balts Zirgs" }
+link = { province = 6 culture = lithuanian name = "Baltas Žirgas" }
+link = { province = 6 culture = lounast name = "Valge Hobune" }
+link = { province = 6 culture = lumenoua name = "Cal Alb" }
+link = { province = 6 culture = bulgarian name = "Bel Konj" }
+link = { province = 6 culture = maghrebi name = "Hisan 'Abyad" }
+link = { province = 6 culture = magnagreek name = "Aspro Álogo" }
+link = { province = 6 culture = magogic name = "Sus-Lavan" }
+link = { province = 6 culture = malay name = "Kuda Putih" }
+link = { province = 6 culture = malayalam name = "Vellakkutira" }
+link = { province = 6 culture = maltese name = "Ziemel l-Abjad" }
+link = { province = 6 culture = manchu name = "Bai Ma" }
+link = { province = 6 culture = manipuri name = "Saphed Ghoda" }
+link = { province = 6 culture = marathi name = "Pândharâ Ghôdâ" }
+link = { province = 6 culture = mashriqi name = "Hisan 'Abyad" }
+link = { province = 6 culture = mavro name = "Aspro Álogo" }
+link = { province = 6 culture = mexican name = "Caballo Blanco" }
+link = { province = 6 culture = miao name = "Bai Ma" }
+link = { province = 6 culture = min_culture name = "Bai Ma" }
+link = { province = 6 culture = misrayim name = "Sus-Lavan" }
+link = { province = 6 culture = misri name = "Hisan 'Abyad" }
+link = { province = 6 culture = mizrahi name = "Sus-Lavan" }
+link = { province = 6 culture = moluccan name = "Kuda Putih" }
+link = { province = 6 culture = mongol name = "Tsagaan Mori" }
+link = { province = 6 culture = morado name = "Caballo Blanco" }
+link = { province = 6 culture = morlach name = "Biancavallo" }
+link = { province = 6 culture = mustvalge name = "Valge Hobune" }
+link = { province = 6 culture = han_chinese name = "Bai Ma" }
+link = { province = 6 culture = nanren name = "Bai Ma" }
+link = { province = 6 culture = nayeduniya name = "Saphed Ghoda" }
+link = { province = 6 culture = negru name = "Cal Alb" }
+link = { province = 6 culture = neokosmi name = "Aspro Álogo" }
+link = { province = 6 culture = nepali name = "Sêtô Ghôdâ" }
+link = { province = 6 culture = nieuwereld name = "Witpaard" }
+link = { province = 6 culture = north_andean name = "Caballo Blanco" }
+link = { province = 6 culture = north_german name = "Weißpferd" }
+link = { province = 6 culture = north_italian name = "Biancavallo" }
+link = { province = 6 culture = norwegian name = "Hvithest" }
+link = { province = 6 culture = notios name = "Aspro Álogo" }
+link = { province = 6 culture = nouvellien name = "Blancheval" }
+link = { province = 6 culture = novisvet name = "Beli Konj" }
+link = { province = 6 culture = novvymir name = "Belaya Loshad" }
+link = { province = 6 culture = novysvet name = "Bílý Kun" }
+link = { province = 6 culture = nowyswiat name = "Bialy Kon" }
+link = { province = 6 culture = occitan name = "Blancheval" }
+link = { province = 6 culture = oldpommeranian name = "Bialy Kon" }
+link = { province = 6 culture = ontustik name = "Tsagaan Mori" }
+link = { province = 6 culture = oriya name = "Saphed Ghoda" }
+link = { province = 6 culture = outremer name = "Blancheval" }
+link = { province = 6 culture = panjabi name = "Citâ Ghôrâ" }
+link = { province = 6 culture = pashtun name = "Spin As" }
+link = { province = 6 culture = persian name = "Asp Safêd" }
+link = { province = 6 culture = phianam name = "Bach Mã" }
+link = { province = 6 culture = picard name = "Blancheval" }
+link = { province = 6 culture = pictish name = "Capall Bán" }
+link = { province = 6 culture = polish name = "Bialy Kon" }
+link = { province = 6 culture = poludniowy name = "Bialy Kon" }
+link = { province = 6 culture = portuguese name = "Cavalo Branco" }
+link = { province = 6 culture = pruthenian name = "Baltas Žirgas" }
+link = { province = 6 culture = qalindigi name = "Tsagaan Mori" }
+link = { province = 6 culture = rajput name = "Saphed Ghoda" }
+link = { province = 6 culture = romanian name = "Cal Alb" }
+link = { province = 6 culture = russian name = "Belaya Loshad" }
+link = { province = 6 culture = saahi name = "Asp Safêd" }
+link = { province = 6 culture = schwarzreicher name = "Weißpferd" }
+link = { province = 6 culture = sephardic name = "Sus-Lavan" }
+link = { province = 6 culture = serb name = "Beli Konj" }
+link = { province = 6 culture = sindi name = "Saphed Ghoda" }
+link = { province = 6 culture = sinhala name = "Sudu Asvayâ" }
+link = { province = 6 culture = slovak name = "Biely Kôn" }
+link = { province = 6 culture = slovene name = "Beli Konj" }
+link = { province = 6 culture = smugly name = "Belaya Loshad" }
+link = { province = 6 culture = sorbian name = "Bialy Kon" }
+link = { province = 6 culture = south_andean name = "Caballo Blanco" }
+link = { province = 6 culture = south_german name = "Weißpferd" }
+link = { province = 6 culture = south_italian name = "Biancavallo" }
+link = { province = 6 culture = spanish name = "Caballo Blanco" }
+link = { province = 6 culture = sudic name = "Cal Alb" }
+link = { province = 6 culture = sudreicher name = "Weißpferd" }
+link = { province = 6 culture = sureno name = "Caballo Blanco" }
+link = { province = 6 culture = svart name = "Hvíthestur" }
+link = { province = 6 culture = swedish name = "Vithäst" }
+link = { province = 6 culture = swiss name = "Weißpferd" }
+link = { province = 6 culture = sydlig name = "Hvíthestur" }
+link = { province = 6 culture = tajik name = "Aspi Safed" }
+link = { province = 6 culture = tamil name = "Vellai Kutirai" }
+link = { province = 6 culture = telegu name = "Tella Gurram" }
+link = { province = 6 culture = thai name = "Mâ Khâw" }
+link = { province = 6 culture = thegioimoi name = "Bach Mã" }
+link = { province = 6 culture = turkish name = "Beyaz At" }
+link = { province = 6 culture = turkmen name = "Ak At" }
+link = { province = 6 culture = uighur name = "Aq At" }
+link = { province = 6 culture = ujvilag name = "Fehér Ló" }
+link = { province = 6 culture = ukrainian name = "Bilyy Kin" }
+link = { province = 6 culture = usmailmian name = "Valge Hobune" }
+link = { province = 6 culture = uzbek name = "Oq Ot" }
+link = { province = 6 culture = vietnamese name = "Bach Mã" }
+link = { province = 6 culture = vinlander name = "Hvíthestur" }
+link = { province = 6 culture = wallonian name = "Blancheval" }
+link = { province = 6 culture = welsh name = "Capall Bán" }
+link = { province = 6 culture = wenedyk name = "Bialy Kon" }
+link = { province = 6 culture = western_slavic name = "Bialy Kon" }
+link = { province = 6 culture = yenidun name = "Beyaz At" }
+link = { province = 6 culture = yevanic name = "Sus-Lavan" }
+link = { province = 6 culture = yi name = "Bai Ma" }
+link = { province = 6 culture = yue name = "Bai Ma" }
+link = { province = 6 culture = yuzhny name = "Belaya Loshad" }
+link = { province = 6 culture = zarphatic name = "Sus-Lavan" }
+link = { province = 6 culture = zhuang name = "Bai Ma" }
+link = { province = 6 culture = zuidelijk name = "Witpaard" }
+link = { province = 15 culture = americano name = "Narváez" }
+link = { province = 15 culture = boer name = "Van Coevorden" }
+link = { province = 15 culture = brazilian name = "Narváez" }
+link = { province = 15 culture = caddoan name = "Lhq'á:lets" }
+link = { province = 15 culture = caribeno name = "Narváez" }
+link = { province = 15 culture = catalan name = "Narváez" }
+link = { province = 15 culture = central_algonquian name = "Lhq'á:lets" }
+link = { province = 15 culture = central_american name = "Narváez" }
+link = { province = 15 culture = cherokee name = "Lhq'á:lets" }
+link = { province = 15 culture = dutch name = "Van Coevorden" }
+link = { province = 15 culture = eastern_algonquian name = "Lhq'á:lets" }
+link = { province = 15 culture = eskaleut name = "Lhq'á:lets" }
+link = { province = 15 culture = flemish name = "Van Coevorden" }
+link = { province = 15 culture = galician name = "Narváez" }
+link = { province = 15 culture = iroquoian name = "Lhq'á:lets" }
+link = { province = 15 culture = metis name = "Lhq'á:lets" }
+link = { province = 15 culture = mexican name = "Narváez" }
+link = { province = 15 culture = morado name = "Narváez" }
+link = { province = 15 culture = muskogean name = "Lhq'á:lets" }
+link = { province = 15 culture = na_dene name = "Lhq'á:lets" }
+link = { province = 15 culture = native_american_minor name = "Lhq'á:lets" }
+link = { province = 15 culture = nieuwereld name = "Van Coevorden" }
+link = { province = 15 culture = north_andean name = "Narváez" }
+link = { province = 15 culture = penutian name = "Lhq'á:lets" }
+link = { province = 15 culture = plains_algonquian name = "Lhq'á:lets" }
+link = { province = 15 culture = portuguese name = "Narváez" }
+link = { province = 15 culture = siouan name = "Lhq'á:lets" }
+link = { province = 15 culture = sonoran name = "Lhq'á:lets" }
+link = { province = 15 culture = south_andean name = "Narváez" }
+link = { province = 15 culture = spanish name = "Narváez" }
+link = { province = 15 culture = sureno name = "Narváez" }
+link = { province = 15 culture = zuidelijk name = "Van Coevorden" }
+link = { province = 20 culture = africaine name = "Anse-au-Sable" }
+link = { province = 20 culture = afro_french name = "Anse-au-Sable" }
+link = { province = 20 culture = australienne name = "Anse-au-Sable" }
+link = { province = 20 culture = french name = "Anse-au-Sable" }
+link = { province = 20 culture = nouvellien name = "Anse-au-Sable" }
+link = { province = 20 culture = occitan name = "Anse-au-Sable" }
+link = { province = 20 culture = picard name = "Anse-au-Sable" }
+link = { province = 21 culture = caddoan name = "Nintle Moos Chin" }
+link = { province = 21 culture = central_algonquian name = "Nintle Moos Chin" }
+link = { province = 21 culture = cherokee name = "Nintle Moos Chin" }
+link = { province = 21 culture = eastern_algonquian name = "Nintle Moos Chin" }
+link = { province = 21 culture = eskaleut name = "Nintle Moos Chin" }
+link = { province = 21 culture = iroquoian name = "Nintle Moos Chin" }
+link = { province = 21 culture = metis name = "Nintle Moos Chin" }
+link = { province = 21 culture = muskogean name = "Nintle Moos Chin" }
+link = { province = 21 culture = na_dene name = "Nintle Moos Chin" }
+link = { province = 21 culture = native_american_minor name = "Nintle Moos Chin" }
+link = { province = 21 culture = penutian name = "Nintle Moos Chin" }
+link = { province = 21 culture = plains_algonquian name = "Nintle Moos Chin" }
+link = { province = 21 culture = siouan name = "Nintle Moos Chin" }
+link = { province = 21 culture = sonoran name = "Nintle Moos Chin" }
+link = { province = 37 culture = danish name = "Lamprey" }
+link = { province = 37 culture = icelandic name = "Lamprey" }
+link = { province = 37 culture = norwegian name = "Lamprey" }
+link = { province = 37 culture = svart name = "Lamprey" }
+link = { province = 37 culture = swedish name = "Lamprey" }
+link = { province = 37 culture = sydlig name = "Lamprey" }
+link = { province = 37 culture = vinlander name = "Lamprey" }
+link = { province = 2595 culture = caddoan name = "Salliq" }
+link = { province = 2595 culture = central_algonquian name = "Salliq" }
+link = { province = 2595 culture = cherokee name = "Salliq" }
+link = { province = 2595 culture = eastern_algonquian name = "Salliq" }
+link = { province = 2595 culture = eskaleut name = "Salliq" }
+link = { province = 2595 culture = iroquoian name = "Salliq" }
+link = { province = 2595 culture = metis name = "Salliq" }
+link = { province = 2595 culture = muskogean name = "Salliq" }
+link = { province = 2595 culture = na_dene name = "Salliq" }
+link = { province = 2595 culture = native_american_minor name = "Salliq" }
+link = { province = 2595 culture = penutian name = "Salliq" }
+link = { province = 2595 culture = plains_algonquian name = "Salliq" }
+link = { province = 2595 culture = siouan name = "Salliq" }
+link = { province = 2595 culture = sonoran name = "Salliq" }
+link = { province = 3485 culture = caddoan name = "Qikiqtaaluk" }
+link = { province = 3485 culture = central_algonquian name = "Qikiqtaaluk" }
+link = { province = 3485 culture = cherokee name = "Qikiqtaaluk" }
+link = { province = 3485 culture = eastern_algonquian name = "Qikiqtaaluk" }
+link = { province = 3485 culture = eskaleut name = "Qikiqtaaluk" }
+link = { province = 3485 culture = iroquoian name = "Qikiqtaaluk" }
+link = { province = 3485 culture = metis name = "Qikiqtaaluk" }
+link = { province = 3485 culture = muskogean name = "Qikiqtaaluk" }
+link = { province = 3485 culture = na_dene name = "Qikiqtaaluk" }
+link = { province = 3485 culture = native_american_minor name = "Qikiqtaaluk" }
+link = { province = 3485 culture = penutian name = "Qikiqtaaluk" }
+link = { province = 3485 culture = plains_algonquian name = "Qikiqtaaluk" }
+link = { province = 3485 culture = siouan name = "Qikiqtaaluk" }
+link = { province = 3485 culture = sonoran name = "Qikiqtaaluk" }
+link = { province = 54 culture = africaine name = "Côte de Misère" }
+link = { province = 54 culture = australienne name = "Côte de Misère" }
+link = { province = 54 culture = french name = "Côte de Misère" }
+link = { province = 54 culture = nouvellien name = "Côte de Misère" }
+link = { province = 54 culture = occitan name = "Côte de Misère" }
+link = { province = 54 culture = picard name = "Côte de Misère" }
+link = { province = 56 culture = africaine name = "Cataraqui" }
+link = { province = 56 culture = australienne name = "Cataraqui" }
+link = { province = 56 culture = french name = "Cataraqui" }
+link = { province = 56 culture = nouvellien name = "Cataraqui" }
+link = { province = 56 culture = occitan name = "Cataraqui" }
+link = { province = 56 culture = picard name = "Cataraqui" }
+link = { province = 58 culture = africaine name = "Montréal" }
+link = { province = 58 culture = africano name = "Monte Real" }
+link = { province = 58 culture = all_italian name = "Monte Real" }
+link = { province = 58 culture = australiano name = "Monte Real" }
+link = { province = 58 culture = australienne name = "Montréal" }
+link = { province = 58 culture = caddoan name = "Tiohtià:kse Tsi" }
+link = { province = 58 culture = central_algonquian name = "Tiohtià:kse Tsi" }
+link = { province = 58 culture = cherokee name = "Tiohtià:kse Tsi" }
+link = { province = 58 culture = eastern_algonquian name = "Tiohtià:kse Tsi" }
+link = { province = 58 culture = eskaleut name = "Tiohtià:kse Tsi" }
+link = { province = 58 culture = french name = "Montréal" }
+link = { province = 58 culture = iroquoian name = "Tiohtià:kse Tsi" }
+link = { province = 58 culture = italoamericano name = "Monte Real" }
+link = { province = 58 culture = metis name = "Tiohtià:kse Tsi" }
+link = { province = 58 culture = morlach name = "Monte Real" }
+link = { province = 58 culture = muskogean name = "Tiohtià:kse Tsi" }
+link = { province = 58 culture = na_dene name = "Tiohtià:kse Tsi" }
+link = { province = 58 culture = native_american_minor name = "Tiohtià:kse Tsi" }
+link = { province = 58 culture = north_italian name = "Monte Real" }
+link = { province = 58 culture = nouvellien name = "Montréal" }
+link = { province = 58 culture = occitan name = "Montréal" }
+link = { province = 58 culture = penutian name = "Tiohtià:kse Tsi" }
+link = { province = 58 culture = picard name = "Montréal" }
+link = { province = 58 culture = plains_algonquian name = "Tiohtià:kse Tsi" }
+link = { province = 58 culture = siouan name = "Tiohtià:kse Tsi" }
+link = { province = 58 culture = sonoran name = "Tiohtià:kse Tsi" }
+link = { province = 58 culture = south_italian name = "Monte Real" }
+link = { province = 62 culture = caddoan name = "Uashat" }
+link = { province = 62 culture = central_algonquian name = "Uashat" }
+link = { province = 62 culture = cherokee name = "Uashat" }
+link = { province = 62 culture = eastern_algonquian name = "Uashat" }
+link = { province = 62 culture = eskaleut name = "Uashat" }
+link = { province = 62 culture = iroquoian name = "Uashat" }
+link = { province = 62 culture = metis name = "Uashat" }
+link = { province = 62 culture = muskogean name = "Uashat" }
+link = { province = 62 culture = na_dene name = "Uashat" }
+link = { province = 62 culture = native_american_minor name = "Uashat" }
+link = { province = 62 culture = penutian name = "Uashat" }
+link = { province = 62 culture = plains_algonquian name = "Uashat" }
+link = { province = 62 culture = siouan name = "Uashat" }
+link = { province = 62 culture = sonoran name = "Uashat" }
+link = { province = 64 culture = anglo_canadian name = "Three Rivers" }
+link = { province = 64 culture = british name = "Three Rivers" }
+link = { province = 64 culture = dixie name = "Three Rivers" }
+link = { province = 64 culture = british name = "Three Rivers" }
+link = { province = 64 culture = scottish name = "Three Rivers" }
+link = { province = 64 culture = texan name = "Three Rivers" }
+link = { province = 64 culture = yankee name = "Three Rivers" }
+link = { province = 66 culture = caddoan name = "Shacewanteku" }
+link = { province = 66 culture = central_algonquian name = "Shacewanteku" }
+link = { province = 66 culture = cherokee name = "Shacewanteku" }
+link = { province = 66 culture = eastern_algonquian name = "Shacewanteku" }
+link = { province = 66 culture = eskaleut name = "Shacewanteku" }
+link = { province = 66 culture = iroquoian name = "Shacewanteku" }
+link = { province = 66 culture = metis name = "Shacewanteku" }
+link = { province = 66 culture = muskogean name = "Shacewanteku" }
+link = { province = 66 culture = na_dene name = "Shacewanteku" }
+link = { province = 66 culture = native_american_minor name = "Shacewanteku" }
+link = { province = 66 culture = penutian name = "Shacewanteku" }
+link = { province = 66 culture = plains_algonquian name = "Shacewanteku" }
+link = { province = 66 culture = siouan name = "Shacewanteku" }
+link = { province = 66 culture = sonoran name = "Shacewanteku" }
+link = { province = 68 culture = africaine name = "Pointe-Ste-Anne" }
+link = { province = 68 culture = australienne name = "Pointe-Ste-Anne" }
+link = { province = 68 culture = french name = "Pointe-Ste-Anne" }
+link = { province = 68 culture = nouvellien name = "Pointe-Ste-Anne" }
+link = { province = 68 culture = occitan name = "Pointe-Ste-Anne" }
+link = { province = 68 culture = picard name = "Pointe-Ste-Anne" }
+link = { province = 71 culture = caddoan name = "K'jipuktuk" }
+link = { province = 71 culture = central_algonquian name = "K'jipuktuk" }
+link = { province = 71 culture = cherokee name = "K'jipuktuk" }
+link = { province = 71 culture = eastern_algonquian name = "K'jipuktuk" }
+link = { province = 71 culture = eskaleut name = "K'jipuktuk" }
+link = { province = 71 culture = iroquoian name = "K'jipuktuk" }
+link = { province = 71 culture = metis name = "K'jipuktuk" }
+link = { province = 71 culture = muskogean name = "K'jipuktuk" }
+link = { province = 71 culture = na_dene name = "K'jipuktuk" }
+link = { province = 71 culture = native_american_minor name = "K'jipuktuk" }
+link = { province = 71 culture = penutian name = "K'jipuktuk" }
+link = { province = 71 culture = plains_algonquian name = "K'jipuktuk" }
+link = { province = 71 culture = siouan name = "K'jipuktuk" }
+link = { province = 71 culture = sonoran name = "K'jipuktuk" }
+link = { province = 73 culture = africaine name = "Île-Royale" }
+link = { province = 73 culture = australienne name = "Île-Royale" }
+link = { province = 73 culture = brazilian name = "Cabo dos Bretoes" }
+link = { province = 73 culture = caddoan name = "Unama'ki" }
+link = { province = 73 culture = central_algonquian name = "Unama'ki" }
+link = { province = 73 culture = cherokee name = "Unama'ki" }
+link = { province = 73 culture = eastern_algonquian name = "Unama'ki" }
+link = { province = 73 culture = eskaleut name = "Unama'ki" }
+link = { province = 73 culture = french name = "Île-Royale" }
+link = { province = 73 culture = irish name = "Eilean Cheap Breatainn" }
+link = { province = 73 culture = iroquoian name = "Unama'ki" }
+link = { province = 73 culture = metis name = "Unama'ki" }
+link = { province = 73 culture = muskogean name = "Unama'ki" }
+link = { province = 73 culture = na_dene name = "Unama'ki" }
+link = { province = 73 culture = native_american_minor name = "Unama'ki" }
+link = { province = 73 culture = nouvellien name = "Île-Royale" }
+link = { province = 73 culture = occitan name = "Île-Royale" }
+link = { province = 73 culture = penutian name = "Unama'ki" }
+link = { province = 73 culture = picard name = "Île-Royale" }
+link = { province = 73 culture = pictish name = "Eilean Cheap Breatainn" }
+link = { province = 73 culture = plains_algonquian name = "Unama'ki" }
+link = { province = 73 culture = portuguese name = "Cabo dos Bretoes" }
+link = { province = 73 culture = scottish name = "Eilean Cheap Breatainn" }
+link = { province = 73 culture = siouan name = "Unama'ki" }
+link = { province = 73 culture = sonoran name = "Unama'ki" }
+link = { province = 73 culture = welsh name = "Eilean Cheap Breatainn" }
+link = { province = 74 culture = africaine name = "St. Jehan" }
+link = { province = 74 culture = australienne name = "St. Jehan" }
+link = { province = 74 culture = brazilian name = "São João" }
+link = { province = 74 culture = french name = "St. Jehan" }
+link = { province = 74 culture = nouvellien name = "St. Jehan" }
+link = { province = 74 culture = occitan name = "St. Jehan" }
+link = { province = 74 culture = picard name = "St. Jehan" }
+link = { province = 74 culture = portuguese name = "São João" }
+link = { province = 3463 culture = caddoan name = "?iWLaLLoon?a" }
+link = { province = 3463 culture = central_algonquian name = "?iWLaLLoon?a" }
+link = { province = 3463 culture = cherokee name = "?iWLaLLoon?a" }
+link = { province = 3463 culture = eastern_algonquian name = "?iWLaLLoon?a" }
+link = { province = 3463 culture = eskaleut name = "?iWLaLLoon?a" }
+link = { province = 3463 culture = iroquoian name = "?iWLaLLoon?a" }
+link = { province = 3463 culture = metis name = "?iWLaLLoon?a" }
+link = { province = 3463 culture = muskogean name = "?iWLaLLoon?a" }
+link = { province = 3463 culture = na_dene name = "?iWLaLLoon?a" }
+link = { province = 3463 culture = native_american_minor name = "?iWLaLLoon?a" }
+link = { province = 3463 culture = penutian name = "?iWLaLLoon?a" }
+link = { province = 3463 culture = plains_algonquian name = "?iWLaLLoon?a" }
+link = { province = 3463 culture = siouan name = "?iWLaLLoon?a" }
+link = { province = 3463 culture = sonoran name = "?iWLaLLoon?a" }
+link = { province = 3455 culture = caddoan name = "Uuth" }
+link = { province = 3455 culture = central_algonquian name = "Uuth" }
+link = { province = 3455 culture = cherokee name = "Uuth" }
+link = { province = 3455 culture = eastern_algonquian name = "Uuth" }
+link = { province = 3455 culture = eskaleut name = "Uuth" }
+link = { province = 3455 culture = iroquoian name = "Uuth" }
+link = { province = 3455 culture = metis name = "Uuth" }
+link = { province = 3455 culture = muskogean name = "Uuth" }
+link = { province = 3455 culture = na_dene name = "Uuth" }
+link = { province = 3455 culture = native_american_minor name = "Uuth" }
+link = { province = 3455 culture = penutian name = "Uuth" }
+link = { province = 3455 culture = plains_algonquian name = "Uuth" }
+link = { province = 3455 culture = siouan name = "Uuth" }
+link = { province = 3455 culture = sonoran name = "Uuth" }
+link = { province = 86 culture = swiss name = "Neu-Helvetia" }
+link = { province = 87 culture = caddoan name = "Aacistak" }
+link = { province = 87 culture = central_algonquian name = "Aacistak" }
+link = { province = 87 culture = cherokee name = "Aacistak" }
+link = { province = 87 culture = eastern_algonquian name = "Aacistak" }
+link = { province = 87 culture = eskaleut name = "Aacistak" }
+link = { province = 87 culture = iroquoian name = "Aacistak" }
+link = { province = 87 culture = metis name = "Aacistak" }
+link = { province = 87 culture = muskogean name = "Aacistak" }
+link = { province = 87 culture = na_dene name = "Aacistak" }
+link = { province = 87 culture = native_american_minor name = "Aacistak" }
+link = { province = 87 culture = penutian name = "Aacistak" }
+link = { province = 87 culture = plains_algonquian name = "Aacistak" }
+link = { province = 87 culture = siouan name = "Aacistak" }
+link = { province = 87 culture = sonoran name = "Aacistak" }
+link = { province = 92 culture = africaine name = "Cœur-d'Alêne" }
+link = { province = 92 culture = australienne name = "Cœur-d'Alêne" }
+link = { province = 92 culture = caddoan name = "Schitsu'umsh" }
+link = { province = 92 culture = central_algonquian name = "Schitsu'umsh" }
+link = { province = 92 culture = cherokee name = "Schitsu'umsh" }
+link = { province = 92 culture = eastern_algonquian name = "Schitsu'umsh" }
+link = { province = 92 culture = eskaleut name = "Schitsu'umsh" }
+link = { province = 92 culture = french name = "Cœur-d'Alêne" }
+link = { province = 92 culture = french_canadian name = "Cœur-d'Alêne" }
+link = { province = 92 culture = iroquoian name = "Schitsu'umsh" }
+link = { province = 92 culture = metis name = "Schitsu'umsh" }
+link = { province = 92 culture = muskogean name = "Schitsu'umsh" }
+link = { province = 92 culture = na_dene name = "Schitsu'umsh" }
+link = { province = 92 culture = native_american_minor name = "Schitsu'umsh" }
+link = { province = 92 culture = nouvellien name = "Cœur-d'Alêne" }
+link = { province = 92 culture = occitan name = "Cœur-d'Alêne" }
+link = { province = 92 culture = penutian name = "Schitsu'umsh" }
+link = { province = 92 culture = picard name = "Cœur-d'Alêne" }
+link = { province = 92 culture = plains_algonquian name = "Schitsu'umsh" }
+link = { province = 92 culture = siouan name = "Schitsu'umsh" }
+link = { province = 92 culture = sonoran name = "Schitsu'umsh" }
+link = { province = 100 culture = americano name = "Fénix" }
+link = { province = 100 culture = brazilian name = "Fénix" }
+link = { province = 100 culture = caddoan name = "Hoozdo" }
+link = { province = 100 culture = caribeno name = "Fénix" }
+link = { province = 100 culture = catalan name = "Fénix" }
+link = { province = 100 culture = central_algonquian name = "Hoozdo" }
+link = { province = 100 culture = central_american name = "Fénix" }
+link = { province = 100 culture = cherokee name = "Hoozdo" }
+link = { province = 100 culture = eastern_algonquian name = "Hoozdo" }
+link = { province = 100 culture = eskaleut name = "Hoozdo" }
+link = { province = 100 culture = galician name = "Fénix" }
+link = { province = 100 culture = iroquoian name = "Hoozdo" }
+link = { province = 100 culture = metis name = "Hoozdo" }
+link = { province = 100 culture = mexican name = "Fénix" }
+link = { province = 100 culture = morado name = "Fénix" }
+link = { province = 100 culture = muskogean name = "Hoozdo" }
+link = { province = 100 culture = na_dene name = "Hoozdo" }
+link = { province = 100 culture = native_american_minor name = "Hoozdo" }
+link = { province = 100 culture = north_andean name = "Fénix" }
+link = { province = 100 culture = penutian name = "Hoozdo" }
+link = { province = 100 culture = plains_algonquian name = "Hoozdo" }
+link = { province = 100 culture = portuguese name = "Fénix" }
+link = { province = 100 culture = siouan name = "Hoozdo" }
+link = { province = 100 culture = sonoran name = "Hoozdo" }
+link = { province = 100 culture = south_andean name = "Fénix" }
+link = { province = 100 culture = spanish name = "Fénix" }
+link = { province = 100 culture = sureno name = "Fénix" }
+link = { province = 102 culture = americano name = "Tucsón" }
+link = { province = 102 culture = brazilian name = "Tucsón" }
+link = { province = 102 culture = caddoan name = "Cuk-Son" }
+link = { province = 102 culture = caribeno name = "Tucsón" }
+link = { province = 102 culture = catalan name = "Tucsón" }
+link = { province = 102 culture = central_algonquian name = "Cuk-Son" }
+link = { province = 102 culture = central_american name = "Tucsón" }
+link = { province = 102 culture = cherokee name = "Cuk-Son" }
+link = { province = 102 culture = eastern_algonquian name = "Cuk-Son" }
+link = { province = 102 culture = eskaleut name = "Cuk-Son" }
+link = { province = 102 culture = galician name = "Tucsón" }
+link = { province = 102 culture = iroquoian name = "Cuk-Son" }
+link = { province = 102 culture = metis name = "Cuk-Son" }
+link = { province = 102 culture = mexican name = "Tucsón" }
+link = { province = 102 culture = morado name = "Tucsón" }
+link = { province = 102 culture = muskogean name = "Cuk-Son" }
+link = { province = 102 culture = na_dene name = "Cuk-Son" }
+link = { province = 102 culture = native_american_minor name = "Cuk-Son" }
+link = { province = 102 culture = north_andean name = "Tucsón" }
+link = { province = 102 culture = penutian name = "Cuk-Son" }
+link = { province = 102 culture = plains_algonquian name = "Cuk-Son" }
+link = { province = 102 culture = portuguese name = "Tucsón" }
+link = { province = 102 culture = siouan name = "Cuk-Son" }
+link = { province = 102 culture = sonoran name = "Cuk-Son" }
+link = { province = 102 culture = south_andean name = "Tucsón" }
+link = { province = 102 culture = spanish name = "Tucsón" }
+link = { province = 102 culture = sureno name = "Tucsón" }
+link = { province = 105 culture = caddoan name = "Oghá P'o'oge" }
+link = { province = 105 culture = central_algonquian name = "Oghá P'o'oge" }
+link = { province = 105 culture = cherokee name = "Oghá P'o'oge" }
+link = { province = 105 culture = eastern_algonquian name = "Oghá P'o'oge" }
+link = { province = 105 culture = eskaleut name = "Oghá P'o'oge" }
+link = { province = 105 culture = iroquoian name = "Oghá P'o'oge" }
+link = { province = 105 culture = metis name = "Oghá P'o'oge" }
+link = { province = 105 culture = muskogean name = "Oghá P'o'oge" }
+link = { province = 105 culture = na_dene name = "Oghá P'o'oge" }
+link = { province = 105 culture = native_american_minor name = "Oghá P'o'oge" }
+link = { province = 105 culture = penutian name = "Oghá P'o'oge" }
+link = { province = 105 culture = plains_algonquian name = "Oghá P'o'oge" }
+link = { province = 105 culture = siouan name = "Oghá P'o'oge" }
+link = { province = 105 culture = sonoran name = "Oghá P'o'oge" }
+link = { province = 116 culture = caddoan name = "Ammalapáshkuua" }
+link = { province = 116 culture = central_algonquian name = "Ammalapáshkuua" }
+link = { province = 116 culture = cherokee name = "Ammalapáshkuua" }
+link = { province = 116 culture = eastern_algonquian name = "Ammalapáshkuua" }
+link = { province = 116 culture = eskaleut name = "Ammalapáshkuua" }
+link = { province = 116 culture = iroquoian name = "Ammalapáshkuua" }
+link = { province = 116 culture = metis name = "Ammalapáshkuua" }
+link = { province = 116 culture = muskogean name = "Ammalapáshkuua" }
+link = { province = 116 culture = na_dene name = "Ammalapáshkuua" }
+link = { province = 116 culture = native_american_minor name = "Ammalapáshkuua" }
+link = { province = 116 culture = penutian name = "Ammalapáshkuua" }
+link = { province = 116 culture = plains_algonquian name = "Ammalapáshkuua" }
+link = { province = 116 culture = siouan name = "Ammalapáshkuua" }
+link = { province = 116 culture = sonoran name = "Ammalapáshkuua" }
+link = { province = 117 culture = caddoan name = "Ituhtaáwe" }
+link = { province = 117 culture = central_algonquian name = "Ituhtaáwe" }
+link = { province = 117 culture = cherokee name = "Ituhtaáwe" }
+link = { province = 117 culture = eastern_algonquian name = "Ituhtaáwe" }
+link = { province = 117 culture = eskaleut name = "Ituhtaáwe" }
+link = { province = 117 culture = iroquoian name = "Ituhtaáwe" }
+link = { province = 117 culture = metis name = "Ituhtaáwe" }
+link = { province = 117 culture = muskogean name = "Ituhtaáwe" }
+link = { province = 117 culture = na_dene name = "Ituhtaáwe" }
+link = { province = 117 culture = native_american_minor name = "Ituhtaáwe" }
+link = { province = 117 culture = penutian name = "Ituhtaáwe" }
+link = { province = 117 culture = plains_algonquian name = "Ituhtaáwe" }
+link = { province = 117 culture = siouan name = "Ituhtaáwe" }
+link = { province = 117 culture = sonoran name = "Ituhtaáwe" }
+link = { province = 118 culture = caddoan name = "Dibiarugareesh" }
+link = { province = 118 culture = central_algonquian name = "Dibiarugareesh" }
+link = { province = 118 culture = cherokee name = "Dibiarugareesh" }
+link = { province = 118 culture = eastern_algonquian name = "Dibiarugareesh" }
+link = { province = 118 culture = eskaleut name = "Dibiarugareesh" }
+link = { province = 118 culture = iroquoian name = "Dibiarugareesh" }
+link = { province = 118 culture = metis name = "Dibiarugareesh" }
+link = { province = 118 culture = muskogean name = "Dibiarugareesh" }
+link = { province = 118 culture = na_dene name = "Dibiarugareesh" }
+link = { province = 118 culture = native_american_minor name = "Dibiarugareesh" }
+link = { province = 118 culture = penutian name = "Dibiarugareesh" }
+link = { province = 118 culture = plains_algonquian name = "Dibiarugareesh" }
+link = { province = 118 culture = siouan name = "Dibiarugareesh" }
+link = { province = 118 culture = sonoran name = "Dibiarugareesh" }
+link = { province = 120 culture = caddoan name = "Ínyan Okábleca Othúnwahe" }
+link = { province = 120 culture = central_algonquian name = "Ínyan Okábleca Othúnwahe" }
+link = { province = 120 culture = cherokee name = "Ínyan Okábleca Othúnwahe" }
+link = { province = 120 culture = eastern_algonquian name = "Ínyan Okábleca Othúnwahe" }
+link = { province = 120 culture = eskaleut name = "Ínyan Okábleca Othúnwahe" }
+link = { province = 120 culture = iroquoian name = "Ínyan Okábleca Othúnwahe" }
+link = { province = 120 culture = metis name = "Ínyan Okábleca Othúnwahe" }
+link = { province = 120 culture = muskogean name = "Ínyan Okábleca Othúnwahe" }
+link = { province = 120 culture = na_dene name = "Ínyan Okábleca Othúnwahe" }
+link = { province = 120 culture = native_american_minor name = "Ínyan Okábleca Othúnwahe" }
+link = { province = 120 culture = penutian name = "Ínyan Okábleca Othúnwahe" }
+link = { province = 120 culture = plains_algonquian name = "Ínyan Okábleca Othúnwahe" }
+link = { province = 120 culture = siouan name = "Ínyan Okábleca Othúnwahe" }
+link = { province = 120 culture = sonoran name = "Ínyan Okábleca Othúnwahe" }
+link = { province = 122 culture = caddoan name = "Mni Lúzahan Othúnwahe" }
+link = { province = 122 culture = central_algonquian name = "Mni Lúzahan Othúnwahe" }
+link = { province = 122 culture = cherokee name = "Mni Lúzahan Othúnwahe" }
+link = { province = 122 culture = eastern_algonquian name = "Mni Lúzahan Othúnwahe" }
+link = { province = 122 culture = eskaleut name = "Mni Lúzahan Othúnwahe" }
+link = { province = 122 culture = iroquoian name = "Mni Lúzahan Othúnwahe" }
+link = { province = 122 culture = metis name = "Mni Lúzahan Othúnwahe" }
+link = { province = 122 culture = muskogean name = "Mni Lúzahan Othúnwahe" }
+link = { province = 122 culture = na_dene name = "Mni Lúzahan Othúnwahe" }
+link = { province = 122 culture = native_american_minor name = "Mni Lúzahan Othúnwahe" }
+link = { province = 122 culture = penutian name = "Mni Lúzahan Othúnwahe" }
+link = { province = 122 culture = plains_algonquian name = "Mni Lúzahan Othúnwahe" }
+link = { province = 122 culture = siouan name = "Mni Lúzahan Othúnwahe" }
+link = { province = 122 culture = sonoran name = "Mni Lúzahan Othúnwahe" }
+link = { province = 124 culture = caddoan name = "Chasmú Okáhmi" }
+link = { province = 124 culture = central_algonquian name = "Chasmú Okáhmi" }
+link = { province = 124 culture = cherokee name = "Chasmú Okáhmi" }
+link = { province = 124 culture = eastern_algonquian name = "Chasmú Okáhmi" }
+link = { province = 124 culture = eskaleut name = "Chasmú Okáhmi" }
+link = { province = 124 culture = iroquoian name = "Chasmú Okáhmi" }
+link = { province = 124 culture = metis name = "Chasmú Okáhmi" }
+link = { province = 124 culture = muskogean name = "Chasmú Okáhmi" }
+link = { province = 124 culture = na_dene name = "Chasmú Okáhmi" }
+link = { province = 124 culture = native_american_minor name = "Chasmú Okáhmi" }
+link = { province = 124 culture = penutian name = "Chasmú Okáhmi" }
+link = { province = 124 culture = plains_algonquian name = "Chasmú Okáhmi" }
+link = { province = 124 culture = siouan name = "Chasmú Okáhmi" }
+link = { province = 124 culture = sonoran name = "Chasmú Okáhmi" }
+link = { province = 137 culture = caddoan name = "Yanaguana" }
+link = { province = 137 culture = central_algonquian name = "Yanaguana" }
+link = { province = 137 culture = cherokee name = "Yanaguana" }
+link = { province = 137 culture = eastern_algonquian name = "Yanaguana" }
+link = { province = 137 culture = eskaleut name = "Yanaguana" }
+link = { province = 137 culture = iroquoian name = "Yanaguana" }
+link = { province = 137 culture = metis name = "Yanaguana" }
+link = { province = 137 culture = muskogean name = "Yanaguana" }
+link = { province = 137 culture = na_dene name = "Yanaguana" }
+link = { province = 137 culture = native_american_minor name = "Yanaguana" }
+link = { province = 137 culture = penutian name = "Yanaguana" }
+link = { province = 137 culture = plains_algonquian name = "Yanaguana" }
+link = { province = 137 culture = siouan name = "Yanaguana" }
+link = { province = 137 culture = sonoran name = "Yanaguana" }
+link = { province = 140 culture = caddoan name = "Istrouma" }
+link = { province = 140 culture = central_algonquian name = "Istrouma" }
+link = { province = 140 culture = cherokee name = "Istrouma" }
+link = { province = 140 culture = eastern_algonquian name = "Istrouma" }
+link = { province = 140 culture = eskaleut name = "Istrouma" }
+link = { province = 140 culture = iroquoian name = "Istrouma" }
+link = { province = 140 culture = metis name = "Istrouma" }
+link = { province = 140 culture = muskogean name = "Istrouma" }
+link = { province = 140 culture = na_dene name = "Istrouma" }
+link = { province = 140 culture = native_american_minor name = "Istrouma" }
+link = { province = 140 culture = penutian name = "Istrouma" }
+link = { province = 140 culture = plains_algonquian name = "Istrouma" }
+link = { province = 140 culture = siouan name = "Istrouma" }
+link = { province = 140 culture = sonoran name = "Istrouma" }
+link = { province = 141 culture = africaine name = "Nouveau Cadix" }
+link = { province = 141 culture = americano name = "Nueva Cádiz" }
+link = { province = 141 culture = australienne name = "Nouveau Cadix" }
+link = { province = 141 culture = brazilian name = "Nueva Cádiz" }
+link = { province = 141 culture = caribeno name = "Nueva Cádiz" }
+link = { province = 141 culture = catalan name = "Nueva Cádiz" }
+link = { province = 141 culture = central_american name = "Nueva Cádiz" }
+link = { province = 141 culture = french name = "Nouveau Cadix" }
+link = { province = 141 culture = french_canadian name = "Nouveau Cadix" }
+link = { province = 141 culture = galician name = "Nueva Cádiz" }
+link = { province = 141 culture = mexican name = "Nueva Cádiz" }
+link = { province = 141 culture = morado name = "Nueva Cádiz" }
+link = { province = 141 culture = north_andean name = "Nueva Cádiz" }
+link = { province = 141 culture = nouvellien name = "Nouveau Cadix" }
+link = { province = 141 culture = occitan name = "Nouveau Cadix" }
+link = { province = 141 culture = picard name = "Nouveau Cadix" }
+link = { province = 141 culture = portuguese name = "Nueva Cádiz" }
+link = { province = 141 culture = south_andean name = "Nueva Cádiz" }
+link = { province = 141 culture = spanish name = "Nueva Cádiz" }
+link = { province = 141 culture = sureno name = "Nueva Cádiz" }
+link = { province = 161 culture = africaine name = "Baie des Puants" }
+link = { province = 161 culture = australienne name = "Baie des Puants" }
+link = { province = 161 culture = french name = "Baie des Puants" }
+link = { province = 161 culture = french_canadian name = "Baie des Puants" }
+link = { province = 161 culture = nouvellien name = "Baie des Puants" }
+link = { province = 161 culture = occitan name = "Baie des Puants" }
+link = { province = 161 culture = picard name = "Baie des Puants" }
+link = { province = 162 culture = caddoan name = "Taychopera" }
+link = { province = 162 culture = central_algonquian name = "Taychopera" }
+link = { province = 162 culture = cherokee name = "Taychopera" }
+link = { province = 162 culture = eastern_algonquian name = "Taychopera" }
+link = { province = 162 culture = eskaleut name = "Taychopera" }
+link = { province = 162 culture = iroquoian name = "Taychopera" }
+link = { province = 162 culture = metis name = "Taychopera" }
+link = { province = 162 culture = muskogean name = "Taychopera" }
+link = { province = 162 culture = na_dene name = "Taychopera" }
+link = { province = 162 culture = native_american_minor name = "Taychopera" }
+link = { province = 162 culture = penutian name = "Taychopera" }
+link = { province = 162 culture = plains_algonquian name = "Taychopera" }
+link = { province = 162 culture = siouan name = "Taychopera" }
+link = { province = 162 culture = sonoran name = "Taychopera" }
+link = { province = 166 culture = africaine name = "Fort Crevecœur" }
+link = { province = 166 culture = australienne name = "Fort Crevecœur" }
+link = { province = 166 culture = french name = "Fort Crevecœur" }
+link = { province = 166 culture = french_canadian name = "Fort Crevecœur" }
+link = { province = 166 culture = nouvellien name = "Fort Crevecœur" }
+link = { province = 166 culture = occitan name = "Fort Crevecœur" }
+link = { province = 166 culture = picard name = "Fort Crevecœur" }
+link = { province = 176 culture = caddoan name = "Kitchiwikwedongsing" }
+link = { province = 176 culture = central_algonquian name = "Kitchiwikwedongsing" }
+link = { province = 176 culture = cherokee name = "Kitchiwikwedongsing" }
+link = { province = 176 culture = eastern_algonquian name = "Kitchiwikwedongsing" }
+link = { province = 176 culture = eskaleut name = "Kitchiwikwedongsing" }
+link = { province = 176 culture = iroquoian name = "Kitchiwikwedongsing" }
+link = { province = 176 culture = metis name = "Kitchiwikwedongsing" }
+link = { province = 176 culture = muskogean name = "Kitchiwikwedongsing" }
+link = { province = 176 culture = na_dene name = "Kitchiwikwedongsing" }
+link = { province = 176 culture = native_american_minor name = "Kitchiwikwedongsing" }
+link = { province = 176 culture = penutian name = "Kitchiwikwedongsing" }
+link = { province = 176 culture = plains_algonquian name = "Kitchiwikwedongsing" }
+link = { province = 176 culture = siouan name = "Kitchiwikwedongsing" }
+link = { province = 176 culture = sonoran name = "Kitchiwikwedongsing" }
+link = { province = 190 culture = caddoan name = "Kuwanda'talun'yi" }
+link = { province = 190 culture = central_algonquian name = "Kuwanda'talun'yi" }
+link = { province = 190 culture = cherokee name = "Kuwanda'talun'yi" }
+link = { province = 190 culture = eastern_algonquian name = "Kuwanda'talun'yi" }
+link = { province = 190 culture = eskaleut name = "Kuwanda'talun'yi" }
+link = { province = 190 culture = iroquoian name = "Kuwanda'talun'yi" }
+link = { province = 190 culture = metis name = "Kuwanda'talun'yi" }
+link = { province = 190 culture = muskogean name = "Kuwanda'talun'yi" }
+link = { province = 190 culture = na_dene name = "Kuwanda'talun'yi" }
+link = { province = 190 culture = native_american_minor name = "Kuwanda'talun'yi" }
+link = { province = 190 culture = penutian name = "Kuwanda'talun'yi" }
+link = { province = 190 culture = plains_algonquian name = "Kuwanda'talun'yi" }
+link = { province = 190 culture = siouan name = "Kuwanda'talun'yi" }
+link = { province = 190 culture = sonoran name = "Kuwanda'talun'yi" }
+link = { province = 192 culture = caddoan name = "Chisha Foka" }
+link = { province = 192 culture = central_algonquian name = "Chisha Foka" }
+link = { province = 192 culture = cherokee name = "Chisha Foka" }
+link = { province = 192 culture = eastern_algonquian name = "Chisha Foka" }
+link = { province = 192 culture = eskaleut name = "Chisha Foka" }
+link = { province = 192 culture = iroquoian name = "Chisha Foka" }
+link = { province = 192 culture = metis name = "Chisha Foka" }
+link = { province = 192 culture = muskogean name = "Chisha Foka" }
+link = { province = 192 culture = na_dene name = "Chisha Foka" }
+link = { province = 192 culture = native_american_minor name = "Chisha Foka" }
+link = { province = 192 culture = penutian name = "Chisha Foka" }
+link = { province = 192 culture = plains_algonquian name = "Chisha Foka" }
+link = { province = 192 culture = siouan name = "Chisha Foka" }
+link = { province = 192 culture = sonoran name = "Chisha Foka" }
+link = { province = 199 culture = americano name = "San Agustín" }
+link = { province = 199 culture = brazilian name = "San Agustín" }
+link = { province = 199 culture = caribeno name = "San Agustín" }
+link = { province = 199 culture = catalan name = "San Agustín" }
+link = { province = 199 culture = central_american name = "San Agustín" }
+link = { province = 199 culture = galician name = "San Agustín" }
+link = { province = 199 culture = mexican name = "San Agustín" }
+link = { province = 199 culture = morado name = "San Agustín" }
+link = { province = 199 culture = north_andean name = "San Agustín" }
+link = { province = 199 culture = portuguese name = "San Agustín" }
+link = { province = 199 culture = south_andean name = "San Agustín" }
+link = { province = 199 culture = spanish name = "San Agustín" }
+link = { province = 199 culture = sureno name = "San Agustín" }
+link = { province = 214 culture = anglo_saxon name = "Norþfolc" }
+link = { province = 219 culture = irish name = "Baile an Tí Mhóir" }
+link = { province = 219 culture = pictish name = "Baile an Tí Mhóir" }
+link = { province = 219 culture = welsh name = "Baile an Tí Mhóir" }
+link = { province = 224 culture = caddoan name = "Lackawanna" }
+link = { province = 224 culture = central_algonquian name = "Lackawanna" }
+link = { province = 224 culture = cherokee name = "Lackawanna" }
+link = { province = 224 culture = eastern_algonquian name = "Lackawanna" }
+link = { province = 224 culture = eskaleut name = "Lackawanna" }
+link = { province = 224 culture = iroquoian name = "Lackawanna" }
+link = { province = 224 culture = metis name = "Lackawanna" }
+link = { province = 224 culture = muskogean name = "Lackawanna" }
+link = { province = 224 culture = na_dene name = "Lackawanna" }
+link = { province = 224 culture = native_american_minor name = "Lackawanna" }
+link = { province = 224 culture = penutian name = "Lackawanna" }
+link = { province = 224 culture = plains_algonquian name = "Lackawanna" }
+link = { province = 224 culture = siouan name = "Lackawanna" }
+link = { province = 224 culture = sonoran name = "Lackawanna" }
+link = { province = 226 culture = amerikaner name = "Harrisbarrig" }
+link = { province = 226 culture = caddoan name = "Paxtang" }
+link = { province = 226 culture = central_algonquian name = "Paxtang" }
+link = { province = 226 culture = cherokee name = "Paxtang" }
+link = { province = 226 culture = eastern_algonquian name = "Paxtang" }
+link = { province = 226 culture = eskaleut name = "Paxtang" }
+link = { province = 226 culture = german name = "Harrisbarrig" }
+link = { province = 226 culture = iroquoian name = "Paxtang" }
+link = { province = 226 culture = metis name = "Paxtang" }
+link = { province = 226 culture = muskogean name = "Paxtang" }
+link = { province = 226 culture = na_dene name = "Paxtang" }
+link = { province = 226 culture = native_american_minor name = "Paxtang" }
+link = { province = 226 culture = north_german name = "Harrisbarrig" }
+link = { province = 226 culture = penutian name = "Paxtang" }
+link = { province = 226 culture = plains_algonquian name = "Paxtang" }
+link = { province = 226 culture = schwarzreicher name = "Harrisbarrig" }
+link = { province = 226 culture = siouan name = "Paxtang" }
+link = { province = 226 culture = sonoran name = "Paxtang" }
+link = { province = 226 culture = south_german name = "Harrisbarrig" }
+link = { province = 226 culture = sudreicher name = "Harrisbarrig" }
+link = { province = 226 culture = swiss name = "Harrisbarrig" }
+link = { province = 254 culture = irish name = "Béal Feirste" }
+link = { province = 255 culture = irish name = "Daire" }
+link = { province = 256 culture = irish name = "Ard Mhacha" }
+link = { province = 257 culture = irish name = "Dún na nGall" }
+link = { province = 258 culture = irish name = "Gaillimh" }
+link = { province = 259 culture = irish name = "Sligeach" }
+link = { province = 260 culture = irish name = "Corcaigh" }
+link = { province = 261 culture = danish name = "Hlymrekr" }
+link = { province = 261 culture = elsinorian name = "Hlymrekr" }
+link = { province = 261 culture = icelandic name = "Hlymrekr" }
+link = { province = 261 culture = irish name = "Luimneach" }
+link = { province = 261 culture = norwegian name = "Hlymrekr" }
+link = { province = 261 culture = swedish name = "Hlymrekr" }
+link = { province = 262 culture = danish name = "Veðrafjorðr" }
+link = { province = 262 culture = elsinorian name = "Veðrafjorðr" }
+link = { province = 262 culture = icelandic name = "Veðrafjorðr" }
+link = { province = 262 culture = irish name = "Port Láirge" }
+link = { province = 262 culture = norwegian name = "Veðrafjorðr" }
+link = { province = 262 culture = swedish name = "Veðrafjorðr" }
+link = { province = 263 culture = anglo_saxon name = "Difelin" }
+link = { province = 263 culture = breton name = "Dulenn" }
+link = { province = 263 culture = danish name = "Dyflin" }
+link = { province = 263 culture = elsinorian name = "Dyflin" }
+link = { province = 263 culture = icelandic name = "Dyflinn" }
+link = { province = 263 culture = irish name = "Baile Átha Cliath" }
+link = { province = 263 culture = latin name = "Eblana" }
+link = { province = 263 culture = norwegian name = "Dyflin" }
+link = { province = 263 culture = swedish name = "Dyflin" }
+link = { province = 263 culture = welsh name = "Dulyn" }
+link = { province = 264 culture = irish name = "Cill Dara" }
+link = { province = 265 culture = danish name = "Veisafjorðr" }
+link = { province = 265 culture = elsinorian name = "Veisafjorðr" }
+link = { province = 265 culture = icelandic name = "Veisafjorðr" }
+link = { province = 265 culture = irish name = "Loch Garman" }
+link = { province = 265 culture = norwegian name = "Veisafjorðr" }
+link = { province = 265 culture = swedish name = "Veisafjorðr" }
+link = { province = 266 culture = irish name = "Obar Deathain" }
+link = { province = 266 culture = pictish name = "Obar Deathain" }
+link = { province = 269 culture = breton name = "Dinedin" }
+link = { province = 269 culture = french name = "Édimbourg" }
+link = { province = 269 culture = irish name = "Dún Éideann" }
+link = { province = 269 culture = occitan name = "Edimborg" }
+link = { province = 269 culture = pictish name = "Dùn Èideann" }
+link = { province = 269 culture = scottish name = "Embro" }
+link = { province = 269 culture = welsh name = "Caeredin" }
+link = { province = 271 culture = irish name = "Glaschú" }
+link = { province = 271 culture = pictish name = "Glaschu" }
+link = { province = 273 culture = welsh name = "Caerdydd" }
+link = { province = 274 culture = welsh name = "Aberteifi" }
+link = { province = 276 culture = welsh name = "Caergybi" }
+link = { province = 3608 culture = irish name = "Manchain" }
+link = { province = 3608 culture = pictish name = "Manchain" }
+link = { province = 3608 culture = welsh name = "Manceinon" }
+link = { province = 280 culture = irish name = "An Caisleán" }
+link = { province = 280 culture = pictish name = "An Caisteal" }
+link = { province = 285 culture = welsh name = "Caerllion" }
+link = { province = 286 culture = welsh name = "Amwythig" }
+link = { province = 289 culture = welsh name = "Caerlyr" }
+link = { province = 291 culture = latin name = "Durolipons" }
+link = { province = 291 culture = welsh name = "Caergrawnt" }
+link = { province = 294 culture = elsinorian name = "Uxnafurða" }
+link = { province = 294 culture = icelandic name = "Uxnafurða" }
+link = { province = 294 culture = irish name = "Áth na nDamh" }
+link = { province = 294 culture = pictish name = "Àth nan Damh" }
+link = { province = 294 culture = welsh name = "Rhydychen" }
+link = { province = 296 culture = irish name = "Briostó" }
+link = { province = 296 culture = welsh name = "Caerodor" }
+link = { province = 298 culture = anglo_saxon name = "Baðan" }
+link = { province = 298 culture = welsh name = "Caerfaddon" }
+link = { province = 3268 culture = dutch name = "Pleimuiden" }
+link = { province = 3268 culture = welsh name = "Aberplym" }
+link = { province = 300 culture = anglo_saxon name = "Lundenwic" }
+link = { province = 300 culture = breton name = "Londrez" }
+link = { province = 300 culture = dutch name = "Londen" }
+link = { province = 300 culture = elsinorian name = "Lundúnir" }
+link = { province = 300 culture = french name = "Londres" }
+link = { province = 300 culture = icelandic name = "Lundúnir" }
+link = { province = 300 culture = irish name = "Londain" }
+link = { province = 300 culture = pictish name = "Lunnainn" }
+link = { province = 300 culture = welsh name = "Llundain" }
+link = { province = 301 culture = dutch name = "Kantelberg" }
+link = { province = 301 culture = elsinorian name = "Kantaraborg" }
+link = { province = 301 culture = french name = "Cantorbéry" }
+link = { province = 301 culture = german name = "Caercant" }
+link = { province = 301 culture = icelandic name = "Kantaraborg" }
+link = { province = 301 culture = latin name = "Cantuaria" }
+link = { province = 301 culture = north_german name = "Caercant" }
+link = { province = 301 culture = occitan name = "Cantorbéry" }
+link = { province = 301 culture = picard name = "Cantorbéry" }
+link = { province = 301 culture = portuguese name = "Cantuária" }
+link = { province = 301 culture = south_german name = "Caercant" }
+link = { province = 301 culture = swiss name = "Caercant" }
+link = { province = 301 culture = welsh name = "Caergaint" }
+link = { province = 305 culture = german name = "Drontheim" }
+link = { province = 305 culture = icelandic name = "Niðarós" }
+link = { province = 305 culture = north_german name = "Drontheim" }
+link = { province = 305 culture = sami name = "Råante" }
+link = { province = 305 culture = south_german name = "Drontheim" }
+link = { province = 305 culture = swiss name = "Drontheim" }
+link = { province = 308 culture = icelandic name = "Björgvin" }
+link = { province = 317 culture = norwegian name = "Gefle" }
+link = { province = 319 culture = sami name = "Luvieluspie" }
+link = { province = 329 culture = danish name = "Gøteborg" }
+link = { province = 329 culture = elsinorian name = "Gøteborg" }
+link = { province = 329 culture = icelandic name = "Gautaborg" }
+link = { province = 329 culture = norwegian name = "Gøteborg" }
+link = { province = 334 culture = danish name = "Malmø" }
+link = { province = 334 culture = elsinorian name = "Malmø" }
+link = { province = 334 culture = german name = "Ellenbogen" }
+link = { province = 334 culture = icelandic name = "Málmey" }
+link = { province = 334 culture = north_german name = "Ellenbogen" }
+link = { province = 334 culture = south_german name = "Ellenbogen" }
+link = { province = 334 culture = swiss name = "Ellenbogen" }
+link = { province = 336 culture = swedish name = "Uleåborg" }
+link = { province = 337 culture = swedish name = "Kajana" }
+link = { province = 339 culture = swedish name = "Vyborg" }
+link = { province = 343 culture = danish name = "Helsingfors" }
+link = { province = 343 culture = dutch name = "Elsenfors" }
+link = { province = 343 culture = elsinorian name = "Helsingfors" }
+link = { province = 343 culture = estonian name = "Helsingi" }
+link = { province = 343 culture = norwegian name = "Helsingfors" }
+link = { province = 343 culture = sami name = "Helsset" }
+link = { province = 343 culture = swedish name = "Helsingfors" }
+link = { province = 345 culture = russian name = "Kaby" }
+link = { province = 349 culture = danish name = "Lyndanisse" }
+link = { province = 349 culture = estonian name = "Tallinn" }
+link = { province = 349 culture = finnish name = "Rääveli" }
+link = { province = 349 culture = swedish name = "Lindanäs" }
+link = { province = 357 culture = german name = "Mitau" }
+link = { province = 357 culture = north_german name = "Mitau" }
+link = { province = 357 culture = polish name = "Mitawa" }
+link = { province = 357 culture = south_german name = "Mitau" }
+link = { province = 357 culture = swiss name = "Mitau" }
+link = { province = 359 culture = german name = "Libau" }
+link = { province = 359 culture = north_german name = "Libau" }
+link = { province = 359 culture = south_german name = "Libau" }
+link = { province = 359 culture = swiss name = "Libau" }
+link = { province = 364 culture = latvian name = "Šauli" }
+link = { province = 364 culture = polish name = "Szawle" }
+link = { province = 366 culture = alexandrine name = "Órchous" }
+link = { province = 366 culture = anatolian name = "Órchous" }
+link = { province = 366 culture = bulgarian name = "Orhus" }
+link = { province = 366 culture = german name = "Aarhaus" }
+link = { province = 366 culture = greek name = "Órchous" }
+link = { province = 366 culture = icelandic name = "Árósar" }
+link = { province = 366 culture = latin name = "Aros" }
+link = { province = 366 culture = latvian name = "Orhûsa" }
+link = { province = 366 culture = lithuanian name = "Orhous" }
+link = { province = 366 culture = bulgarian name = "Orhus" }
+link = { province = 366 culture = magnagreek name = "Órchous" }
+link = { province = 366 culture = north_german name = "Aarhaus" }
+link = { province = 366 culture = pruthenian name = "Orhous" }
+link = { province = 366 culture = russian name = "Orhus" }
+link = { province = 366 culture = serb name = "Orhus" }
+link = { province = 366 culture = south_german name = "Aarhaus" }
+link = { province = 366 culture = swedish name = "Århus" }
+link = { province = 366 culture = swiss name = "Aarhaus" }
+link = { province = 367 culture = bulgarian name = "Olbor" }
+link = { province = 367 culture = icelandic name = "Álaborg" }
+link = { province = 367 culture = latvian name = "Olborga" }
+link = { province = 367 culture = lithuanian name = "Olborgas" }
+link = { province = 367 culture = pruthenian name = "Olborgas" }
+link = { province = 367 culture = serb name = "Alborg" }
+link = { province = 367 culture = swedish name = "Ålborg" }
+link = { province = 371 culture = han_chinese name = "Abenla" }
+link = { province = 371 culture = lithuanian name = "Obenro" }
+link = { province = 371 culture = bulgarian name = "Abenra" }
+link = { province = 371 culture = han_chinese name = "Abenla" }
+link = { province = 371 culture = north_german name = "Apenrade" }
+link = { province = 371 culture = pruthenian name = "Obenro" }
+link = { province = 371 culture = serb name = "Obenro" }
+link = { province = 371 culture = south_german name = "Apenrade" }
+link = { province = 371 culture = swedish name = "Åbenrå" }
+link = { province = 371 culture = swiss name = "Apenrade" }
+link = { province = 372 culture = bulgarian name = "Kupimore" }
+link = { province = 372 culture = czech name = "Kodan" }
+link = { province = 372 culture = finnish name = "Kööpenhamina" }
+link = { province = 372 culture = german name = "Kaufmannshafen" }
+link = { province = 372 culture = icelandic name = "Kaupmannahöfn" }
+link = { province = 372 culture = irish name = "Cóbanhávan" }
+link = { province = 372 culture = north_german name = "Kaufmannshafen" }
+link = { province = 372 culture = pictish name = "Beirbh" }
+link = { province = 372 culture = serb name = "Kupimore" }
+link = { province = 372 culture = slovak name = "Kodan" }
+link = { province = 372 culture = south_german name = "Kaufmannshafen" }
+link = { province = 372 culture = swedish name = "Köpenhamn" }
+link = { province = 372 culture = swiss name = "Kaufmannshafen" }
+link = { province = 373 culture = german name = "Ottensee" }
+link = { province = 373 culture = icelandic name = "Óðinsvé" }
+link = { province = 373 culture = north_german name = "Ottensee" }
+link = { province = 373 culture = south_german name = "Ottensee" }
+link = { province = 373 culture = swiss name = "Ottensee" }
+link = { province = 375 culture = ashkenazi name = "Mokum Aleph" }
+link = { province = 375 culture = irish name = "Amstardam" }
+link = { province = 375 culture = portuguese name = "Amesterdão" }
+link = { province = 375 culture = zarphatic name = "Mokum Aleph" }
+link = { province = 381 culture = spanish name = "Mastrique" }
+link = { province = 3383 culture = alexandrine name = "Amvérsa" }
+link = { province = 3383 culture = all_italian name = "Anversa" }
+link = { province = 3383 culture = anatolian name = "Amvérsa" }
+link = { province = 3383 culture = catalan name = "Anvers" }
+link = { province = 3383 culture = french name = "Anvers" }
+link = { province = 3383 culture = greek name = "Amvérsa" }
+link = { province = 3383 culture = irish name = "Antuairp" }
+link = { province = 3383 culture = magnagreek name = "Amvérsa" }
+link = { province = 3383 culture = morlach name = "Anversa" }
+link = { province = 3383 culture = north_german name = "Antorf" }
+link = { province = 3383 culture = north_italian name = "Anversa" }
+link = { province = 3383 culture = portuguese name = "Antuérpia" }
+link = { province = 3383 culture = romanian name = "Anvers" }
+link = { province = 3383 culture = south_german name = "Antorf" }
+link = { province = 3383 culture = south_italian name = "Anversa" }
+link = { province = 3383 culture = spanish name = "Amberes" }
+link = { province = 3383 culture = swiss name = "Antorf" }
+link = { province = 3383 culture = wallonian name = "Anviesse" }
+link = { province = 393 culture = dutch name = "Doornik" }
+link = { province = 393 culture = flemish name = "Doornijk" }
+link = { province = 393 culture = german name = "Dornick" }
+link = { province = 393 culture = north_german name = "Dornick" }
+link = { province = 393 culture = south_german name = "Dornick" }
+link = { province = 393 culture = swiss name = "Dornick" }
+link = { province = 394 culture = dutch name = "Karelskoning" }
+link = { province = 394 culture = german name = "Karolingen" }
+link = { province = 394 culture = north_german name = "Karolingen" }
+link = { province = 394 culture = south_german name = "Karolingen" }
+link = { province = 394 culture = swiss name = "Karolingen" }
+link = { province = 394 culture = wallonian name = "Châlerwè" }
+link = { province = 415 culture = icelandic name = "Rúðuborg" }
+link = { province = 423 culture = breton name = "Naoned" }
+link = { province = 424 culture = breton name = "Roazhon" }
+link = { province = 432 culture = german name = "Bisanz" }
+link = { province = 432 culture = latin name = "Vesontio" }
+link = { province = 432 culture = north_german name = "Bisanz" }
+link = { province = 432 culture = south_german name = "Bisanz" }
+link = { province = 432 culture = swiss name = "Bisanz" }
+link = { province = 441 culture = breton name = "Teurgn" }
+link = { province = 451 culture = all_italian name = "Lione" }
+link = { province = 451 culture = catalan name = "Lió" }
+link = { province = 451 culture = latin name = "Lugdunum" }
+link = { province = 451 culture = morlach name = "Lione" }
+link = { province = 451 culture = north_italian name = "Lione" }
+link = { province = 451 culture = portuguese name = "Lião" }
+link = { province = 451 culture = south_italian name = "Lione" }
+link = { province = 451 culture = spanish name = "León de Francia" }
+link = { province = 458 culture = basque name = "Bordele" }
+link = { province = 458 culture = breton name = "Bourdel" }
+link = { province = 458 culture = catalan name = "Bordeus" }
+link = { province = 458 culture = frencharab name = "Bûrdû" }
+link = { province = 458 culture = irish name = "Bordaíl" }
+link = { province = 458 culture = latin name = "Burdigala" }
+link = { province = 458 culture = occitan name = "Bordèu" }
+link = { province = 458 culture = portuguese name = "Bordéus" }
+link = { province = 458 culture = spanish name = "Burdeos" }
+link = { province = 458 culture = turkish name = "Bordö" }
+link = { province = 474 culture = british name = "The Groyne" }
+link = { province = 474 culture = british name = "The Groyne" }
+link = { province = 474 culture = french name = "La Corogne" }
+link = { province = 474 culture = galician name = "A Coruña" }
+link = { province = 474 culture = portuguese name = "Corunha" }
+link = { province = 474 culture = scottish name = "The Groyne" }
+link = { province = 489 culture = andalucian name = "Tulaytulah" }
+link = { province = 493 culture = andalucian name = "Banbalûna" }
+link = { province = 493 culture = basque name = "Iruña" }
+link = { province = 503 culture = andalucian name = "Balansiyah" }
+link = { province = 505 culture = alexandrine name = "Loúkenton" }
+link = { province = 505 culture = anatolian name = "Loúkenton" }
+link = { province = 505 culture = andalucian name = "al-Laqant" }
+link = { province = 505 culture = catalan name = "Alacant" }
+link = { province = 505 culture = greek name = "Loúkenton" }
+link = { province = 505 culture = latvian name = "Alikante" }
+link = { province = 505 culture = lithuanian name = "Alikante" }
+link = { province = 505 culture = bulgarian name = "Alikante" }
+link = { province = 505 culture = magnagreek name = "Loúkenton" }
+link = { province = 505 culture = pruthenian name = "Alikante" }
+link = { province = 505 culture = russian name = "Alikante" }
+link = { province = 505 culture = serb name = "Alikante" }
+link = { province = 508 culture = andalucian name = "al-Basit" }
+link = { province = 508 culture = french name = "Albacète" }
+link = { province = 508 culture = bulgarian name = "Albaset" }
+link = { province = 508 culture = occitan name = "Albacète" }
+link = { province = 508 culture = picard name = "Albacète" }
+link = { province = 508 culture = russian name = "Albasete" }
+link = { province = 508 culture = serb name = "Albasete" }
+link = { province = 510 culture = andalucian name = "Qurtubah" }
+link = { province = 510 culture = french name = "Cordoue" }
+link = { province = 510 culture = occitan name = "Cordoue" }
+link = { province = 510 culture = picard name = "Cordoue" }
+link = { province = 512 culture = alexandrine name = "Gádeira" }
+link = { province = 512 culture = anatolian name = "Gádeira" }
+link = { province = 512 culture = andalucian name = "al-Qâdis" }
+link = { province = 512 culture = carthaginian name = "Gadir" }
+link = { province = 512 culture = french name = "Cadix" }
+link = { province = 512 culture = greek name = "Gádeira" }
+link = { province = 512 culture = maghrebi name = "al-Qâdis" }
+link = { province = 512 culture = magnagreek name = "Gádeira" }
+link = { province = 512 culture = occitan name = "Cadix" }
+link = { province = 512 culture = picard name = "Cadix" }
+link = { province = 515 culture = andalucian name = "al-Mariyya" }
+link = { province = 515 culture = latin name = "Urci" }
+link = { province = 518 culture = andalucian name = "Burtuqâl" }
+link = { province = 522 culture = andalucian name = "Qulumriya" }
+link = { province = 522 culture = maghrebi name = "Qulumriya" }
+link = { province = 524 culture = andalucian name = "Shatûbar" }
+link = { province = 524 culture = french name = "Saint-Yves" }
+link = { province = 537 culture = czech name = "Getynky" }
+link = { province = 537 culture = french name = "Gœttingue" }
+link = { province = 537 culture = oldpommeranian name = "Getynga" }
+link = { province = 537 culture = polish name = "Getynga" }
+link = { province = 537 culture = portuguese name = "Gotinga" }
+link = { province = 537 culture = sorbian name = "Getynga" }
+link = { province = 537 culture = spanish name = "Gotinga" }
+link = { province = 540 culture = croat name = "Starograd" }
+link = { province = 540 culture = oldpommeranian name = "Starograd" }
+link = { province = 540 culture = polish name = "Starograd" }
+link = { province = 540 culture = serb name = "Starograd" }
+link = { province = 540 culture = sorbian name = "Starograd" }
+link = { province = 544 culture = czech name = "Zverín" }
+link = { province = 544 culture = oldpommeranian name = "Zuarin" }
+link = { province = 544 culture = polish name = "Swaryn" }
+link = { province = 544 culture = sorbian name = "Swaryn" }
+link = { province = 552 culture = czech name = "Chotebuz" }
+link = { province = 552 culture = oldpommeranian name = "Chósebuz" }
+link = { province = 552 culture = polish name = "Chociebuz" }
+link = { province = 552 culture = slovak name = "Chotebuz" }
+link = { province = 552 culture = sorbian name = "Chósebuz" }
+link = { province = 558 culture = czech name = "Drážd'any" }
+link = { province = 558 culture = french name = "Dresde" }
+link = { province = 558 culture = occitan name = "Dresde" }
+link = { province = 558 culture = oldpommeranian name = "Drježdzani" }
+link = { province = 558 culture = picard name = "Dresde" }
+link = { province = 558 culture = polish name = "Drezno" }
+link = { province = 558 culture = slovak name = "Drážd'any" }
+link = { province = 558 culture = sorbian name = "Drježdzani" }
+link = { province = 559 culture = czech name = "Lipsk" }
+link = { province = 559 culture = oldpommeranian name = "Lipsk" }
+link = { province = 559 culture = polish name = "Lipsk" }
+link = { province = 559 culture = slovak name = "Lipsk" }
+link = { province = 559 culture = sorbian name = "Lipsk" }
+link = { province = 560 culture = oldpommeranian name = "Kamjenica" }
+link = { province = 560 culture = polish name = "Kamjenica" }
+link = { province = 560 culture = sorbian name = "Kamjenica" }
+link = { province = 570 culture = french name = "Mayence" }
+link = { province = 575 culture = all_italian name = "Colonia" }
+link = { province = 575 culture = basque name = "Kolonia" }
+link = { province = 575 culture = catalan name = "Colònia" }
+link = { province = 575 culture = czech name = "Kolín nad Rýnem" }
+link = { province = 575 culture = danish name = "Køln" }
+link = { province = 575 culture = dutch name = "Keulen" }
+link = { province = 575 culture = elsinorian name = "Køln" }
+link = { province = 575 culture = german name = "Köln" }
+link = { province = 575 culture = latin name = "Colonia" }
+link = { province = 575 culture = latvian name = "Kelne" }
+link = { province = 575 culture = lithuanian name = "Kelnas" }
+link = { province = 575 culture = maltese name = "Kolonja" }
+link = { province = 575 culture = morlach name = "Colonia" }
+link = { province = 575 culture = north_german name = "Köln" }
+link = { province = 575 culture = north_italian name = "Colonia" }
+link = { province = 575 culture = norwegian name = "Køln" }
+link = { province = 575 culture = polish name = "Kolonia" }
+link = { province = 575 culture = portuguese name = "Colónia" }
+link = { province = 575 culture = pruthenian name = "Kelnas" }
+link = { province = 575 culture = slovak name = "Kolín nad Rýnom" }
+link = { province = 575 culture = south_german name = "Köln" }
+link = { province = 575 culture = south_italian name = "Colonia" }
+link = { province = 575 culture = spanish name = "Colonia" }
+link = { province = 575 culture = swiss name = "Köln" }
+link = { province = 575 culture = welsh name = "Cwlen" }
+link = { province = 576 culture = alexandrine name = "Akyísgranon" }
+link = { province = 576 culture = anatolian name = "Akyísgranon" }
+link = { province = 576 culture = azerbaijani name = "Aaxen" }
+link = { province = 576 culture = han_chinese name = "Yachen" }
+link = { province = 576 culture = british name = "Aix-la-Chapelle" }
+link = { province = 576 culture = bulgarian name = "Ahen" }
+link = { province = 576 culture = catalan name = "Aquisgrà" }
+link = { province = 576 culture = czech name = "Cáchy" }
+link = { province = 576 culture = danish name = "Takn" }
+link = { province = 576 culture = dutch name = "Aken" }
+link = { province = 576 culture = elsinorian name = "Takn" }
+link = { province = 576 culture = british name = "Aix-la-Chapelle" }
+link = { province = 576 culture = french name = "Aix-la-Chapelle" }
+link = { province = 576 culture = galician name = "Aquisgrán" }
+link = { province = 576 culture = georgian name = "Aakheni" }
+link = { province = 576 culture = greek name = "Akyísgranon" }
+link = { province = 576 culture = icelandic name = "Takn" }
+link = { province = 576 culture = japanese name = "Âhen" }
+link = { province = 576 culture = korean name = "Ahen" }
+link = { province = 576 culture = latin name = "Aquisgranum" }
+link = { province = 576 culture = latvian name = "Âhene" }
+link = { province = 576 culture = lithuanian name = "Achenas" }
+link = { province = 576 culture = bulgarian name = "Ahen" }
+link = { province = 576 culture = morlach name = "Aquisgrana" }
+link = { province = 576 culture = han_chinese name = "Aheng" }
+link = { province = 576 culture = north_italian name = "Aquisgrana" }
+link = { province = 576 culture = norwegian name = "Takn" }
+link = { province = 576 culture = occitan name = "Aix-la-Chapelle" }
+link = { province = 576 culture = picard name = "Aix-la-Chapelle" }
+link = { province = 576 culture = polish name = "Akwizgran" }
+link = { province = 576 culture = portuguese name = "Aquisgrão" }
+link = { province = 576 culture = pruthenian name = "Achenas" }
+link = { province = 576 culture = russian name = "Akhen" }
+link = { province = 576 culture = scottish name = "Aix-la-Chapelle" }
+link = { province = 576 culture = serb name = "Ahen" }
+link = { province = 576 culture = slovak name = "Cáchy" }
+link = { province = 576 culture = sorbian name = "Oche" }
+link = { province = 576 culture = south_italian name = "Aquisgrana" }
+link = { province = 576 culture = spanish name = "Aquisgrán" }
+link = { province = 576 culture = swedish name = "Takn" }
+link = { province = 576 culture = ukrainian name = "Aakhen" }
+link = { province = 576 culture = wallonian name = "Åxhe" }
+link = { province = 577 culture = dutch name = "Kleef" }
+link = { province = 577 culture = german name = "Kleve" }
+link = { province = 577 culture = north_german name = "Kleve" }
+link = { province = 577 culture = south_german name = "Kleve" }
+link = { province = 577 culture = spanish name = "Cléveris" }
+link = { province = 578 culture = dutch name = "Dusseldorp" }
+link = { province = 589 culture = czech name = "Štíhrad" }
+link = { province = 592 culture = all_italian name = "Augusta" }
+link = { province = 592 culture = hungarian name = "Ágosta" }
+link = { province = 592 culture = icelandic name = "Ágsborg" }
+link = { province = 592 culture = latin name = "Augusta" }
+link = { province = 592 culture = morlach name = "Augusta" }
+link = { province = 592 culture = north_italian name = "Augusta" }
+link = { province = 592 culture = south_italian name = "Augusta" }
+link = { province = 599 culture = czech name = "Mnichov" }
+link = { province = 599 culture = dutch name = "Muunsjen" }
+link = { province = 599 culture = oldpommeranian name = "Mnichów" }
+link = { province = 599 culture = polish name = "Mnichów" }
+link = { province = 599 culture = slovak name = "Mnichov" }
+link = { province = 599 culture = sorbian name = "Mnichów" }
+link = { province = 602 culture = czech name = "Rezno" }
+link = { province = 602 culture = hungarian name = "Radasbona" }
+link = { province = 608 culture = north_german name = "Neuenburg" }
+link = { province = 608 culture = south_german name = "Neuenburg" }
+link = { province = 611 culture = all_italian name = "Coira" }
+link = { province = 611 culture = french name = "Coire" }
+link = { province = 611 culture = latin name = "Curia" }
+link = { province = 611 culture = morlach name = "Coira" }
+link = { province = 611 culture = north_italian name = "Coira" }
+link = { province = 611 culture = occitan name = "Coire" }
+link = { province = 611 culture = picard name = "Coire" }
+link = { province = 611 culture = south_italian name = "Coira" }
+link = { province = 612 culture = slovene name = "Inomost" }
+link = { province = 613 culture = croat name = "Solnohrad" }
+link = { province = 613 culture = slovene name = "Solnograd" }
+link = { province = 616 culture = croat name = "Gradac" }
+link = { province = 616 culture = czech name = "Hradec" }
+link = { province = 616 culture = slovene name = "Gradec" }
+link = { province = 618 culture = czech name = "Želanec" }
+link = { province = 618 culture = slovak name = "Celovec" }
+link = { province = 619 culture = bulgarian name = "Bec" }
+link = { province = 619 culture = croat name = "Bec" }
+link = { province = 619 culture = czech name = "Víden" }
+link = { province = 619 culture = gaulish name = "Vedunia" }
+link = { province = 619 culture = hungarian name = "Bécs" }
+link = { province = 619 culture = serb name = "Bec" }
+link = { province = 619 culture = slovak name = "Vieden" }
+link = { province = 619 culture = slovene name = "Dunaj" }
+link = { province = 619 culture = turkish name = "Beç" }
+link = { province = 622 culture = czech name = "Linec" }
+link = { province = 627 culture = bulgarian name = "Karlovi Vari" }
+link = { province = 627 culture = croat name = "Karlovi Vari" }
+link = { province = 627 culture = czech name = "Karlovy Vary" }
+link = { province = 627 culture = hungarian name = "Károlyfürdö" }
+link = { province = 627 culture = polish name = "Karlowe Wary" }
+link = { province = 627 culture = romanian name = "Karlovi Vari" }
+link = { province = 627 culture = serb name = "Karlove Vari" }
+link = { province = 627 culture = turkish name = "Karlovy Vary" }
+link = { province = 636 culture = all_italian name = "Nuovosoglio" }
+link = { province = 636 culture = hungarian name = "Besztercebánya" }
+link = { province = 636 culture = latin name = "Novosolium" }
+link = { province = 636 culture = morlach name = "Nuovosoglio" }
+link = { province = 636 culture = north_german name = "Neusohl" }
+link = { province = 636 culture = north_italian name = "Nuovosoglio" }
+link = { province = 636 culture = polish name = "Banska Bystrzyca" }
+link = { province = 636 culture = south_german name = "Neusohl" }
+link = { province = 636 culture = south_italian name = "Nuovosoglio" }
+link = { province = 636 culture = swiss name = "Neusohl" }
+link = { province = 640 culture = all_italian name = "Cinquechiese" }
+link = { province = 640 culture = croat name = "Pecuh" }
+link = { province = 640 culture = czech name = "Petikostelí" }
+link = { province = 640 culture = german name = "Fünfkirchen" }
+link = { province = 640 culture = morlach name = "Cinquechiese" }
+link = { province = 640 culture = north_german name = "Fünfkirchen" }
+link = { province = 640 culture = north_italian name = "Cinquechiese" }
+link = { province = 640 culture = polish name = "Pieciokoscioly" }
+link = { province = 640 culture = romanian name = "Beci" }
+link = { province = 640 culture = slovak name = "Pät'kostolie" }
+link = { province = 640 culture = south_german name = "Fünfkirchen" }
+link = { province = 640 culture = south_italian name = "Cinquechiese" }
+link = { province = 640 culture = swiss name = "Fünfkirchen" }
+link = { province = 640 culture = turkish name = "Peç" }
+link = { province = 642 culture = croat name = "Ður" }
+link = { province = 642 culture = german name = "Raab" }
+link = { province = 642 culture = lithuanian name = "Deras" }
+link = { province = 642 culture = north_german name = "Raab" }
+link = { province = 642 culture = polish name = "Jawaryn" }
+link = { province = 642 culture = pruthenian name = "Deras" }
+link = { province = 642 culture = serb name = "Janok" }
+link = { province = 642 culture = south_german name = "Raab" }
+link = { province = 642 culture = swiss name = "Raab" }
+link = { province = 642 culture = turkish name = "Yanïkkale" }
+link = { province = 642 culture = ukrainian name = "Djer" }
+link = { province = 643 culture = croat name = "Stolni Biograd" }
+link = { province = 643 culture = czech name = "Stolicný Belehrad" }
+link = { province = 643 culture = german name = "Stuhlweißenburg" }
+link = { province = 643 culture = north_german name = "Stuhlweißenburg" }
+link = { province = 643 culture = serb name = "Stolni Beograd" }
+link = { province = 643 culture = slovak name = "Stolicný Belehrad" }
+link = { province = 643 culture = south_german name = "Stuhlweißenburg" }
+link = { province = 643 culture = swiss name = "Stuhlweißenburg" }
+link = { province = 643 culture = turkish name = "Istolni Belgrad" }
+link = { province = 650 culture = german name = "Tschabe" }
+link = { province = 650 culture = north_german name = "Tschabe" }
+link = { province = 650 culture = romanian name = "Bichisciaba" }
+link = { province = 650 culture = slovak name = "Békešská Caba" }
+link = { province = 650 culture = south_german name = "Tschabe" }
+link = { province = 650 culture = swiss name = "Tschabe" }
+link = { province = 652 culture = polish name = "Timiszoara" }
+link = { province = 652 culture = romanian name = "Timisoara" }
+link = { province = 659 culture = czech name = "Brašov" }
+link = { province = 659 culture = german name = "Kronstadt" }
+link = { province = 659 culture = greek name = "Stephanopolis" }
+link = { province = 659 culture = hungarian name = "Brassó" }
+link = { province = 659 culture = latin name = "Corona" }
+link = { province = 659 culture = lithuanian name = "Brašovas" }
+link = { province = 659 culture = north_german name = "Kronstadt" }
+link = { province = 659 culture = polish name = "Braszów" }
+link = { province = 659 culture = pruthenian name = "Brašovas" }
+link = { province = 659 culture = romanian name = "Brasov" }
+link = { province = 659 culture = south_german name = "Kronstadt" }
+link = { province = 659 culture = swiss name = "Kronstadt" }
+link = { province = 661 culture = german name = "Bistritz" }
+link = { province = 661 culture = north_german name = "Bistritz" }
+link = { province = 661 culture = polish name = "Bystrzyca" }
+link = { province = 661 culture = romanian name = "Bistrita" }
+link = { province = 661 culture = south_german name = "Bistritz" }
+link = { province = 661 culture = swiss name = "Bistritz" }
+link = { province = 662 culture = ukrainian name = "Chernivtsi" }
+link = { province = 663 culture = german name = "Sedschopff" }
+link = { province = 663 culture = hungarian name = "Szucsáva" }
+link = { province = 663 culture = north_german name = "Sedschopff" }
+link = { province = 663 culture = south_german name = "Sedschopff" }
+link = { province = 663 culture = swiss name = "Sedschopff" }
+link = { province = 664 culture = turkish name = "Bükreš" }
+link = { province = 670 culture = bulgarian name = "Jaš" }
+link = { province = 670 culture = french name = "Iassy" }
+link = { province = 670 culture = german name = "Jassenmarkt" }
+link = { province = 670 culture = north_german name = "Jassenmarkt" }
+link = { province = 670 culture = serb name = "Jaš" }
+link = { province = 670 culture = south_german name = "Jassenmarkt" }
+link = { province = 670 culture = swiss name = "Jassenmarkt" }
+link = { province = 671 culture = ashkenazi name = "Batashon" }
+link = { province = 672 culture = hungarian name = "Bákó" }
+link = { province = 683 culture = czech name = "Lehnice" }
+link = { province = 683 culture = oldpommeranian name = "Legnica" }
+link = { province = 683 culture = polish name = "Legnica" }
+link = { province = 683 culture = sorbian name = "Legnica" }
+link = { province = 684 culture = czech name = "Opolí" }
+link = { province = 684 culture = polish name = "Opole" }
+link = { province = 685 culture = oldpommeranian name = "Katowice" }
+link = { province = 685 culture = polish name = "Katowice" }
+link = { province = 685 culture = sorbian name = "Katowice" }
+link = { province = 687 culture = czech name = "Zhorelec" }
+link = { province = 687 culture = oldpommeranian name = "Zhorjelc" }
+link = { province = 687 culture = polish name = "Zgorzelec" }
+link = { province = 687 culture = slovak name = "Zhorelec" }
+link = { province = 687 culture = sorbian name = "Zhorjelc" }
+link = { province = 690 culture = czech name = "Gdansk" }
+link = { province = 690 culture = dutch name = "Danswijk" }
+link = { province = 690 culture = hungarian name = "Dancka" }
+link = { province = 690 culture = oldpommeranian name = "Gdansk" }
+link = { province = 690 culture = polish name = "Gdansk" }
+link = { province = 690 culture = russian name = "Gdansk" }
+link = { province = 690 culture = slovene name = "Gdansk" }
+link = { province = 690 culture = sorbian name = "Gdansk" }
+link = { province = 695 culture = byelorussian name = "Kaliningrad" }
+link = { province = 695 culture = czech name = "Královec" }
+link = { province = 695 culture = latvian name = "Kênigsberga" }
+link = { province = 695 culture = lithuanian name = "Karaliaucius" }
+link = { province = 695 culture = polish name = "Królewiec" }
+link = { province = 695 culture = pruthenian name = "Twangste" }
+link = { province = 695 culture = russian name = "Kaliningrad" }
+link = { province = 3327 culture = lithuanian name = "Olštinas" }
+link = { province = 3327 culture = polish name = "Olsztyn" }
+link = { province = 3327 culture = pruthenian name = "Olštinas" }
+link = { province = 697 culture = lithuanian name = "Gumbine" }
+link = { province = 697 culture = oldpommeranian name = "Gabin" }
+link = { province = 697 culture = polish name = "Gabin" }
+link = { province = 697 culture = pruthenian name = "Gumbine" }
+link = { province = 697 culture = russian name = "Gusev" }
+link = { province = 697 culture = sorbian name = "Gabin" }
+link = { province = 699 culture = czech name = "Poznan" }
+link = { province = 699 culture = latvian name = "Poznana" }
+link = { province = 699 culture = lithuanian name = "Poznane" }
+link = { province = 699 culture = oldpommeranian name = "Poznan" }
+link = { province = 699 culture = polish name = "Poznan" }
+link = { province = 699 culture = pruthenian name = "Poznane" }
+link = { province = 699 culture = slovak name = "Poznan" }
+link = { province = 699 culture = sorbian name = "Poznan" }
+link = { province = 702 culture = french name = "Léopol" }
+link = { province = 702 culture = german name = "Lemberg" }
+link = { province = 702 culture = hungarian name = "Ilyvó" }
+link = { province = 702 culture = north_german name = "Lemberg" }
+link = { province = 702 culture = polish name = "Lwów" }
+link = { province = 702 culture = romanian name = "Liov" }
+link = { province = 702 culture = south_german name = "Lemberg" }
+link = { province = 702 culture = swiss name = "Lemberg" }
+link = { province = 702 culture = tatar name = "Ilbav" }
+link = { province = 3324 culture = romanian name = "Peremisla" }
+link = { province = 719 culture = ashkenazi name = "Byalistok" }
+link = { province = 719 culture = byelorussian name = "Bielastok" }
+link = { province = 719 culture = czech name = "Belostok" }
+link = { province = 719 culture = latvian name = "Belostoka" }
+link = { province = 719 culture = lithuanian name = "Balstoge" }
+link = { province = 719 culture = bulgarian name = "Bjalistok" }
+link = { province = 719 culture = pruthenian name = "Balstoge" }
+link = { province = 719 culture = russian name = "Belostok" }
+link = { province = 719 culture = serb name = "Bjalistok" }
+link = { province = 719 culture = slovak name = "Bielostok" }
+link = { province = 719 culture = ukrainian name = "Bilostok" }
+link = { province = 721 culture = french name = "Aoste" }
+link = { province = 721 culture = north_german name = "Augschtal" }
+link = { province = 721 culture = occitan name = "Aoste" }
+link = { province = 721 culture = south_german name = "Augschtal" }
+link = { province = 721 culture = swiss name = "Augschtal" }
+link = { province = 724 culture = french name = "Gênes" }
+link = { province = 724 culture = occitan name = "Gênes" }
+link = { province = 724 culture = picard name = "Gênes" }
+link = { province = 733 culture = north_german name = "Weiden" }
+link = { province = 733 culture = slovene name = "Vidan" }
+link = { province = 741 culture = etruscan name = "Felsina" }
+link = { province = 741 culture = french name = "Bologne" }
+link = { province = 741 culture = galician name = "Boloña" }
+link = { province = 741 culture = latin name = "Bononia" }
+link = { province = 741 culture = latvian name = "Bolona" }
+link = { province = 741 culture = occitan name = "Bologne" }
+link = { province = 741 culture = picard name = "Bologne" }
+link = { province = 741 culture = portuguese name = "Bolonha" }
+link = { province = 741 culture = spanish name = "Bolonia" }
+link = { province = 744 culture = bosniak name = "Firenca" }
+link = { province = 744 culture = croat name = "Firenca" }
+link = { province = 744 culture = serb name = "Firenca" }
+link = { province = 744 culture = slovene name = "Firence" }
+link = { province = 744 culture = welsh name = "Fflorens" }
+link = { province = 746 culture = french name = "Lucques" }
+link = { province = 748 culture = all_italian name = "Grosseto" }
+link = { province = 748 culture = morlach name = "Grosseto" }
+link = { province = 748 culture = north_italian name = "Grosseto" }
+link = { province = 748 culture = south_italian name = "Grosseto" }
+link = { province = 752 culture = croat name = "Jakin" }
+link = { province = 752 culture = french name = "Ancône" }
+link = { province = 752 culture = occitan name = "Ancône" }
+link = { province = 752 culture = picard name = "Ancône" }
+link = { province = 762 culture = maltese name = "Balharm" }
+link = { province = 764 culture = french name = "Catane" }
+link = { province = 764 culture = occitan name = "Catane" }
+link = { province = 764 culture = picard name = "Catane" }
+link = { province = 764 culture = portuguese name = "Catânia" }
+link = { province = 765 culture = catalan name = "Càller" }
+link = { province = 767 culture = all_italian name = "Morpurgo" }
+link = { province = 767 culture = morlach name = "Morpurgo" }
+link = { province = 767 culture = north_german name = "Marburg" }
+link = { province = 767 culture = north_italian name = "Morpurgo" }
+link = { province = 767 culture = south_italian name = "Morpurgo" }
+link = { province = 768 culture = albanian name = "Lublanë" }
+link = { province = 768 culture = all_italian name = "Lubiana" }
+link = { province = 768 culture = czech name = "Lublan" }
+link = { province = 768 culture = german name = "Laibach" }
+link = { province = 768 culture = morlach name = "Lubiana" }
+link = { province = 768 culture = north_german name = "Laibach" }
+link = { province = 768 culture = north_italian name = "Lubiana" }
+link = { province = 768 culture = slovak name = "L'ubl'ana" }
+link = { province = 768 culture = south_german name = "Laibach" }
+link = { province = 768 culture = south_italian name = "Lubiana" }
+link = { province = 768 culture = swiss name = "Laibach" }
+link = { province = 768 culture = turkish name = "Lubliyana" }
+link = { province = 776 culture = hungarian name = "Belovár" }
+link = { province = 779 culture = german name = "Esseg" }
+link = { province = 779 culture = hungarian name = "Eszék" }
+link = { province = 779 culture = north_german name = "Esseg" }
+link = { province = 779 culture = south_german name = "Esseg" }
+link = { province = 779 culture = swiss name = "Esseg" }
+link = { province = 780 culture = all_italian name = "Spalato" }
+link = { province = 780 culture = morlach name = "Spalato" }
+link = { province = 780 culture = north_italian name = "Spalato" }
+link = { province = 780 culture = south_italian name = "Spalato" }
+link = { province = 783 culture = turkish name = "Saray" }
+link = { province = 3374 culture = czech name = "Belehrad" }
+link = { province = 3374 culture = german name = "Weißenburg" }
+link = { province = 3374 culture = hungarian name = "Nándorfehérvár" }
+link = { province = 3374 culture = irish name = "Béalgrád" }
+link = { province = 3374 culture = latin name = "Singidunum" }
+link = { province = 3374 culture = north_german name = "Weißenburg" }
+link = { province = 3374 culture = slovak name = "Belehrad" }
+link = { province = 3374 culture = south_german name = "Weißenburg" }
+link = { province = 3374 culture = swiss name = "Weißenburg" }
+link = { province = 3374 culture = wallonian name = "Belgråde" }
+link = { province = 800 culture = all_italian name = "Dulcigno" }
+link = { province = 800 culture = greek name = "Olokénion" }
+link = { province = 800 culture = morlach name = "Dulcigno" }
+link = { province = 800 culture = north_italian name = "Dulcigno" }
+link = { province = 800 culture = south_italian name = "Dulcigno" }
+link = { province = 800 culture = turkish name = "Ülgün" }
+link = { province = 826 culture = albanian name = "Korfuz" }
+link = { province = 826 culture = anatolian name = "Corcyra" }
+link = { province = 826 culture = french name = "Corcyre" }
+link = { province = 826 culture = greek name = "Corcyra" }
+link = { province = 826 culture = latin name = "Corcyra" }
+link = { province = 826 culture = magnagreek name = "Corcyra" }
+link = { province = 847 culture = catalan name = "La Canea" }
+link = { province = 847 culture = french name = "La Canée" }
+link = { province = 847 culture = italian name = "La Canea" }
+link = { province = 847 culture = occitan name = "La Canée" }
+link = { province = 847 culture = picard name = "La Canée" }
+link = { province = 847 culture = spanish name = "La Canea" }
+link = { province = 847 culture = turkish name = "Hanya" }
+link = { province = 850 culture = all_italian name = "Scutari" }
+link = { province = 850 culture = morlach name = "Scutari" }
+link = { province = 850 culture = north_italian name = "Scutari" }
+link = { province = 850 culture = south_italian name = "Scutari" }
+link = { province = 850 culture = turkish name = "Iškodra" }
+link = { province = 852 culture = all_italian name = "Valona" }
+link = { province = 852 culture = morlach name = "Valona" }
+link = { province = 852 culture = north_italian name = "Valona" }
+link = { province = 852 culture = south_italian name = "Valona" }
+link = { province = 852 culture = turkish name = "Avlonya" }
+link = { province = 860 culture = all_italian name = "Costantinopoli" }
+link = { province = 860 culture = azerbaijani name = "Qüstäntiniyyä" }
+link = { province = 860 culture = bulgarian name = "Tsarigrad" }
+link = { province = 860 culture = croat name = "Carigrad" }
+link = { province = 860 culture = czech name = "Carihrad" }
+link = { province = 860 culture = french name = "Constantinople" }
+link = { province = 860 culture = german name = "Konstantinopel" }
+link = { province = 860 culture = hungarian name = "Bizánc" }
+link = { province = 860 culture = icelandic name = "Mikligarðr" }
+link = { province = 860 culture = irish name = "Cathair Chonstaintín" }
+link = { province = 860 culture = latin name = "Constantinopolis" }
+link = { province = 860 culture = bulgarian name = "Tsarigrad" }
+link = { province = 860 culture = morlach name = "Costantinopoli" }
+link = { province = 860 culture = north_german name = "Konstantinopel" }
+link = { province = 860 culture = north_italian name = "Costantinopoli" }
+link = { province = 860 culture = norwegian name = "Bysants" }
+link = { province = 860 culture = persian name = "Payitaht" }
+link = { province = 860 culture = pictish name = "Baile Chòiseam" }
+link = { province = 860 culture = polish name = "Carogród" }
+link = { province = 860 culture = romanian name = "Tarigrad" }
+link = { province = 860 culture = russian name = "Caregrad" }
+link = { province = 860 culture = slovene name = "Carigrad" }
+link = { province = 860 culture = south_german name = "Konstantinopel" }
+link = { province = 860 culture = south_italian name = "Costantinopoli" }
+link = { province = 860 culture = swedish name = "Bysans" }
+link = { province = 860 culture = swiss name = "Konstantinopel" }
+link = { province = 860 culture = welsh name = "Caergystennin" }
+link = { province = 962 culture = polish name = "Czernihów" }
+link = { province = 962 culture = ukrainian name = "Chernihiv" }
+link = { province = 1003 culture = icelandic name = "Hólmgarður" }
+link = { province = 1003 culture = lithuanian name = "Didysis Naugardas" }
+link = { province = 1003 culture = swedish name = "Holmgard" }
+link = { province = 1003 culture = ugrian name = "Ydžyd Vyl'kar" }
+link = { province = 1020 culture = latvian name = "Lejasnovgoroda" }
+link = { province = 1020 culture = siberian name = "Alyn Novgorod" }
+link = { province = 1020 culture = tatar name = "Nijgar" }
+link = { province = 1020 culture = ugrian name = "Ala Osh" }
+link = { province = 1034 culture = slovene name = "Kujbišev" }
+link = { province = 1036 culture = azerbaijani name = "Häštärxan" }
+link = { province = 1036 culture = persian name = "Hâjitarkhân" }
+link = { province = 1036 culture = portuguese name = "Astracã" }
+link = { province = 1036 culture = tatar name = "Ästerxan" }
+link = { province = 1039 culture = north_caucasian name = "Carhuli" }
+link = { province = 1039 culture = tatar name = "Sarïsu" }
+link = { province = 1044 culture = russian name = "Chkalov" }
+link = { province = 1044 culture = tatar name = "Irïmbur" }
+link = { province = 1054 culture = north_caucasian name = "Ordzhonikidze" }
+link = { province = 2533 culture = czech name = "Nový Trh" }
+link = { province = 2533 culture = german name = "Neumarkt am Mieresch" }
+link = { province = 2533 culture = hungarian name = "Marosvásárhely" }
+link = { province = 2533 culture = north_german name = "Neumarkt am Mieresch" }
+link = { province = 2533 culture = romanian name = "Târgu Mures" }
+link = { province = 2533 culture = russian name = "Marosh Vazargeli" }
+link = { province = 2533 culture = south_german name = "Neumarkt am Mieresch" }
+link = { province = 2533 culture = swiss name = "Neumarkt am Mieresch" }
+link = { province = 2582 culture = all_italian name = "Cattaro" }
+link = { province = 2582 culture = morlach name = "Cattaro" }
+link = { province = 2582 culture = north_italian name = "Cattaro" }
+link = { province = 2582 culture = portuguese name = "Cátaro" }
+link = { province = 2582 culture = south_italian name = "Cattaro" }
+link = { province = 2583 culture = all_italian name = "Cettigne" }
+link = { province = 2583 culture = morlach name = "Cettigne" }
+link = { province = 2583 culture = north_italian name = "Cettigne" }
+link = { province = 2583 culture = south_italian name = "Cettigne" }
+link = { province = 2583 culture = turkish name = "Çetince" }
+
+link = { province = 860 culture = greek name = "Constantinopolis" }
+link = { province = 861 culture = greek name = "Scutarion" }
+link = { province = 862 culture = greek name = "Nicomedia" }
+link = { province = 866 culture = greek name = "Nikopolis" }
+link = { province = 865 culture = greek name = "Dardanelles" }
+link = { province = 873 culture = greek name = "Iconion" }
+link = { province = 874 culture = greek name = "Polydorion" }
+link = { province = 875 culture = greek name = "Attalia" }
+link = { province = 876 culture = greek name = "Ancyra" }

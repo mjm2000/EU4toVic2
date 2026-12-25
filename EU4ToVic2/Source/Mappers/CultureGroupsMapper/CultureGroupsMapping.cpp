@@ -5,7 +5,7 @@
 
 mappers::CultureGroupsMapping::CultureGroupsMapping(std::istream& theStream)
 {
-	registerKeys(theConfiguration.isHpmEnabled());
+	registerKeys(theConfiguration.isHybridEnabled());
 	parseStream(theStream);
 	clearRegisteredKeywords();
 }

@@ -18,6 +18,8 @@ class Reforms
 	Reforms() = default;
 	Reforms(const CountryDetails& details, const EU4::Country& srcCountry);
 
+	void outlawParties() { political_parties = -5.0; }
+
 	friend std::ostream& operator<<(std::ostream& output, const Reforms& reforms);
 
   private:

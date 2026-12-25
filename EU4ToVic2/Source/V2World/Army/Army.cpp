@@ -92,6 +92,15 @@ V2::Army::Army(const EU4::EU4Army& eu4Army,
 		created = false;
 		return;
 	}
+	if (!isNavy && std::ranges::any_of(locationCandidates, [&allProvinces](const int candidate) {
+			 return allProvinces.contains(candidate);
+		 }))
+	{
+		// Some land comes with a lake.
+		std::erase_if(locationCandidates, [&allProvinces](const int candidate) {
+			return !allProvinces.contains(candidate);
+		});
+	}
 	auto usePort = false;
 	// guarantee that navies are assigned to sea provinces, or land provinces with naval bases
 	if (isNavy)

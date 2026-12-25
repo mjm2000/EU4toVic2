@@ -9,7 +9,7 @@ mappers::PartyType::PartyType(std::istream& theStream)
 	parseStream(theStream);
 	clearRegisteredKeywords();
 
-	if (!theConfiguration.isHpmEnabled())
+	if (!theConfiguration.isHybridEnabled())
 	{
 		policies.erase("social_policy");
 	}
