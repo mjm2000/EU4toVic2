@@ -77,6 +77,11 @@ void Configuration::instantiate(std::istream& theStream,
 		africaReset = AFRICARESET(std::stoi(africaResetString));
 		Log(LogLevel::Info) << "Africa Reset: " << africaResetString;
 	});
+	registerKeyword("map_cleanup", [this](std::istream& theStream) {
+		const auto mapCleanupString = commonItems::getString(theStream);
+		mapCleanup = MAPCLEANUP(std::stoi(mapCleanupString));
+		Log(LogLevel::Info) << "Map Cleanup: " << mapCleanupString;
+	});
 	registerKeyword("debug", [this](std::istream& theStream) {
 		const auto debugString = commonItems::getString(theStream);
 		debug = (debugString == "yes");

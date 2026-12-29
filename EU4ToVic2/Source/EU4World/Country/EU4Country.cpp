@@ -138,6 +138,10 @@ void EU4::Country::registerKeys(const GameVersion& theVersion)
 		for (const auto& flag: flagsBlock.getFlags())
 			flags.insert(flag);
 	});
+	registerKeyword("completed_missions", [this](const std::string& unused, std::istream& theStream) {
+		for (const auto& mission: commonItems::getStrings(theStream))
+			completedMissions.insert(mission);
+	});
 	registerKeyword("modifier", [this](const std::string& unused, std::istream& theStream) {
 		const EU4CountryModifier newModifier(theStream);
 		if (!newModifier.getModifier().empty())

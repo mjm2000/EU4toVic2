@@ -115,6 +115,8 @@
     <ClCompile Include="EU4WorldTests\WarTests\WarDetailsTests.cpp" />
     <ClCompile Include="MapperTests\AcceptedCultureThresholdsMapper\AcceptedCultureThresholdsMapperTests.cpp" />
     <ClCompile Include="MapperTests\AfricaResetMapper\AfricaResetMapperTests.cpp" />
+    <ClCompile Include="MapperTests\MapCleaner\MapCleanerTests.cpp" />
+    <ClCompile Include="MapperTests\ProvinceAdjacencyMapper\ProvinceAdjacencyMapperTests.cpp" />
     <ClCompile Include="MapperTests\AgreementMapper\AgreementMapperTests.cpp" />
     <ClCompile Include="MapperTests\BlockedTechSchools\BlockedTechSchoolsTests.cpp" />
     <ClCompile Include="MapperTests\Buildings\BuildingsTests.cpp" />

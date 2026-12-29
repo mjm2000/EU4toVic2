@@ -1,4 +1,5 @@
 #include "Country.h"
+#include <algorithm>
 #include "../../Mappers/CountryMappings/CountryMappings.h"
 #include "../../Mappers/CultureMapper/CultureMapper.h"
 #include "../../Mappers/GovernmentMapper/GovernmentMapper.h"
@@ -447,11 +448,22 @@ void V2::Country::resolvePolitics()
 	else
 		parties = details.parties;
 
-	for (const auto& party: parties)
+	// The party must exist on the day the game starts; the first reactionaries date from 1790, the conservatives are always there.
+	// It should also last until 1836, because the game can be started then too.
+	const auto startDate = theConfiguration.getLastEU4Date();
+	const date grandCampaign("1836.1.1");
+	const std::vector<std::tuple<date, date, std::string>> choices = {{startDate, grandCampaign, ideology},
+		 {startDate, startDate, ideology},
+		 {startDate, grandCampaign, "conservative"},
+		 {grandCampaign, grandCampaign, ideology}};
+	for (const auto& [from, until, wanted]: choices)
 	{
-		if (party.isActiveOn(date("1836.1.1")) && party.getIdeology() == ideology)
+		const auto party = std::find_if(parties.begin(), parties.end(), [from = from, until = until, wanted = wanted](const Party& candidate) {
+			return candidate.isActiveOn(from) && candidate.isActiveOn(until) && candidate.getIdeology() == wanted;
+		});
+		if (party != parties.end())
 		{
-			details.rulingParty = party.getName();
+			details.rulingParty = party->getName();
 			break;
 		}
 	}

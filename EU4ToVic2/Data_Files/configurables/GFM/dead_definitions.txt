@@ -219,7 +219,7 @@ link = { tag = MEM government = democracy civilized = yes capital = 593 }
 link = { tag = MEN capital = 867 }
 link = { tag = MFA civilized = yes capital = 723 }
 link = { tag = MFY capital = 2115 }
-link = { tag = MIA primary_culture = cat government = theocracy civilized = yes capital = 1761 }
+link = { tag = MIA primary_culture = cat_culture government = theocracy civilized = yes capital = 1761 }
 link = { tag = MIR capital = 2115 }
 link = { tag = MJP capital = 1418 }
 link = { tag = MKS capital = 1431 }

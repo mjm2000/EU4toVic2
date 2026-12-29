@@ -190,7 +190,7 @@ link = { tag = SOM culture = somali } #Somalia
 #Easter Eggs
 link = { tag = JAN culture = polar_bears } #Jan Mayen
 link = { tag = TRL culture = horse } #(CK2) Trapalandia
-link = { tag = MIA culture = cat } # Khawitmau
+link = { tag = MIA culture = cat_culture } # Khawitmau
 link = { tag = UND culture = undead } # the Undead Horde
 link = { tag = ALI culture = alien } # the Alien Invaders
 link = { tag = DOG culture = dog_culture } # Hundland

@@ -536,7 +536,7 @@ political_decisions = {
 			694 = {
 				add_core = PML
 			}
-			693 = {
+			3328 = {
 				add_core = PML
 			}
 			691 = {
@@ -1048,7 +1048,7 @@ political_decisions = {
 			2518 = {
 				add_core = FSM
 			}
-			2519 = {
+			2518 = {
 				add_core = FSM
 			}
 			2522 = {

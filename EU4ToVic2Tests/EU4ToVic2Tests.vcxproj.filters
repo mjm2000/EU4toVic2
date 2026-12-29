@@ -164,6 +164,12 @@
     <ClCompile Include="MapperTests\AfricaResetMapper\AfricaResetMapperTests.cpp">
       <Filter>MapperTests\AfricaResetMapper</Filter>
     </ClCompile>
+    <ClCompile Include="MapperTests\MapCleaner\MapCleanerTests.cpp">
+      <Filter>MapperTests\MapCleaner</Filter>
+    </ClCompile>
+    <ClCompile Include="MapperTests\ProvinceAdjacencyMapper\ProvinceAdjacencyMapperTests.cpp">
+      <Filter>MapperTests\ProvinceAdjacencyMapper</Filter>
+    </ClCompile>
     <ClCompile Include="MapperTests\BlockedTechSchools\BlockedTechSchoolsTests.cpp">
       <Filter>MapperTests\BlockedTechSchools</Filter>
     </ClCompile>
@@ -441,6 +447,12 @@
     </Filter>
     <Filter Include="MapperTests\AfricaResetMapper">
       <UniqueIdentifier>{567ad37a-1c0d-4a74-ad70-5266b93617bc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="MapperTests\MapCleaner">
+      <UniqueIdentifier>{f2b63a8b-4cac-48f2-aec7-abb72f0df975}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="MapperTests\ProvinceAdjacencyMapper">
+      <UniqueIdentifier>{fd647b5e-f11f-441d-a4f0-ac0ed15029d1}</UniqueIdentifier>
     </Filter>
     <Filter Include="MapperTests\BlockedTechSchools">
       <UniqueIdentifier>{e3e0de58-3f68-4476-b6ba-e3729e5ef82d}</UniqueIdentifier>

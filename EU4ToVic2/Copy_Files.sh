@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Copy converter globals
 rm -rf ../Release-Linux/Docs/

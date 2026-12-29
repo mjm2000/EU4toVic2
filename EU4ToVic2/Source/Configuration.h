@@ -44,6 +44,12 @@ class Configuration: commonItems::parser
 		ResetAfrica = 1,
 		LeaveAfrica = 2
 	};
+	enum class MAPCLEANUP
+	{
+		None = 1,
+		Light = 2,
+		Strong = 3
+	};
 	enum class ABSORBCOLONIES
 	{
 		AbsorbNone = 1,
@@ -103,6 +109,7 @@ class Configuration: commonItems::parser
 	[[nodiscard]] auto getRandomiseRgos() const { return randomiseRgos; }
 	[[nodiscard]] auto getConvertAll() const { return convertAll; }
 	[[nodiscard]] auto getAfricaReset() const { return africaReset; }
+	[[nodiscard]] auto getMapCleanup() const { return mapCleanup; }
 	void setDividedColonies() { dividedColonies = true; }
 	[[nodiscard]] bool isDividedColonies() const { return dividedColonies; }
 	[[nodiscard]] bool isHpmEnabled() const { return hybridMod == HYBRIDMOD::HPM; }
@@ -156,6 +163,7 @@ class Configuration: commonItems::parser
 	EUROCENTRISM euroCentric = EUROCENTRISM::VanillaImport;
 	ABSORBCOLONIES absorbColonies = ABSORBCOLONIES::AbsorbNone;
 	AFRICARESET africaReset = AFRICARESET::ResetAfrica;
+	MAPCLEANUP mapCleanup = MAPCLEANUP::None;
 	HYBRIDMOD hybridMod = HYBRIDMOD::None;
 	double popShapingFactor = 50.0;
 	bool debug = false;

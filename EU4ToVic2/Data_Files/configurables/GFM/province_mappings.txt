@@ -11,7 +11,7 @@
 	link = { eu4 = 404 v2 = 12 v2 = 3869 } # Liwa -> Liwa, Shaybah
 	link = { eu4 = 973 v2 = 13 } # Squamish -> New Westminster
 	link = { eu4 = 972 v2 = 14 v2 = 3599 } # Nootka -> Victoria, Nanaimo
-	link = { eu4 = 2609 eu4 = 975 eu4 = 2022 eu4 = 974 eu4 = 2610 v2 = 15 } # Nisga'a, Tsimshian, Haida, Kwakiutl, Heiltsuk -> Prince Rupert
+	link = { eu4 = 974 eu4 = 2610 v2 = 15 } # Kwakiutl, Heiltsuk -> Prince Rupert
 	link = { eu4 = 1814 v2 = 16 v2 = 17 v2 = 2629 } # Columbia -> Glenora, Stikine, Fort Nelson
 	link = { eu4 = 2603 v2 = 18 } # Sekani -> Dawson's Creek
 	link = { eu4 = 2605 eu4 = 2606 eu4 = 2604 v2 = 19 } # Secwepemc, Tsilhoqotin, Dakelh -> Valemount
@@ -221,7 +221,7 @@
 	link = { eu4 = 2565 eu4 = 2013 eu4 = 4873 v2 = 248 } # Kennebec, Kennebec, Pegwaki -> Lewiston
 	link = { eu4 = 971 eu4 = 2566 v2 = 249 } # Abnaki, Passamaquoddy -> Bangor
 	link = { eu4 = 2567 v2 = 250 v2 = 3280 } # Aroostook -> Caribou, Edmundston
-	link = { eu4 = 1104 eu4 = 1105 eu4 = 1804 v2 = 251 v2 = 2636 } # Eiriksfjord, Vestbygden, Greenland -> Godthåb, South Greenland Ice Shelf
+	link = { eu4 = 1105 v2 = 251 } # Vestbygden -> Godthåb
 	link = { eu4 = 370 eu4 = 371 v2 = 252 } # Reykjavik, Akureyri -> Island
 	link = { eu4 = 1979 v2 = 253 } # Färöarnax -> Færøerne
 	link = { eu4 = 4121 v2 = 254 v2 = 256 } # Ulster -> Belfast, Armagh
@@ -236,7 +236,7 @@
 	link = { eu4 = 4120 eu4 = 4379 v2 = 264 } # Kildare, Middlands -> Kildare
 	link = { eu4 = 374 eu4 = 4377 v2 = 265 } # Leinster, Ormond -> Wexford
 	link = { eu4 = 251 v2 = 266 } # Aberdeen -> Aberdeen
-	link = { eu4 = 252 eu4 = 4110 v2 = 267 v2 = 3478 } # Inverness, Sutherland -> Inverness, Highlands
+	link = { eu4 = 252 v2 = 267 } # Inverness -> Inverness
 	link = { eu4 = 250 v2 = 268 } # Perth -> Dundee
 	link = { eu4 = 248 v2 = 269 } # Lothian -> Edinburgh
 	link = { eu4 = 4363 v2 = 270 } # Argyll -> Stirling
@@ -246,14 +246,15 @@
 	link = { eu4 = 4369 v2 = 274 } # Carmarthen -> Cardigan
 	link = { eu4 = 4366 v2 = 275 } # Montgomery -> Llandrindod
 	link = { eu4 = 242 v2 = 276 } # Gwynedd -> Holyhead
-	link = { eu4 = 244 v2 = 278 v2 = 277 } # Lancashire -> Ucayali, Liverpool
+	link = { eu4 = 244 v2 = 277 v2 = 3608 } # Lancashire -> Liverpool, Preston
+	link = { eu4 = 2823 v2 = 2300 v2 = 278 } # Moyomba -> Pucallpa, Ucayali
 	link = { eu4 = 247 v2 = 279 } # Cumbria -> Carlisle
 	link = { eu4 = 246 v2 = 280 } # Northumberland -> Newcastle-upon-Tyne
 	link = { eu4 = 4367 v2 = 281 } # Hull -> Hull
 	link = { eu4 = 245 v2 = 282 } # Yorkshire -> Leeds
-	link = { eu4 = 4785 v2 = 283 v2 = 3608 } # Sheffield -> Sheffield, Preston
+	link = { eu4 = 4785 v2 = 283 } # Sheffield -> Sheffield
 	link = { eu4 = 4372 v2 = 284 } # Coventry -> Birmingham
-	link = { eu4 = 4375 v2 = 285 v2 = 3480 } # Chester -> Chester, Isles of Scilly
+	link = { eu4 = 4375 v2 = 285 } # Chester -> Chester
 	link = { eu4 = 240 v2 = 287 v2 = 286 } # Shrewsbury -> Coventry, Shrewsbury
 	link = { eu4 = 1861 v2 = 288 } # Derby -> Nottingham
 	link = { eu4 = 4376 v2 = 289 } # Leicester -> Leicester
@@ -265,7 +266,7 @@
 	link = { eu4 = 239 v2 = 296 } # Gloucestershire -> Bristol
 	link = { eu4 = 4374 v2 = 297 v2 = 3605 } # Dorset -> Salisbury, Poole
 	link = { eu4 = 4130 v2 = 298 } # Somerset -> Bath
-	link = { eu4 = 233 v2 = 299 } # Cornwall -> Truro
+	link = { eu4 = 233 eu4 = 4373 v2 = 299 v2 = 3268 v2 = 3480 } # Cornwall, Devon -> Truro, Plymouth, Isles of Scilly
 	link = { eu4 = 236 v2 = 300 } # London -> London
 	link = { eu4 = 235 v2 = 301 } # Kent -> Canterbury
 	link = { eu4 = 4371 v2 = 302 v2 = 3269 v2 = 3604 } # Sussex -> Brighton, Chichester, Guildford
@@ -276,7 +277,7 @@
 	link = { eu4 = 315 v2 = 307 } # Finnmark -> Hammerfest
 	link = { eu4 = 2752 v2 = 308 } # Romsdal -> Ålesund
 	link = { eu4 = 23 v2 = 309 } # Bergenshus -> Bergen
-	link = { eu4 = 24 eu4 = 4145 v2 = 310 v2 = 3477 v2 = 3490 } # Stavanger, Agdesiden -> Christiansand, Orkney Islands, Stavanger
+	link = { eu4 = 4145 v2 = 310 } # Agdesiden -> Christiansand
 	link = { eu4 = 4144 v2 = 311 v2 = 312 } # Bratsberg -> Skien, Drammen
 	link = { eu4 = 17 v2 = 313 v2 = 315 } # Akershus -> Christiania, Lillehammer
 	link = { eu4 = 22 v2 = 314 } # Oplandene -> Hamar
@@ -309,22 +310,23 @@
 	link = { eu4 = 1930 v2 = 348 } # Åland -> Åland Islands
 	link = { eu4 = 36 v2 = 349 v2 = 351 } # Estland -> Reval, Pernau
 	link = { eu4 = 1842 v2 = 350 v2 = 352 v2 = 3368 } # Narva -> Narwa, Dorpat, Ivangorod
-	link = { eu4 = 35 v2 = 353 v2 = 3423 v2 = 3617 } # Ösel -> Ösel, Kolken, Dagö
-	link = { eu4 = 38 v2 = 354 v2 = 3603 } # Riga -> Riga, Jakobstadt
-	link = { eu4 = 37 eu4 = 1834 eu4 = 4241 v2 = 355 v2 = 3367 v2 = 3424 } # Livland, Dorpat, Wenden -> Wolmar, Pechory, Salismünde
+	link = { eu4 = 35 v2 = 353 v2 = 3617 } # Ösel -> Ösel, Dagö
+	link = { eu4 = 38 v2 = 354 } # Riga -> Riga
+	link = { eu4 = 37 v2 = 355 v2 = 3424 } # Livland -> Wolmar, Salismünde
 	link = { eu4 = 273 v2 = 356 } # Letgallen -> Dinaburg
-	link = { eu4 = 1935 v2 = 357 v2 = 3619 } # Semigallia -> Mitau, Shvenchonelyay
-	link = { eu4 = 39 v2 = 359 v2 = 358 v2 = 3366 } # Kurland -> Libau, Windau, Palanga
+	link = { eu4 = 1935 v2 = 357 } # Semigallia -> Mitau
+	link = { eu4 = 39 v2 = 359 v2 = 358 v2 = 3423 } # Kurland -> Libau, Windau, Kolken
 	link = { eu4 = 272 eu4 = 4536 v2 = 360 } # Lithuania, Lida -> Vilna
 	link = { eu4 = 270 v2 = 361 } # Troki -> Kovno
 	link = { eu4 = 1936 v2 = 362 v2 = 707 } # Kovno -> Mariyampole, Suvalki
-	link = { eu4 = 4534 eu4 = 4535 v2 = 363 } # Upita, Wilkimierz -> Ponevezh
-	link = { eu4 = 271 v2 = 364 v2 = 365 } # Samogitia -> Shyaulyai, Mahé
+	link = { eu4 = 4534 v2 = 363 } # Upita -> Ponevezh
+	link = { eu4 = 271 v2 = 364 v2 = 3366 } # Samogitia -> Shyaulyai, Palanga
+	link = { eu4 = 2029 v2 = 365 } # South Kanara -> Mahé
 	link = { eu4 = 4142 v2 = 366 } # Aarhus -> Arhus
 	link = { eu4 = 1984 v2 = 367 } # Nordjylland -> Alborg
-	link = { eu4 = 15 v2 = 368 } # Midtjylland -> Queen Charlotte Islands
+	link = { eu4 = 2609 eu4 = 975 eu4 = 2022 v2 = 368 } # Nisga'a, Tsimshian, Haida -> Queen Charlotte Islands
 	link = { eu4 = 1775 v2 = 369 } # Holstein -> Kiel
-	link = { eu4 = 13 v2 = 370 v2 = 371 } # Slesvig -> Flensburg, Apenrade
+	link = { eu4 = 13 v2 = 370 v2 = 371 v2 = 3862 } # Slesvig -> Flensburg, Apenrade, Nordfrisiske Øer
 	link = { eu4 = 12 v2 = 372 } # Sjælland -> København
 	link = { eu4 = 14 v2 = 373 } # Fyn -> Odense
 	link = { eu4 = 1981 v2 = 374 } # Bornholm -> Bornholm
@@ -361,7 +363,7 @@
 	link = { eu4 = 1880 eu4 = 4765 v2 = 410 } # Sundgau, Mulhouse -> Colmar
 	link = { eu4 = 189 v2 = 411 v2 = 414 } # Lothringen -> Nancy, Épinal
 	link = { eu4 = 188 v2 = 412 v2 = 3409 } # Metz -> Metz, Thionville
-	link = { eu4 = 4766 v2 = 413 } # Verdun -> Verdun
+	link = { eu4 = 4766 v2 = 413 v2 = 2622 } # Verdun -> Verdun, Bar-le-Duc
 	link = { eu4 = 167 v2 = 415 v2 = 416 } # Caux -> Le Havre, Évreux
 	link = { eu4 = 1879 v2 = 417 } # Alencon -> Alençon
 	link = { eu4 = 168 v2 = 418 v2 = 3408 } # Normandie -> Caen, Cherbourg
@@ -397,7 +399,7 @@
 	link = { eu4 = 203 eu4 = 4719 v2 = 451 } # Lyonnais, Annecy -> Lyon
 	link = { eu4 = 4777 v2 = 452 } # Forez -> St Étienne
 	link = { eu4 = 4391 v2 = 453 } # Vivarais -> Privas
-	link = { eu4 = 204 v2 = 454 } # Dauphiné -> Grenoble
+	link = { eu4 = 204 v2 = 454 v2 = 3313 } # Dauphiné -> Grenoble, Gap
 	link = { eu4 = 196 v2 = 455 } # Toulouse -> Toulouse
 	link = { eu4 = 4694 v2 = 457 } # Foix -> Tarbes
 	link = { eu4 = 174 v2 = 458 } # Gascogne -> Bordeaux
@@ -409,10 +411,10 @@
 	link = { eu4 = 197 v2 = 464 } # Roussillon -> Perpignan
 	link = { eu4 = 205 v2 = 466 v2 = 465 } # Savoie -> Sciamberi, Borgo
 	link = { eu4 = 201 v2 = 467 } # Toulon -> Marseille
-	link = { eu4 = 202 v2 = 468 } # Avignon -> North Greenland Ice Shelf
+	link = { eu4 = 1804 v2 = 468 } # Greenland -> North Greenland Ice Shelf
 	link = { eu4 = 2991 v2 = 471 v2 = 469 } # Draguignan -> Fréjus, Digne
 	link = { eu4 = 4696 v2 = 470 } # Toulon -> Toulon
-	link = { eu4 = 102 v2 = 472 v2 = 3313 v2 = 3432 } # Nice -> Nizza, Gap, Cavaillon
+	link = { eu4 = 102 v2 = 472 v2 = 3251 } # Nice -> Nizza, Monaco
 	link = { eu4 = 1247 v2 = 473 } # Corsica -> Corse
 	link = { eu4 = 206 eu4 = 4554 v2 = 474 } # Galicia, Lugo -> La Coruña
 	link = { eu4 = 207 v2 = 475 } # Asturias -> Oviedo
@@ -470,7 +472,7 @@
 	link = { eu4 = 45 v2 = 530 } # Lübeck -> Lübeck
 	link = { eu4 = 54 eu4 = 4771 v2 = 531 } # Bremen, Verden -> Stade
 	link = { eu4 = 53 eu4 = 4772 v2 = 532 } # Lüneburg, Celle -> Lüneburg
-	link = { eu4 = 4141 v2 = 533 v2 = 3862 } # Ditmarschen -> Heligoland, Nordfrisiske Øer
+	link = { eu4 = 4141 v2 = 533 } # Ditmarschen -> Heligoland
 	link = { eu4 = 1758 v2 = 534 v2 = 3254 } # Hannover -> Hannover, Bückeburg
 	link = { eu4 = 2971 v2 = 535 v2 = 541 } # Hoya -> Nienburg, Cloppenburg
 	link = { eu4 = 57 v2 = 536 } # Hannover -> Braunschweig
@@ -479,7 +481,7 @@
 	link = { eu4 = 1874 v2 = 539 } # Bremen -> Bremen
 	link = { eu4 = 55 v2 = 540 v2 = 3259 } # Oldenburg -> Oldenburg, Jadegebiet
 	link = { eu4 = 2973 v2 = 542 v2 = 1743 } # Meppen -> Lingen, Nordhorn
-	link = { eu4 = 1931 v2 = 543 } # East Frisia -> Emden
+	link = { eu4 = 1931 v2 = 543 v2 = 1953 } # East Frisia -> Emden, Ostfriesische Inseln
 	link = { eu4 = 46 eu4 = 4749 v2 = 544 } # Mecklenburg, Stargardland -> Schwerin
 	link = { eu4 = 2993 v2 = 545 v2 = 550 } # Stargard -> Neustrelitz, Prenzlau
 	link = { eu4 = 1858 v2 = 546 } # Stettin -> Stettin
@@ -546,21 +548,21 @@
 	link = { eu4 = 76 v2 = 613 } # Salzburg -> Salzburg
 	link = { eu4 = 4710 v2 = 614 v2 = 3253 } # Bregenz -> Bregenz, Liechtenstein
 	link = { eu4 = 1768 v2 = 615 } # Lienz -> Lienz
-	link = { eu4 = 1863 v2 = 616 } # Graz -> Graz
+	link = { eu4 = 1863 v2 = 616 v2 = 3670 } # Graz -> Graz, Leibnitz
 	link = { eu4 = 132 v2 = 617 } # Steiermark -> Judenburg
-	link = { eu4 = 128 eu4 = 4759 v2 = 618 } # Kärnten, Upper Carinthia -> Klagenfurt
+	link = { eu4 = 4759 v2 = 618 } # Upper Carinthia -> Klagenfurt
 	link = { eu4 = 134 v2 = 619 v2 = 624 } # Wien -> Wien, Eisenstadt
 	link = { eu4 = 4762 v2 = 620 } # Wienerwald -> Sankt Pölten
-	link = { eu4 = 1770 v2 = 621 } # Ostmarch -> Krems
+	link = { eu4 = 1770 v2 = 621 v2 = 3426 } # Ostmarch -> Krems, Znaim
 	link = { eu4 = 133 eu4 = 4761 eu4 = 4760 v2 = 622 } # Linz, Traungau, Innviertel -> Linz
-	link = { eu4 = 135 v2 = 639 v2 = 623 v2 = 3286 } # Sopron -> Egersee, Oberwart, Steinamanger
+	link = { eu4 = 135 v2 = 639 v2 = 623 v2 = 3286 v2 = 3671 } # Sopron -> Egersee, Oberwart, Steinamanger, Gschirnau
 	link = { eu4 = 266 v2 = 625 v2 = 3483 } # Bohemia -> Kladen, Prag
 	link = { eu4 = 2970 eu4 = 4724 v2 = 626 } # Hradekco, Pardubice -> Königgrätz
 	link = { eu4 = 2967 v2 = 627 } # Eger -> Karlsbad
 	link = { eu4 = 1771 v2 = 628 } # Erz -> Aussig
 	link = { eu4 = 267 v2 = 629 } # Plsen -> Tachau
 	link = { eu4 = 2968 v2 = 630 v2 = 3333 } # Budejovice -> Krumau, Pilsen
-	link = { eu4 = 4725 eu4 = 265 v2 = 631 } # Jindrichuv Hradec, Moravia -> Brünn
+	link = { eu4 = 265 v2 = 631 } # Moravia -> Brünn
 	link = { eu4 = 4237 v2 = 632 v2 = 688 } # Olomouc -> Zwittau, Troppau
 	link = { eu4 = 1772 v2 = 633 } # Presburg -> Preßburg
 	link = { eu4 = 4236 v2 = 634 } # Trencin -> Trentschin
@@ -593,7 +595,7 @@
 	link = { eu4 = 2405 v2 = 676 v2 = 677 } # Bendery -> Kishinyov, Akerman
 	link = { eu4 = 1756 v2 = 678 } # Budjak -> Izmail
 	link = { eu4 = 48 eu4 = 4746 v2 = 679 } # Kolberg, Wolgast -> Kolberg
-	link = { eu4 = 2995 v2 = 680 v2 = 3426 } # Stolp -> Köslin, Znaim
+	link = { eu4 = 2995 v2 = 680 } # Stolp -> Köslin
 	link = { eu4 = 2969 v2 = 681 v2 = 3417 } # Sternberg -> Küstrin, Drossen
 	link = { eu4 = 264 v2 = 682 v2 = 3336 } # Breslau -> Breslau, Lüben
 	link = { eu4 = 4238 v2 = 683 } # Liegnitz -> Waldenburg
@@ -604,14 +606,14 @@
 	link = { eu4 = 4726 v2 = 689 v2 = 3335 } # Ostrava -> Teschen, Zlin
 	link = { eu4 = 43 v2 = 690 } # Danzig -> Danzig
 	link = { eu4 = 2997 v2 = 691 } # Pomerelia -> Tuchel
-	link = { eu4 = 49 v2 = 692 } # Neumark -> Deutsch Krone
+	link = { eu4 = 49 eu4 = 4747 v2 = 692 } # Neumark, Dramburg -> Deutsch Krone
 	link = { eu4 = 1859 v2 = 694 } # Torun -> Thorn
 	link = { eu4 = 41 v2 = 695 } # Ostpreussen -> Königsberg
-	link = { eu4 = 42 eu4 = 2958 v2 = 696 v2 = 3327 v2 = 3328 } # Warmia, Osterode -> Santa Bárbara, Allenstein, Elbing
+	link = { eu4 = 4617 v2 = 2278 v2 = 696 } # Guaju -> La Esmeralda, Santa Bárbara
 	link = { eu4 = 767 v2 = 697 } # Wystruc -> Gumbinnen
 	link = { eu4 = 40 v2 = 698 } # Memel -> Memel
 	link = { eu4 = 254 v2 = 699 } # Poznan -> Posen
-	link = { eu4 = 2963 v2 = 700 } # Notec/Bydgoszcz -> Bromberg
+	link = { eu4 = 4523 v2 = 700 } # Inowroclaw -> Bromberg
 	link = { eu4 = 4526 v2 = 701 } # Gniezno -> Gnesen
 	link = { eu4 = 1940 v2 = 702 } # Belz -> Lemberg
 	link = { eu4 = 262 v2 = 703 v2 = 3285 } # Krakow -> Kraków, Frauenstadt
@@ -620,7 +622,7 @@
 	link = { eu4 = 257 v2 = 706 } # Mazovia -> Varšava
 	link = { eu4 = 256 eu4 = 4524 v2 = 708 } # Plock, Dobrzyn -> Plotsk
 	link = { eu4 = 1938 v2 = 709 } # Wizna -> Lomzha
-	link = { eu4 = 1939 v2 = 710 } # Leczyca -> Skierniewice
+	link = { eu4 = 1939 eu4 = 4528 eu4 = 4525 v2 = 710 } # Leczyca, Kuyavia, Rawa -> Skierniewice
 	link = { eu4 = 4538 v2 = 711 } # Chelm -> Ljublin
 	link = { eu4 = 258 v2 = 712 } # Lodz -> Lódz
 	link = { eu4 = 259 v2 = 713 } # Sandomir -> Radom
@@ -629,11 +631,12 @@
 	link = { eu4 = 255 eu4 = 4533 v2 = 717 } # Kalisz, Wielun -> Kalish
 	link = { eu4 = 4544 v2 = 718 } # Bobrujsk -> Minsk
 	link = { eu4 = 269 v2 = 719 } # Podlasia -> Bialystok
-	link = { eu4 = 103 eu4 = 1875 eu4 = 4727 v2 = 720 v2 = 721 v2 = 3434 } # Niklas, Turin, Saluzzo -> Torino, Aosta, Bardonecchia
+	link = { eu4 = 1875 v2 = 720 } # Turin -> Torino
+	link = { eu4 = 103 v2 = 721 } # Niklas -> Aosta
 	link = { eu4 = 2979 v2 = 722 } # Novara -> Novara
 	link = { eu4 = 2981 v2 = 723 } # Asti -> Alessandria
 	link = { eu4 = 101 v2 = 724 } # Liguria -> Genova
-	link = { eu4 = 2992 v2 = 725 v2 = 3251 } # Albenga -> Savona, Monaco
+	link = { eu4 = 2992 v2 = 725 } # Albenga -> Savona
 	link = { eu4 = 104 eu4 = 1862 eu4 = 4740 eu4 = 4728 v2 = 726 } # Lombardia, Cremona, Como, Pavia -> Mailand
 	link = { eu4 = 4739 v2 = 727 } # Bergamo -> Wälsch-Bergen
 	link = { eu4 = 107 v2 = 728 } # Brescia -> Wälsch-Brixen
@@ -641,10 +644,11 @@
 	link = { eu4 = 108 v2 = 730 } # Verona -> Dietrichsbern
 	link = { eu4 = 4729 v2 = 731 } # Padova -> Esten
 	link = { eu4 = 1774 v2 = 732 v2 = 3262 } # Treviso -> Trevixen, Beilun
-	link = { eu4 = 111 v2 = 733 v2 = 3370 } # Friuli -> Weiden, Ferlach
+	link = { eu4 = 111 v2 = 733 } # Friuli -> Weiden
 	link = { eu4 = 110 v2 = 734 } # Trent -> Trient
 	link = { eu4 = 4758 v2 = 735 } # Etsch -> Bozen
-	link = { eu4 = 4738 v2 = 736 v2 = 737 } # Trieste -> Triest, Morshansk
+	link = { eu4 = 4738 v2 = 736 } # Trieste -> Triest
+	link = { eu4 = 1778 v2 = 737 } # Kasimov -> Morshansk
 	link = { eu4 = 109 v2 = 738 } # Mantua -> Parma
 	link = { eu4 = 106 v2 = 739 } # Modena -> Modena
 	link = { eu4 = 2980 v2 = 746 v2 = 740 } # Lucca -> Lucca, Massa
@@ -671,14 +675,14 @@
 	link = { eu4 = 2982 v2 = 764 } # Syracuse -> Catania
 	link = { eu4 = 2986 v2 = 765 } # Cagliari -> Cagliari
 	link = { eu4 = 127 v2 = 766 } # Sardinia -> Sassari
-	link = { eu4 = 4751 v2 = 767 v2 = 3282 } # Cilli -> Marburg, Olsnitz
+	link = { eu4 = 4751 v2 = 767 } # Cilli -> Marburg
 	link = { eu4 = 129 v2 = 768 } # Krain -> Laibach
-	link = { eu4 = 1769 v2 = 769 v2 = 3670 } # Görz -> Adelsberg, Leibnitz
+	link = { eu4 = 1769 v2 = 769 } # Görz -> Adelsberg
 	link = { eu4 = 130 v2 = 770 } # Istria -> Polei
 	link = { eu4 = 131 v2 = 771 v2 = 772 } # Croatia -> Agram, Sissek
 	link = { eu4 = 4752 v2 = 773 v2 = 778 } # Rijeka -> Karlstadt, St Veit
 	link = { eu4 = 1826 v2 = 774 } # Lika -> Zengg
-	link = { eu4 = 152 v2 = 775 v2 = 3289 } # Slavonia -> Warasdin, Tschakathurn
+	link = { eu4 = 152 v2 = 775 v2 = 3282 v2 = 3289 } # Slavonia -> Warasdin, Olsnitz, Tschakathurn
 	link = { eu4 = 4756 v2 = 776 v2 = 777 } # Bjelovar -> Bellowar, Poschegg
 	link = { eu4 = 1767 v2 = 779 v2 = 793 v2 = 3283 } # Osijek -> Esseg, Wukowar, Branau
 	link = { eu4 = 136 v2 = 780 } # Dalmatia -> Spalato
@@ -702,32 +706,33 @@
 	link = { eu4 = 1987 v2 = 801 v2 = 2545 v2 = 3905 } # Society Islands -> Tahiti, Rarotonga, Leeward Islands
 	link = { eu4 = 1766 v2 = 802 v2 = 803 v2 = 3420 v2 = 3421 } # Kosovo -> Pristine, Pürzerrin, Ipek, Presova
 	link = { eu4 = 1827 v2 = 804 v2 = 3933 } # Raska -> Yeni Pazar, Kruševac
-	link = { eu4 = 4702 v2 = 805 v2 = 821 } # Siroz -> Selânik, Vodina
+	link = { eu4 = 4702 v2 = 805 v2 = 821 v2 = 3342 } # Siroz -> Selânik, Vodina, Kilkis
 	link = { eu4 = 3001 v2 = 806 v2 = 3291 } # Skopje -> Üsküb, Kumanova
 	link = { eu4 = 4780 v2 = 807 v2 = 1780 } # Ohrid -> Koçana, Debar
 	link = { eu4 = 4703 v2 = 808 } # Kostendil -> Petriç
 	link = { eu4 = 1765 v2 = 809 } # Nis -> Sofya
 	link = { eu4 = 2746 v2 = 810 } # Vidin -> Vidin
 	link = { eu4 = 4704 v2 = 813 v2 = 811 v2 = 814 } # Tirnovo -> Sumnu, Urusçuk, Varna
-	link = { eu4 = 150 v2 = 812 v2 = 3373 } # Bulgaria -> Plevne, Filibe
-	link = { eu4 = 2750 v2 = 815 v2 = 816 v2 = 3342 } # Plovdiv -> Kircaali, Eski Zagra, Kilkis
+	link = { eu4 = 150 v2 = 812 } # Bulgaria -> Plevne
+	link = { eu4 = 2750 v2 = 815 v2 = 816 v2 = 3373 } # Plovdiv -> Kircaali, Eski Zagra, Filibe
 	link = { eu4 = 1764 v2 = 817 v2 = 3303 } # Burgas -> Burgas, Vasilikoz
 	link = { eu4 = 1853 v2 = 819 v2 = 820 } # Kozani -> Filorina, Gerebena
 	link = { eu4 = 148 v2 = 822 } # Macedonia -> Polyoroz
-	link = { eu4 = 4705 v2 = 829 v2 = 830 v2 = 823 } # Gumulcine -> Iskeçe, Pirara, Siruz
+	link = { eu4 = 4705 v2 = 829 v2 = 823 v2 = 3613 } # Gumulcine -> Iskeçe, Siruz, Thasus
 	link = { eu4 = 144 v2 = 825 v2 = 824 v2 = 3306 } # Janina -> Kavala, Yanya, Miçova
 	link = { eu4 = 142 v2 = 826 } # Corfu -> Kérkyra
 	link = { eu4 = 4698 v2 = 827 } # Cephalonia -> Zákynthos
-	link = { eu4 = 149 v2 = 828 v2 = 3304 v2 = 3613 } # Edirne -> Adrianople, Gümülcine, Thasus
+	link = { eu4 = 149 v2 = 828 v2 = 3304 } # Edirne -> Adrianople, Gümülcine
+	link = { eu4 = 2931 v2 = 2242 v2 = 830 v2 = 3568 } # Pirara -> Mahdia, Pirara, Bonfim
 	link = { eu4 = 147 v2 = 831 v2 = 832 v2 = 836 v2 = 833 } # Salonica -> Alasonya, Yenisehir, Lamía, Tirhala
 	link = { eu4 = 146 v2 = 834 v2 = 835 } # Athens -> Athína, Thíva
 	link = { eu4 = 4699 v2 = 837 v2 = 3288 } # Arta -> Mesolóngi, Amfissa
-	link = { eu4 = 3003 v2 = 838 } # Euboea -> Chalkís
-	link = { eu4 = 145 v2 = 839 } # Morea -> Spárti
+	link = { eu4 = 3003 v2 = 838 v2 = 3571 } # Euboea -> Chalkís, Sporádhes
+	link = { eu4 = 145 v2 = 839 v2 = 1862 } # Morea -> Spárti, Kythira
 	link = { eu4 = 4701 v2 = 840 } # Corinth -> Náfplio
 	link = { eu4 = 1773 v2 = 842 v2 = 841 } # Achaea -> Pátra, Kalamáta
 	link = { eu4 = 2348 v2 = 843 } # Chios -> Samos
-	link = { eu4 = 4700 v2 = 844 v2 = 3571 } # Lesbos -> Midilli, Sporádhes
+	link = { eu4 = 4700 v2 = 844 } # Lesbos -> Midilli
 	link = { eu4 = 164 v2 = 845 } # Naxos -> Kykládes
 	link = { eu4 = 320 v2 = 846 } # Rhodes -> Dodekanez
 	link = { eu4 = 163 v2 = 848 v2 = 847 } # Crete -> Kandiye, Hanya
@@ -737,8 +742,8 @@
 	link = { eu4 = 143 v2 = 853 v2 = 852 v2 = 3307 } # Albania -> Ergiri, Avlonya, Görice
 	link = { eu4 = 126 v2 = 854 } # Malta -> Malta
 	link = { eu4 = 321 v2 = 855 v2 = 857 v2 = 856 v2 = 2690 } # Cyprus -> Lefkosa, Girne, Limasol, Agrotur & Dikelya
-	link = { eu4 = 151 v2 = 860 v2 = 858 v2 = 3302 v2 = 3470 } # Thrace -> Kostantiniyye, Manastir, Kirklareli, Kesan
-	link = { eu4 = 4779 v2 = 859 } # Gallipoli -> Gallipoli
+	link = { eu4 = 151 v2 = 860 v2 = 858 v2 = 3302 } # Thrace -> Kostantiniyye, Manastir, Kirklareli
+	link = { eu4 = 4779 v2 = 859 v2 = 3470 } # Gallipoli -> Gallipoli, Kesan
 	link = { eu4 = 316 v2 = 862 v2 = 861 } # Kocaeli -> Izmit, Skutarion
 	link = { eu4 = 317 v2 = 863 v2 = 3301 } # Hüdavendigar -> Bursa, Mudanya
 	link = { eu4 = 2296 v2 = 864 v2 = 865 } # Biga -> Karesi, Kale-i Sultaniye
@@ -761,43 +766,43 @@
 	link = { eu4 = 330 v2 = 882 } # Trebizond -> Trebizond
 	link = { eu4 = 328 v2 = 883 } # Sinop -> Sinop
 	link = { eu4 = 2304 v2 = 884 } # Canik -> Giresun
-	link = { eu4 = 4302 v2 = 885 v2 = 3536 } # Bayazid -> Kars, Bayazit
+	link = { eu4 = 4302 v2 = 885 v2 = 2548 v2 = 3536 } # Bayazid -> Kars, Igdyr, Bayazit
 	link = { eu4 = 4303 v2 = 886 v2 = 3535 } # Oltu -> Ardahan, Rize
 	link = { eu4 = 331 v2 = 887 v2 = 3293 } # Erzurum -> Erzurum, Bayburt
 	link = { eu4 = 2305 v2 = 888 v2 = 3533 } # Erzincan -> Erzincan, Kalan
-	link = { eu4 = 4310 v2 = 889 } # Divrigi -> Malatya
+	link = { eu4 = 2303 eu4 = 4310 v2 = 889 } # Malatya, Divrigi -> Malatya
 	link = { eu4 = 2307 v2 = 890 } # Van -> Van
 	link = { eu4 = 4296 v2 = 891 } # Bitlis -> Bidlîs
 	link = { eu4 = 4156 eu4 = 4172 eu4 = 4179 eu4 = 4170 eu4 = 4177 eu4 = 4178 v2 = 892 } # Caucasus, Zagros2, Armenian Highlands, Zagros, Elburz, Pontic Mountains -> Hakkâri
-	link = { eu4 = 418 v2 = 893 v2 = 3279 v2 = 3530 } # Diyarbakir -> Diyarbakir, Viransehir, Silvan
-	link = { eu4 = 327 v2 = 894 } # Adana -> Adna
+	link = { eu4 = 418 v2 = 893 v2 = 3530 } # Diyarbakir -> Diyarbakir, Silvan
+	link = { eu4 = 327 v2 = 894 v2 = 3345 } # Adana -> Adna, Mersin
 	link = { eu4 = 2302 v2 = 895 } # Icel -> Silifke
 	link = { eu4 = 332 v2 = 896 } # Marash -> Marash
-	link = { eu4 = 377 v2 = 897 v2 = 3362 } # Aleppo -> Halab, Afrin
+	link = { eu4 = 377 eu4 = 1849 v2 = 897 } # Aleppo, Hama -> Halab
 	link = { eu4 = 4298 v2 = 898 } # Ayntab -> Ayintab
-	link = { eu4 = 2308 v2 = 899 } # Urfa -> Urfa
-	link = { eu4 = 2313 v2 = 900 } # Antioch -> Antakiya
-	link = { eu4 = 407 v2 = 901 } # Ar Raqqa -> al-Hasakha
+	link = { eu4 = 2308 v2 = 899 v2 = 3279 } # Urfa -> Urfa, Viransehir
+	link = { eu4 = 2313 v2 = 900 v2 = 3362 } # Antioch -> Antakiya, Afrin
+	link = { eu4 = 407 v2 = 901 v2 = 3300 v2 = 3428 } # Ar Raqqa -> al-Hasakha, Dayr al-Zawr, al-Raqqah
 	link = { eu4 = 382 v2 = 902 } # Damascus -> Dimashq
 	link = { eu4 = 4297 v2 = 903 } # Homs -> Hims
-	link = { eu4 = 1849 v2 = 904 } # Hama -> Inírida
+	link = { eu4 = 2815 v2 = 904 } # Puerto Carreno -> Inírida
 	link = { eu4 = 378 v2 = 905 } # Tripoli -> al-Ladhiqiyya
 	link = { eu4 = 4271 v2 = 906 } # Suwayda -> As-Suwayda
-	link = { eu4 = 2314 v2 = 907 v2 = 3405 } # Rahba -> al-Bawda, Kobajjep
+	link = { eu4 = 405 v2 = 907 } # Tadmor -> al-Bawda
 	link = { eu4 = 380 v2 = 908 } # Al Karak -> Karak
 	link = { eu4 = 381 v2 = 909 } # Ajlun -> Amman
-	link = { eu4 = 4270 v2 = 910 v2 = 3357 } # Azraq -> Azraq, Bir al-Saba
+	link = { eu4 = 4270 v2 = 910 } # Azraq -> Azraq
 	link = { eu4 = 2327 v2 = 911 } # Maan -> Bayir
-	link = { eu4 = 1855 v2 = 913 v2 = 912 v2 = 914 v2 = 915 } # Sidon -> Bayrut, Balabakk, Tarabulus, Sidon
+	link = { eu4 = 1855 v2 = 913 v2 = 912 v2 = 914 v2 = 915 v2 = 3358 v2 = 3361 } # Sidon -> Bayrut, Balabakk, Tarabulus, Sidon, Jawlan, al-Jubayl
 	link = { eu4 = 1854 v2 = 918 v2 = 916 v2 = 919 } # Jaffa -> Nabulus, Akka, al-Majdal
 	link = { eu4 = 379 v2 = 917 v2 = 921 v2 = 3474 } # Jerusalem -> al-Quds, Nigde, Yafa
 	link = { eu4 = 364 v2 = 920 v2 = 1756 } # Gaza -> Ghazza, al-Arish
-	link = { eu4 = 4268 v2 = 922 } # Aqabah -> ash-Sheykh Zuwayd
+	link = { eu4 = 4268 v2 = 922 v2 = 3357 } # Aqabah -> ash-Sheykh Zuwayd, Bir al-Saba
 	link = { eu4 = 411 v2 = 923 } # Mosul -> Mosul
 	link = { eu4 = 4295 v2 = 924 v2 = 2414 } # Hisn Kayfa -> Zakho, Cizre
 	link = { eu4 = 415 v2 = 925 } # Kirkuk -> Sulaymania
 	link = { eu4 = 410 v2 = 926 } # Baghdad -> Baghdad
-	link = { eu4 = 2310 v2 = 927 v2 = 3389 } # Tikrit -> Samarra, Anah
+	link = { eu4 = 2310 v2 = 927 } # Tikrit -> Samarra
 	link = { eu4 = 4293 v2 = 928 } # Arbil -> Rewanduz
 	link = { eu4 = 409 v2 = 929 } # Karballa -> Karbala
 	link = { eu4 = 2312 eu4 = 4291 v2 = 930 } # Wasit, Qazaniya -> Kut
@@ -880,7 +885,7 @@
 	link = { eu4 = 1956 eu4 = 4254 v2 = 1022 } # Suzdal, Starodub -> Ivanovo
 	link = { eu4 = 1753 eu4 = 4250 v2 = 1023 } # Kostroma, Mologa -> Kostroma
 	link = { eu4 = 1957 v2 = 1024 } # Galich -> Galich
-	link = { eu4 = 302 eu4 = 1778 v2 = 1025 } # Tambow, Kasimov -> Tambov
+	link = { eu4 = 302 v2 = 1025 } # Tambow -> Tambov
 	link = { eu4 = 305 v2 = 1026 } # Perm -> Perm
 	link = { eu4 = 1083 v2 = 1027 } # Zavolochye -> Vetluga
 	link = { eu4 = 1079 v2 = 1028 } # Viatka -> Vyatka
@@ -925,7 +930,7 @@
 	link = { eu4 = 1070 v2 = 1070 } # Koda -> Yeniseysk
 	link = { eu4 = 2999 v2 = 1071 v2 = 2664 } # Hormuz -> Qeshm, al-Khasab
 	link = { eu4 = 1043 v2 = 1072 } # Okhotsk -> Okhotsk
-	link = { eu4 = 1035 eu4 = 1038 v2 = 2633 v2 = 2616 v2 = 2663 v2 = 1073 } # Penchisky, Anadyrsk -> Ossora, Tilichiki, Kamenskoye, Gizhiga
+	link = { eu4 = 1041 v2 = 2633 v2 = 1073 } # Gizhiga -> Ossora, Gizhiga
 	link = { eu4 = 1034 v2 = 1074 } # Kamchatka -> Petropavlovsk
 	link = { eu4 = 1060 v2 = 1075 } # Irkutsk -> Irkutsk
 	link = { eu4 = 1062 v2 = 1076 } # Kachinsk -> Nizhneudinsk
@@ -987,7 +992,7 @@
 	link = { eu4 = 4329 eu4 = 4332 v2 = 1138 } # Fasa, Siraf -> Bandar-e Kangan
 	link = { eu4 = 2234 eu4 = 4345 v2 = 1139 } # Rafsanjan, Saidabad -> Sirjan
 	link = { eu4 = 432 v2 = 1140 } # Kerman -> Kerman
-	link = { eu4 = 2219 eu4 = 2223 v2 = 1141 } # Bandar Langeh, Larestan -> Bandar-e Lengeh
+	link = { eu4 = 2219 v2 = 1141 } # Bandar Langeh -> Bandar-e Lengeh
 	link = { eu4 = 431 v2 = 1142 } # Hormuz -> Bandar-e 'Abbas
 	link = { eu4 = 2220 v2 = 1143 } # Bam -> Bam
 	link = { eu4 = 434 v2 = 1144 } # Quhistan -> Faraj
@@ -1058,7 +1063,7 @@
 	link = { eu4 = 450 v2 = 1211 } # Balkh -> Qonduz
 	link = { eu4 = 446 v2 = 1212 v2 = 3355 } # Herat -> Herat, Lash wa Juwayn
 	link = { eu4 = 449 v2 = 1213 v2 = 3496 } # Ghor -> Bamyan, Jiroft
-	link = { eu4 = 2224 eu4 = 2230 eu4 = 435 v2 = 1214 v2 = 3526 } # Ferah, Chakhansur, Sistan -> Farah, Baghran
+	link = { eu4 = 2224 v2 = 1214 } # Ferah -> Farah
 	link = { eu4 = 447 eu4 = 2229 v2 = 1215 } # Kandahar, Bust -> Qandahar
 	link = { eu4 = 2226 v2 = 1216 v2 = 3523 } # Jalalabad -> Jalalabad, Kafirestan
 	link = { eu4 = 448 v2 = 1217 v2 = 3512 } # Gazni -> Ghazni, Dozdab
@@ -1154,7 +1159,7 @@
 	link = { eu4 = 2031 v2 = 1313 } # Morasanadu -> Bangalore
 	link = { eu4 = 533 v2 = 1314 } # Mysore -> Mysore
 	link = { eu4 = 2032 eu4 = 4421 eu4 = 4422 eu4 = 4426 v2 = 1315 } # Malenadu, Seringapatam, Sira, Chitradurg -> Chitaldroog
-	link = { eu4 = 2029 eu4 = 4413 v2 = 1316 } # South Kanara, Cannanore -> Mangalore
+	link = { eu4 = 4413 v2 = 1316 } # Cannanore -> Mangalore
 	link = { eu4 = 534 v2 = 1317 } # Malabar -> Calicut
 	link = { eu4 = 535 v2 = 1318 } # Kochin -> Cochin
 	link = { eu4 = 537 v2 = 1319 } # Venad -> Trivandrum
@@ -1352,7 +1357,7 @@
 	link = { eu4 = 2151 v2 = 1546 v2 = 1551 } # Poyang -> Shangjao, Kingtechen
 	link = { eu4 = 1833 v2 = 1547 v2 = 1548 } # Ji'an -> Kian, Chienchang
 	link = { eu4 = 670 v2 = 1550 } # Ganzhou -> Kanchow
-	link = { eu4 = 725 eu4 = 4200 eu4 = 728 eu4 = 4660 v2 = 1552 } # Hinggan, Hulan, Sanxing, Tunhe -> Tsitsihar
+	link = { eu4 = 725 v2 = 1552 } # Hinggan -> Tsitsihar
 	link = { eu4 = 2185 eu4 = 1053 eu4 = 727 v2 = 1553 } # Mergen, Albazinsky, Heilongjiang -> Aigun
 	link = { eu4 = 731 eu4 = 2107 eu4 = 2108 eu4 = 4654 eu4 = 4663 v2 = 1554 } # Ninguta, Ningguta, Huncun, Fuerhe, Jixi -> Mutankiang
 	link = { eu4 = 730 eu4 = 2188 v2 = 1555 } # Haixi, Alchuka -> Chilin
@@ -1391,7 +1396,7 @@
 	link = { eu4 = 663 eu4 = 2165 eu4 = 660 v2 = 1603 } # Wenshan, Pu'er, Xishuan Banna -> Puerh
 	link = { eu4 = 684 v2 = 1606 v2 = 1605 v2 = 1604 } # Hangzhou -> Kashing, Huchow, Hangchow
 	link = { eu4 = 2150 v2 = 1607 } # Jinhua -> Kinhwa
-	link = { eu4 = 2149 v2 = 1608 v2 = 1610 v2 = 3364 } # Ningbo -> Ningpo, Taichow, Sanmen
+	link = { eu4 = 2149 v2 = 1608 v2 = 1610 v2 = 1961 v2 = 3364 } # Ningbo -> Ningpo, Taichow, Chusan Islands, Sanmen
 	link = { eu4 = 2148 v2 = 1609 } # Shaoxin -> Shaohing
 	link = { eu4 = 1824 v2 = 1611 } # Wenzhou -> Wenchow
 	link = { eu4 = 2136 v2 = 1612 } # Xuanhua -> Paoting
@@ -1458,17 +1463,17 @@
 	link = { eu4 = 2470 v2 = 1693 } # Haha -> as-Sawyrah
 	link = { eu4 = 1110 v2 = 1694 v2 = 3834 } # Rio de Oro -> Agadir, Guelmim
 	link = { eu4 = 347 v2 = 1695 } # Ifni -> Sidi Ifni
-	link = { eu4 = 1793 v2 = 1773 v2 = 1775 v2 = 1779 v2 = 1782 v2 = 1781 v2 = 1696 v2 = 3682 v2 = 3833 v2 = 3984 } # El Djouf -> Amgala, Nwakshut, Terjit, Jraifia, Dongu, al-Watiyah, Tarfaya, Ras Bujadur, Iwalatan
+	link = { eu4 = 1793 v2 = 1773 v2 = 1775 v2 = 1779 v2 = 1782 v2 = 1696 v2 = 3682 v2 = 3833 v2 = 3984 } # El Djouf -> Amgala, Nwakshut, Terjit, Jraifia, al-Watiyah, Tarfaya, Ras Bujadur, Iwalatan
 	link = { eu4 = 349 v2 = 1697 } # Atlas -> Fijij
 	link = { eu4 = 346 v2 = 1698 } # Figuig -> Qsar as-Suwk
 	link = { eu4 = 348 eu4 = 2464 eu4 = 2466 v2 = 1699 } # Sus, Ouarzazate, Draa -> Tissint
 	link = { eu4 = 338 v2 = 1700 v2 = 3828 } # Al-Djazair -> Alger, Ayn Wassara
-	link = { eu4 = 339 v2 = 1701 v2 = 1702 v2 = 1813 } # Kabylia -> Bougie, Sthif, Thizi Wezzu
+	link = { eu4 = 339 v2 = 1701 v2 = 1702 v2 = 1717 v2 = 1813 } # Kabylia -> Bougie, Sthif, Bouira, Thizi Wezzu
 	link = { eu4 = 2461 v2 = 1706 v2 = 1703 } # Dahra -> Mustaghanim, al-Madiya
 	link = { eu4 = 337 v2 = 1704 } # Oran -> Oran
 	link = { eu4 = 336 v2 = 1705 } # Tlemcen -> Tilimsan
 	link = { eu4 = 2462 v2 = 1707 } # Ouarsenis -> Muaskar
-	link = { eu4 = 340 v2 = 1708 } # Constantine -> Qusantinah
+	link = { eu4 = 340 v2 = 1708 v2 = 1721 } # Constantine -> Qusantinah, Tbessa
 	link = { eu4 = 1882 v2 = 1709 } # Bône -> Bône
 	link = { eu4 = 351 eu4 = 2458 v2 = 1710 } # Biskra, Hodna -> Ghardaia
 	link = { eu4 = 2472 eu4 = 2457 eu4 = 350 v2 = 1711 v2 = 3639 } # Ouargla, Mzab, Aures -> al-Golea, Chott Felrhir
@@ -1477,10 +1482,9 @@
 	link = { eu4 = 2839 v2 = 1714 v2 = 3554 } # Puna de Atacama -> Santa Rosa, Socaire
 	link = { eu4 = 2463 v2 = 1715 } # Kasdir -> Naeama
 	link = { eu4 = 1127 v2 = 1716 v2 = 3430 v2 = 3835 } # Tuat -> Um al-Easal, Tawila, Tinduf
-	link = { eu4 = 1128 v2 = 1717 } # Taodeni -> Bouira
-	link = { eu4 = 1794 v2 = 1718 v2 = 1719 v2 = 1721 v2 = 1722 v2 = 3685 } # Central Sahara -> Timimun, In Qizam, Tbessa, In Zighmir, Bir al-Garama
+	link = { eu4 = 1794 v2 = 1718 v2 = 1719 v2 = 1722 v2 = 3685 } # Central Sahara -> Timimun, In Qizam, In Zighmir, Bir al-Garama
 	link = { eu4 = 835 v2 = 2204 v2 = 1723 } # Panama -> Ciudad de Panamá, Balboa
-	link = { eu4 = 369 eu4 = 1978 v2 = 1724 } # Orkney, Shetlands -> Shetland
+	link = { eu4 = 1978 v2 = 1724 } # Shetlands -> Shetland
 	link = { eu4 = 341 v2 = 1725 } # Tunis -> Tunis
 	link = { eu4 = 2455 v2 = 1726 } # Bizerte -> Binzart
 	link = { eu4 = 2454 v2 = 1727 } # Kairouan -> Gafsa
@@ -1493,7 +1497,7 @@
 	link = { eu4 = 356 v2 = 1735 } # Cyrenaica -> Binghazi
 	link = { eu4 = 357 v2 = 1736 v2 = 1738 } # Darnah -> Darna, Zawiyat Masawis
 	link = { eu4 = 2326 v2 = 1737 } # Bardiyah -> Tobruk
-	link = { eu4 = 2800 v2 = 1739 v2 = 3701 } # Kosti -> Dunqish, al-Abyad
+	link = { eu4 = 2800 eu4 = 1221 v2 = 1838 v2 = 1739 v2 = 3699 v2 = 3701 } # Kosti, Taqali -> Bulgar, Dunqish, Umm Ruwaba, al-Abyad
 	link = { eu4 = 2449 v2 = 1740 } # Jufra -> Abu Najim
 	link = { eu4 = 2448 v2 = 1741 } # Fezzan -> Sebha
 	link = { eu4 = 1795 v2 = 1742 v2 = 1758 v2 = 2564 v2 = 2585 v2 = 1826 v2 = 1825 v2 = 3686 v2 = 3687 v2 = 3868 } # East Sahara -> Wath, al-Farafira, Laqiya Arba'in, al-Jawf, Faya, Noku, al-Jaghbub, Fada, Ma'tan as-Sarra
@@ -1520,73 +1524,71 @@
 	link = { eu4 = 2324 v2 = 1834 v2 = 1771 } # Halaib -> Halaib, Klen
 	link = { eu4 = 2320 v2 = 1772 } # Ras Gharib -> Ras Ghareb
 	link = { eu4 = 1111 v2 = 1774 } # Arguin -> ad-Daakhila
-	link = { eu4 = 1112 v2 = 1776 v2 = 3786 v2 = 3885 } # Trarza -> Maghta, Bababe, Kaedi
+	link = { eu4 = 1112 v2 = 1776 v2 = 3885 } # Trarza -> Maghta, Kaedi
 	link = { eu4 = 1115 v2 = 1777 } # Brakna -> Mederdra
 	link = { eu4 = 2244 v2 = 1778 } # Tagant -> Aleg
-	link = { eu4 = 1113 v2 = 1783 v2 = 2573 v2 = 1787 v2 = 1788 v2 = 1784 v2 = 3783 v2 = 3808 } # Cayor -> Dakar, Kunghol, Jaxaaw, Kahone, St Louis, Mbul, Tambaakundaa
-	link = { eu4 = 2239 v2 = 1792 v2 = 1785 v2 = 1793 v2 = 3777 v2 = 3961 v2 = 3962 } # Siine -> Ziguinchor, Bathurst, Bignona, Kubanni, Soma, Seju
-	link = { eu4 = 1116 v2 = 1786 v2 = 3886 } # Wolof -> Lingeer, Auru
-	link = { eu4 = 2237 v2 = 1790 v2 = 1789 v2 = 3782 v2 = 3784 v2 = 3787 v2 = 3829 v2 = 3985 } # Tekrur -> Bulibani, Mbon, Warkhokh, Gudiri, Xhouma, Mataam, Bakel
-	link = { eu4 = 2240 v2 = 1791 } # Galam -> Kedugu
-	link = { eu4 = 2248 v2 = 1794 } # Do -> Bamako
-	link = { eu4 = 1120 v2 = 1795 v2 = 3776 } # Bambuk -> Sitakili, Nhema
-	link = { eu4 = 2243 v2 = 1796 } # Termes -> Xaayi
+	link = { eu4 = 1797 v2 = 1997 v2 = 1996 v2 = 1995 v2 = 1976 v2 = 1975 v2 = 1980 v2 = 1992 v2 = 1993 v2 = 1998 v2 = 1781 v2 = 1990 v2 = 3704 v2 = 3742 v2 = 3745 v2 = 3980 } # Inner Kongo -> Isiro, Boende, Yakoma, Oyem, Moanda, Yambala, Lusambo, Mdandaka, Bumba, Dongu, Kisangani, Bunia, Makanza, Akieni, Rumu
+	link = { eu4 = 1113 v2 = 1783 v2 = 2573 v2 = 1787 v2 = 1788 v2 = 1784 v2 = 3783 v2 = 3786 v2 = 3787 } # Cayor -> Dakar, Kunghol, Jaxaaw, Kahone, St Louis, Mbul, Bababe, Xhouma
+	link = { eu4 = 2239 v2 = 1792 v2 = 1785 v2 = 1793 v2 = 3961 v2 = 3962 v2 = 3968 } # Siine -> Ziguinchor, Bathurst, Bignona, Soma, Seju, Cacheu
+	link = { eu4 = 1116 v2 = 1786 v2 = 3782 } # Wolof -> Lingeer, Warkhokh
+	link = { eu4 = 2237 v2 = 1790 v2 = 1789 v2 = 3784 v2 = 3808 v2 = 3829 } # Tekrur -> Bulibani, Mbon, Gudiri, Tambaakundaa, Mataam
+	link = { eu4 = 1120 v2 = 1791 v2 = 1795 } # Bambuk -> Kedugu, Sitakili
+	link = { eu4 = 2248 v2 = 1794 v2 = 3770 } # Do -> Bamako, Djanfolli
+	link = { eu4 = 2243 v2 = 1796 v2 = 3777 } # Termes -> Xaayi, Kubanni
 	link = { eu4 = 2245 v2 = 1797 v2 = 3775 } # Wagadu -> Hamdallahi, Kita
 	link = { eu4 = 1124 v2 = 1798 } # Wasuju -> Bugula
-	link = { eu4 = 2249 eu4 = 2250 v2 = 1799 v2 = 3767 v2 = 3770 } # Sibiridugu, Bendugu -> Kolokani, Zebala, Djanfolli
+	link = { eu4 = 2249 v2 = 1799 } # Sibiridugu -> Kolokani
 	link = { eu4 = 1123 v2 = 1800 } # Segu -> Segu
-	link = { eu4 = 2246 v2 = 1801 } # Baghena -> Nara
+	link = { eu4 = 2246 v2 = 1801 v2 = 3776 } # Baghena -> Nara, Nhema
 	link = { eu4 = 1131 v2 = 1802 } # Massina -> Jene
 	link = { eu4 = 2260 v2 = 1803 } # Mema -> Timbuktu
-	link = { eu4 = 2259 eu4 = 2261 eu4 = 1134 eu4 = 2263 v2 = 1804 } # Bara, Kala, Jenne, Haayre -> Koro
-	link = { eu4 = 2262 eu4 = 1133 eu4 = 2264 v2 = 1805 v2 = 3812 } # Karabara, Gao, Hombori -> Gao, Ansongo
+	link = { eu4 = 2261 eu4 = 2263 v2 = 1804 } # Kala, Haayre -> Koro
+	link = { eu4 = 2262 eu4 = 1133 v2 = 1805 } # Karabara, Gao -> Gao
 	link = { eu4 = 1220 v2 = 1806 } # Dar Ja'al -> Bayuda
-	link = { eu4 = 1130 v2 = 1807 } # Tadimekket -> Menaka
+	link = { eu4 = 2271 eu4 = 1130 v2 = 1807 } # Azawagh, Tadimekket -> Menaka
 	link = { eu4 = 2269 v2 = 1808 } # Zarmaganda -> Gaweye
-	link = { eu4 = 2268 v2 = 1809 } # Aribanda -> Dori
-	link = { eu4 = 2273 v2 = 1810 } # Ader -> Nkoto
-	link = { eu4 = 2276 v2 = 1811 v2 = 3757 } # Itesan -> Tshibiri, Katsina
+	link = { eu4 = 1142 v2 = 1809 } # Dendi -> Dori
+	link = { eu4 = 4086 v2 = 1810 } # Nunu -> Nkoto
+	link = { eu4 = 2276 v2 = 1811 } # Itesan -> Tshibiri
 	link = { eu4 = 2275 eu4 = 2274 eu4 = 2272 v2 = 1812 } # Tenere, Agades, Azbin -> Agadez
 	link = { eu4 = 2475 v2 = 1814 } # Djado -> Njiekime
 	link = { eu4 = 1156 v2 = 1815 } # Damagaram -> Zinder
-	link = { eu4 = 2284 v2 = 1816 } # Manga -> Kufe
-	link = { eu4 = 2277 v2 = 1817 } # Kawar -> Mellit
-	link = { eu4 = 1159 v2 = 1818 v2 = 1820 v2 = 3746 } # Bagirmi -> Doba, Bongor, Massenya
-	link = { eu4 = 2286 v2 = 1819 v2 = 3755 v2 = 3929 } # Logone -> Mundu, Biu, Pala
-	link = { eu4 = 2932 eu4 = 774 v2 = 1821 } # Waddai, Al Junaynah -> Wara
-	link = { eu4 = 1796 v2 = 1959 v2 = 1962 v2 = 1966 v2 = 1965 v2 = 1970 v2 = 1969 v2 = 1845 v2 = 1846 v2 = 1844 v2 = 1843 v2 = 1971 v2 = 1968 v2 = 1967 v2 = 1963 v2 = 1960 v2 = 1822 v2 = 1823 v2 = 3703 v2 = 3751 v2 = 3822 v2 = 3894 v2 = 3981 } # Central Africa -> Nyonga, Akwa Akpa, Yembe, Kuango, Bangasu, Zemio, Bahr al-Ghazal, Lado, Bor, Waw, Ndele, Bossangoa, Buar, Ngundere, Bangangte, Umm Timan, Mongo, Leer, Garwa, Birao, Lapai, Kobur
-	link = { eu4 = 1158 eu4 = 2288 v2 = 1824 } # Kanem, Yao -> Baderi
+	link = { eu4 = 2284 eu4 = 2277 v2 = 1816 } # Manga, Kawar -> Kufe
+	link = { eu4 = 2801 v2 = 1817 } # Medwa -> Mellit
+	link = { eu4 = 1159 v2 = 1818 v2 = 1820 v2 = 3746 v2 = 3824 } # Bagirmi -> Doba, Bongor, Massenya, Maingara
+	link = { eu4 = 2286 v2 = 1819 v2 = 3929 } # Logone -> Mundu, Pala
+	link = { eu4 = 2932 v2 = 1821 } # Waddai -> Wara
+	link = { eu4 = 1796 v2 = 1959 v2 = 1962 v2 = 1966 v2 = 1965 v2 = 1970 v2 = 1969 v2 = 1845 v2 = 1846 v2 = 1844 v2 = 1843 v2 = 1971 v2 = 1968 v2 = 1967 v2 = 1963 v2 = 1960 v2 = 1822 v2 = 1823 v2 = 3703 v2 = 3747 v2 = 3822 v2 = 3981 } # Central Africa -> Nyonga, Akwa Akpa, Yembe, Kuango, Bangasu, Zemio, Bahr al-Ghazal, Lado, Bor, Waw, Ndele, Bossangoa, Buar, Ngundere, Bangangte, Umm Timan, Mongo, Leer, Ngoila, Birao, Kobur
+	link = { eu4 = 1158 v2 = 1824 } # Kanem -> Baderi
 	link = { eu4 = 1222 eu4 = 2798 v2 = 1827 } # Gezira, Soba -> al-Hartum
 	link = { eu4 = 1225 v2 = 1828 } # Butana -> Tokar
 	link = { eu4 = 1226 v2 = 1829 v2 = 3695 } # Taka -> al-Qadarif, Debbab
-	link = { eu4 = 4033 v2 = 1830 v2 = 3377 } # Al Qadirif -> Sennar, Bunj
-	link = { eu4 = 2799 v2 = 1831 } # Sennar -> Rabak
-	link = { eu4 = 1217 v2 = 1832 v2 = 3699 } # Fazughli -> Baloish, Umm Ruwaba
+	link = { eu4 = 4033 v2 = 1830 } # Al Qadirif -> Sennar
+	link = { eu4 = 2799 v2 = 1831 v2 = 3698 } # Sennar -> Rabak, ad-Damazin
+	link = { eu4 = 1217 v2 = 1832 v2 = 3377 } # Fazughli -> Baloish, Bunj
 	link = { eu4 = 1232 v2 = 1833 v2 = 3694 } # Suakin -> Dunjunab, Sawakin
 	link = { eu4 = 1228 v2 = 1835 } # Dongola -> Dunqula
 	link = { eu4 = 1229 eu4 = 2323 v2 = 1836 } # Berber, Sahra an Nubyah -> Salala
 	link = { eu4 = 2797 v2 = 1837 } # Shendy -> Atbara
-	link = { eu4 = 1221 v2 = 1838 } # Taqali -> Bulgar
 	link = { eu4 = 2802 v2 = 1839 } # Kobbe -> al-Fulah
 	link = { eu4 = 1216 v2 = 1840 v2 = 3700 } # Dar Nuba -> Fashoda, Abu Jubayhah
 	link = { eu4 = 1219 v2 = 1841 v2 = 1842 v2 = 3821 } # Kordofan -> al-Fashir, Kutum, Shakka
-	link = { eu4 = 1798 v2 = 1847 } # Imatong -> Kapoeta
+	link = { eu4 = 1798 v2 = 1847 v2 = 3669 } # Imatong -> Kapoeta, Tekakomi
 	link = { eu4 = 1227 eu4 = 2766 v2 = 1848 v2 = 1850 } # Tigre, Mendefera -> Asmara, Barentu
 	link = { eu4 = 1230 v2 = 1849 } # Massawa -> Massawa
 	link = { eu4 = 2765 v2 = 1851 } # Assab -> Assab
 	link = { eu4 = 2771 v2 = 1852 } # Semien -> Gonder
-	link = { eu4 = 1214 eu4 = 1224 v2 = 1853 } # Awsa, Gonder -> Wuchale
+	link = { eu4 = 1214 v2 = 1853 } # Awsa -> Wuchale
 	link = { eu4 = 2772 v2 = 1854 } # Dembiya -> Wolqait
-	link = { eu4 = 1223 eu4 = 2770 v2 = 1855 } # Gojjam, Agew -> Debre Markos
+	link = { eu4 = 1223 v2 = 1855 } # Gojjam -> Debre Markos
 	link = { eu4 = 2767 v2 = 1856 v2 = 3952 } # Enderta -> Adigrat, Arkiko
 	link = { eu4 = 2769 v2 = 1857 } # Lasta -> Mekelle
 	link = { eu4 = 2764 v2 = 1858 } # Ausa -> Aussa
 	link = { eu4 = 2791 v2 = 1859 v2 = 3951 } # Ankober -> Ankober, Sululta
-	link = { eu4 = 2760 v2 = 1860 v2 = 3792 } # Hadiya -> Sidama, Waliso
+	link = { eu4 = 2760 v2 = 1860 } # Hadiya -> Sidama
 	link = { eu4 = 2761 v2 = 1861 v2 = 3594 } # Arsi -> Galamso, Arsi
-	link = { eu4 = 2759 eu4 = 2758 eu4 = 2757 v2 = 1862 v2 = 3595 v2 = 3698 } # Gambela, Illubabor, Kaffa -> Kythira, Illuabor, ad-Damazin
-	link = { eu4 = 2763 eu4 = 2762 v2 = 1863 } # Asosa, Damot -> Jimma
-	link = { eu4 = 1218 v2 = 1864 v2 = 3930 } # Kefa -> Borana, Sodo
+	link = { eu4 = 2762 v2 = 1863 } # Damot -> Jimma
+	link = { eu4 = 1218 eu4 = 2756 v2 = 1864 } # Kefa, Welayta -> Borana
 	link = { eu4 = 1211 v2 = 1865 v2 = 3590 } # Harer -> Gewane, Harar-Gey
 	link = { eu4 = 2779 eu4 = 1210 v2 = 1866 } # Afder, Ifat -> Bale
 	link = { eu4 = 1208 eu4 = 2778 v2 = 1867 } # Haud, Warder -> Werder
@@ -1598,66 +1600,68 @@
 	link = { eu4 = 1212 v2 = 1874 } # Zeila -> Zayla
 	link = { eu4 = 1215 v2 = 1875 } # Tajura -> Tadjura
 	link = { eu4 = 1096 v2 = 1876 } # Cape Verde -> Cabo Verde
-	link = { eu4 = 1114 v2 = 1878 v2 = 1877 v2 = 3832 v2 = 3968 } # Gabu -> Kansala, Bissau, Bolama, Cacheu
-	link = { eu4 = 2241 v2 = 1879 } # Beafada -> Suihua
-	link = { eu4 = 1117 v2 = 1880 v2 = 3762 v2 = 3966 } # Futa Jallon -> Dubreka, Ayuru, Boffa
-	link = { eu4 = 1121 v2 = 1881 v2 = 1882 v2 = 3778 v2 = 3779 v2 = 3809 v2 = 3880 v2 = 3883 } # Bure -> Timbo, Khakha, Lbe, Yimbering, Forekariah, Khsidu, Dikiraji
-	link = { eu4 = 2251 v2 = 1896 v2 = 1891 v2 = 1889 v2 = 1890 v2 = 1886 v2 = 1885 v2 = 1883 v2 = 3772 v2 = 3773 v2 = 3774 v2 = 3810 v2 = 3851 v2 = 3881 v2 = 3959 v2 = 3960 v2 = 3982 } # Bagoe -> Man, Zwedru, Bopolu, Basse, Loko, Banankoro, Thaba Nchu, Guiglo, Tzekohr, Kailahun, Kambia, Polowu, Sinko, Bo, Taiama, Makeni
-	link = { eu4 = 1118 v2 = 1884 v2 = 3853 v2 = 3854 v2 = 3941 } # Sierra Leone -> Freetown, Pujehun, Sherbro, Kalinke
-	link = { eu4 = 2242 v2 = 1887 v2 = 3852 } # Karou -> Monrovia, Tienie
-	link = { eu4 = 1119 v2 = 1888 v2 = 3771 v2 = 3839 } # Grain Coast -> Teysa, Tabu, Sassandra
-	link = { eu4 = 1126 v2 = 1892 v2 = 1893 } # Ivory Coast -> Tiasale, Subre
-	link = { eu4 = 2258 v2 = 1909 v2 = 1894 v2 = 3763 v2 = 3888 } # Cape Coast -> Sekondi, Aboisso, Atimpoku, Abura
-	link = { eu4 = 2255 v2 = 1897 v2 = 1899 v2 = 1895 } # Gyaaman -> Akupe, Abenguru, Bonduku
-	link = { eu4 = 1125 v2 = 1898 } # Worodugu -> Tehini
+	link = { eu4 = 1114 v2 = 1878 v2 = 1877 v2 = 3832 v2 = 3963 v2 = 3964 } # Gabu -> Kansala, Bissau, Bolama, Braia, Bolola
+	link = { eu4 = 4200 eu4 = 728 eu4 = 4660 v2 = 1879 } # Hulan, Sanxing, Tunhe -> Suihua
+	link = { eu4 = 1117 v2 = 1880 v2 = 3778 v2 = 3809 v2 = 3831 v2 = 3982 } # Futa Jallon -> Dubreka, Lbe, Forekariah, Sangaredi, Makeni
+	link = { eu4 = 1121 v2 = 1881 v2 = 1882 v2 = 3880 v2 = 3883 } # Bure -> Timbo, Khakha, Khsidu, Dikiraji
+	link = { eu4 = 2856 v2 = 2101 v2 = 2103 v2 = 2102 v2 = 2104 v2 = 2112 v2 = 1883 v2 = 3898 } # Highveld -> Brits' Farm, Philippolis, Qwa-Qwa, Thaba Bosiu, Emnambithi, Thaba Nchu, Phuthaditjhaba
+	link = { eu4 = 1118 v2 = 1884 v2 = 3810 v2 = 3853 v2 = 3854 v2 = 3941 v2 = 3960 } # Sierra Leone -> Freetown, Kambia, Pujehun, Sherbro, Kalinke, Taiama
+	link = { eu4 = 2251 v2 = 1896 v2 = 1891 v2 = 1889 v2 = 1890 v2 = 1886 v2 = 1885 v2 = 3772 v2 = 3773 v2 = 3774 v2 = 3881 v2 = 3959 } # Bagoe -> Man, Zwedru, Bopolu, Basse, Loko, Banankoro, Guiglo, Tzekohr, Kailahun, Sinko, Bo
+	link = { eu4 = 2242 v2 = 1887 v2 = 3851 v2 = 3852 } # Karou -> Monrovia, Polowu, Tienie
+	link = { eu4 = 1119 v2 = 1888 v2 = 3771 } # Grain Coast -> Teysa, Tabu
+	link = { eu4 = 1126 v2 = 1892 v2 = 1893 v2 = 3839 } # Ivory Coast -> Tiasale, Subre, Sassandra
+	link = { eu4 = 2258 v2 = 1909 v2 = 1894 v2 = 3887 v2 = 3888 } # Cape Coast -> Sekondi, Aboisso, Obuasi, Abura
+	link = { eu4 = 2255 v2 = 1897 v2 = 1899 v2 = 1895 v2 = 3893 } # Gyaaman -> Akupe, Abenguru, Bonduku, Sikasoko
+	link = { eu4 = 1125 v2 = 1898 v2 = 3764 } # Worodugu -> Tehini, Merei
 	link = { eu4 = 1122 v2 = 1900 v2 = 3768 v2 = 3769 } # Konian -> Kong, Tingrela, Odiene
-	link = { eu4 = 1137 v2 = 1901 } # Wagadugi -> Wagadugu
+	link = { eu4 = 1137 eu4 = 2267 v2 = 1901 } # Wagadugi, Tenkodogo -> Wagadugu
 	link = { eu4 = 1135 v2 = 1902 v2 = 3840 } # Yatenga -> Gorangoran, Wahiguya
-	link = { eu4 = 2265 v2 = 1903 v2 = 3813 } # Liptako -> Ursy, Taparko
-	link = { eu4 = 1136 eu4 = 2266 v2 = 1904 } # Gurma, Bilanga -> Nungu
-	link = { eu4 = 2252 v2 = 1905 } # Lobi -> Bobodiula
+	link = { eu4 = 2265 v2 = 1903 } # Liptako -> Ursy
+	link = { eu4 = 2266 v2 = 1904 v2 = 3813 } # Bilanga -> Nungu, Taparko
+	link = { eu4 = 2252 v2 = 1905 v2 = 3816 v2 = 3972 } # Lobi -> Bobodiula, Kudugu, Banfora
 	link = { eu4 = 2253 v2 = 1906 } # Gwiriko -> Orodara
-	link = { eu4 = 1139 v2 = 1907 v2 = 1908 v2 = 3955 } # Gold Coast -> Accra, Cape Coast, Sogakope
-	link = { eu4 = 2257 v2 = 1910 v2 = 3887 v2 = 3889 } # Denkyira -> Yeji, Obuasi, Krobo
-	link = { eu4 = 1138 v2 = 1911 v2 = 1915 v2 = 3893 } # Kumasi -> Kumasi, Ho, Sikasoko
-	link = { eu4 = 2254 v2 = 1912 v2 = 3764 } # Bonoman -> Nyanga, Merei
-	link = { eu4 = 2256 v2 = 1913 v2 = 1916 v2 = 3972 } # Dagbon -> Walewale, Kara, Banfora
+	link = { eu4 = 1139 v2 = 1907 v2 = 1908 v2 = 3889 v2 = 3955 } # Gold Coast -> Accra, Cape Coast, Krobo, Sogakope
+	link = { eu4 = 2257 v2 = 1910 v2 = 3763 } # Denkyira -> Yeji, Atimpoku
+	link = { eu4 = 1138 v2 = 1911 v2 = 1915 v2 = 3845 } # Kumasi -> Kumasi, Ho, Zabzugu
+	link = { eu4 = 2254 v2 = 1912 v2 = 3765 v2 = 3891 v2 = 3956 } # Bonoman -> Nyanga, Wa, Tamale, Techiman
+	link = { eu4 = 2256 v2 = 1913 v2 = 1916 v2 = 3844 v2 = 3846 } # Dagbon -> Walewale, Kara, Dapaong, Sokode
 	link = { eu4 = 1141 v2 = 1919 v2 = 1914 v2 = 3849 } # Whydah -> Wyida, Lome, Abomey
-	link = { eu4 = 1140 v2 = 1917 v2 = 1920 v2 = 3956 } # Abomey -> Atakpame, Idaasha, Techiman
-	link = { eu4 = 2295 v2 = 1918 v2 = 1922 v2 = 3780 v2 = 3817 v2 = 3831 v2 = 3963 v2 = 3964 } # Atakora -> Nacaome, Maho, Koniadj, Velingara, Sangaredi, Braia, Bolola
-	link = { eu4 = 1143 v2 = 1921 v2 = 1938 } # Borgu -> Nikki, Bussa
-	link = { eu4 = 2290 v2 = 1923 v2 = 3759 v2 = 3760 v2 = 3847 v2 = 3848 } # Ijebu -> Èkó, Ìbàdàn, Ìséyìn, Chauru, Ketu
-	link = { eu4 = 1144 eu4 = 2291 v2 = 1924 v2 = 1925 v2 = 3845 v2 = 3846 v2 = 3891 } # Oyo, Ketu -> Abéòkúta, Ògbómòsó, Zabzugu, Sokode, Tamale
-	link = { eu4 = 1146 v2 = 1926 v2 = 1929 v2 = 1927 v2 = 3918 v2 = 3920 } # Ife -> Ìjèbú, Akure, Ìlorin, Òyó Ilè, Ilésà
-	link = { eu4 = 1147 v2 = 1928 v2 = 1930 } # Benin -> Edo, Èkìtì
+	link = { eu4 = 1140 v2 = 1917 v2 = 1920 } # Abomey -> Atakpame, Idaasha
+	link = { eu4 = 839 v2 = 2191 v2 = 2192 v2 = 1918 } # Pipil -> San Salvador, San Miguel, Nacaome
+	link = { eu4 = 1143 v2 = 1921 v2 = 3830 } # Borgu -> Nikki, Kika
+	link = { eu4 = 2295 v2 = 1922 } # Atakora -> Maho
+	link = { eu4 = 2290 v2 = 1923 } # Ijebu -> Èkó
+	link = { eu4 = 2291 v2 = 1924 v2 = 3760 v2 = 3847 v2 = 3848 } # Ketu -> Abéòkúta, Ìséyìn, Chauru, Ketu
+	link = { eu4 = 1144 v2 = 1925 v2 = 3759 v2 = 3920 } # Oyo -> Ògbómòsó, Ìbàdàn, Ilésà
+	link = { eu4 = 1146 v2 = 1926 v2 = 1929 v2 = 1927 v2 = 1930 } # Ife -> Ìjèbú, Akure, Ìlorin, Èkìtì
+	link = { eu4 = 1147 v2 = 1928 } # Benin -> Edo
 	link = { eu4 = 2294 v2 = 1931 } # Warri -> Iwerre
-	link = { eu4 = 1151 v2 = 1932 v2 = 3801 v2 = 3927 } # Bonny -> Okoloama, Fusap, Gembu
+	link = { eu4 = 1151 v2 = 1932 } # Bonny -> Okoloama
 	link = { eu4 = 2289 v2 = 1933 } # Ondo -> Bida
-	link = { eu4 = 1163 v2 = 1957 v2 = 1934 v2 = 3611 v2 = 3824 } # Calabar -> Bamenda, Dumboa, Limbe, Maingara
+	link = { eu4 = 1163 v2 = 1957 v2 = 1934 v2 = 1937 v2 = 3801 } # Calabar -> Bamenda, Dumboa, Abuochicie, Fusap
 	link = { eu4 = 1152 v2 = 1935 } # Idah -> Arochukwu
-	link = { eu4 = 1153 v2 = 1936 v2 = 3752 } # Pindinga -> Nsukka, Marwa
-	link = { eu4 = 2281 v2 = 1943 v2 = 1937 } # Rano -> Wukari, Abuochicie
-	link = { eu4 = 1154 v2 = 1939 v2 = 3756 } # Zazzau -> Zaria, Kano
-	link = { eu4 = 2293 v2 = 1940 v2 = 3921 } # Yawuri -> Zuru, Ikoram
-	link = { eu4 = 1145 v2 = 1941 v2 = 3890 } # Nupe -> Abuja, Jalingo
-	link = { eu4 = 2280 v2 = 1942 v2 = 3761 } # Biram -> Yakoba, Say
-	link = { eu4 = 2283 v2 = 1944 } # Bedde -> El Moján
-	link = { eu4 = 1155 v2 = 1945 v2 = 3794 } # Kano -> Teila, Birmi
+	link = { eu4 = 1153 v2 = 1936 } # Pindinga -> Nsukka
+	link = { eu4 = 2292 v2 = 1938 v2 = 3918 } # Moshi -> Bussa, Òyó Ilè
+	link = { eu4 = 1154 v2 = 1939 } # Zazzau -> Zaria
+	link = { eu4 = 2293 v2 = 1940 v2 = 3894 } # Yawuri -> Zuru, Lapai
+	link = { eu4 = 1145 v2 = 1941 v2 = 3921 } # Nupe -> Abuja, Ikoram
+	link = { eu4 = 2280 v2 = 1942 } # Biram -> Yakoba
+	link = { eu4 = 2281 eu4 = 1162 v2 = 1943 } # Rano, Wukari -> Wukari
+	link = { eu4 = 830 v2 = 1944 } # Maracaibo -> El Moján
+	link = { eu4 = 1155 v2 = 1945 } # Kano -> Teila
 	link = { eu4 = 2278 v2 = 1946 } # Kebbi -> Kebbi
-	link = { eu4 = 1149 v2 = 1947 } # Katsina -> Azare
-	link = { eu4 = 1150 eu4 = 1148 v2 = 1948 } # Zamfara, Gobir -> Sakkwato
+	link = { eu4 = 1149 v2 = 1947 v2 = 3756 } # Katsina -> Azare, Kano
+	link = { eu4 = 1148 v2 = 1948 v2 = 3758 } # Gobir -> Sakkwato, Namoda
 	link = { eu4 = 2282 v2 = 1952 v2 = 1949 } # Muniyo -> Kalwa, Gashua
-	link = { eu4 = 2285 eu4 = 1249 v2 = 1950 } # Marghi, Yola -> Jimeta
-	link = { eu4 = 1157 v2 = 1953 v2 = 1951 } # Damasak -> Ostfriesische Inseln, Kuka
+	link = { eu4 = 2285 v2 = 1950 } # Marghi -> Jimeta
+	link = { eu4 = 1157 v2 = 1951 } # Damasak -> Kuka
 	link = { eu4 = 1306 v2 = 1954 } # Sao Tome -> São Tomé e Príncipe
-	link = { eu4 = 1097 v2 = 1955 } # Fernando Po -> Fernando Pó
-	link = { eu4 = 1164 v2 = 1956 v2 = 1958 v2 = 1973 v2 = 3747 v2 = 3936 } # Cameroon -> Deido, Kribi, Evinayong, Ngoila, Aconibe
-	link = { eu4 = 1162 v2 = 1961 } # Wukari -> Chusan Islands
-	link = { eu4 = 2287 v2 = 1964 } # Kotoko -> Mora
+	link = { eu4 = 1097 v2 = 1955 v2 = 3611 } # Fernando Po -> Fernando Pó, Limbe
+	link = { eu4 = 1164 v2 = 1956 v2 = 1958 v2 = 1973 v2 = 3936 } # Cameroon -> Deido, Kribi, Evinayong, Aconibe
+	link = { eu4 = 2287 v2 = 1964 v2 = 3752 } # Kotoko -> Mora, Marwa
 	link = { eu4 = 1165 v2 = 1972 v2 = 3935 } # Gabon -> Mpongwe, Mitembie
 	link = { eu4 = 4078 v2 = 1974 v2 = 2000 } # Mayumba -> Mayumbe, Cabinda
-	link = { eu4 = 1797 v2 = 1997 v2 = 1996 v2 = 1995 v2 = 1976 v2 = 1975 v2 = 1980 v2 = 1992 v2 = 1993 v2 = 1998 v2 = 1990 v2 = 3742 v2 = 3745 v2 = 3980 } # Inner Kongo -> Isiro, Boende, Yakoma, Oyem, Moanda, Yambala, Lusambo, Mdandaka, Bumba, Kisangani, Makanza, Akieni, Rumu
-	link = { eu4 = 2933 v2 = 2403 v2 = 2401 v2 = 1977 v2 = 3567 v2 = 3652 v2 = 3750 } # Faro -> Cachoeira, Isana, Mucajaí, Marabitanas, Olivença, São Gabriel
+	link = { eu4 = 2933 v2 = 2403 v2 = 2401 v2 = 1977 v2 = 3359 v2 = 3567 v2 = 3652 v2 = 3750 } # Faro -> Cachoeira, Isana, Mucajaí, Tonantins, Marabitanas, Olivença, São Gabriel
 	link = { eu4 = 1169 v2 = 1978 v2 = 1983 v2 = 3744 v2 = 3923 } # Mayombe -> Madingu, Boma, Nkayi, Ngabe
 	link = { eu4 = 744 v2 = 2239 v2 = 1979 v2 = 3499 } # Demerara -> Georgetown, Biloka, Kwakwani
 	link = { eu4 = 1901 v2 = 1982 } # Mpangu -> Kinkoki
@@ -1668,7 +1672,7 @@
 	link = { eu4 = 4092 v2 = 1988 } # Rund -> Kayoyo
 	link = { eu4 = 4097 eu4 = 4090 v2 = 1989 v2 = 3790 } # Luba, Songye -> Kabongo, Ankoro
 	link = { eu4 = 4068 eu4 = 4109 eu4 = 4105 v2 = 1991 } # Buzozo, Lega, Kusu -> Uvira
-	link = { eu4 = 4089 eu4 = 4086 v2 = 1994 } # Kuba, Nunu -> Kananga
+	link = { eu4 = 4089 v2 = 1994 } # Kuba -> Kananga
 	link = { eu4 = 1167 v2 = 1999 } # Luanda -> Luanda
 	link = { eu4 = 4079 eu4 = 4080 eu4 = 1170 v2 = 2001 } # Ngoyo, Soyo, Kongo -> Mbanza
 	link = { eu4 = 1171 eu4 = 798 eu4 = 2948 v2 = 2002 v2 = 2009 } # Ndongo, Mbwila, Matamba -> Malanje, Kafunfo
@@ -1685,8 +1689,8 @@
 	link = { eu4 = 4044 v2 = 2018 v2 = 3795 v2 = 3979 } # Ngonde -> Muyombe, Makambako, Ipanya
 	link = { eu4 = 4064 v2 = 2019 } # Buganda -> Entebbe
 	link = { eu4 = 4065 v2 = 2020 v2 = 3802 } # Bunyoro -> Mbarara, Kabarole
-	link = { eu4 = 4074 v2 = 2021 v2 = 3610 v2 = 3669 v2 = 3704 } # Pubungo -> Masindi, Wadelai, Tekakomi, Bunia
-	link = { eu4 = 4075 v2 = 2022 v2 = 3939 } # Lango -> Kitgum, Gulu
+	link = { eu4 = 4074 v2 = 2021 v2 = 3610 v2 = 3939 } # Pubungo -> Masindi, Wadelai, Gulu
+	link = { eu4 = 4075 v2 = 2022 } # Lango -> Kitgum
 	link = { eu4 = 4062 v2 = 2023 } # Basoga -> Idindha
 	link = { eu4 = 4060 v2 = 2024 } # Kikuyu -> Nanyuki
 	link = { eu4 = 1799 v2 = 2025 } # Urgoma -> Soiany
@@ -1742,7 +1746,6 @@
 	link = { eu4 = 2880 v2 = 2094 } # Griqualand -> Griekwastad
 	link = { eu4 = 833 v2 = 2096 v2 = 2097 } # Graaff-Reinet -> Port Elizabeth, Graaf Reinet
 	link = { eu4 = 1180 v2 = 2098 v2 = 2099 v2 = 2100 } # Transkei -> Bisho, Mathele, Umtata
-	link = { eu4 = 2856 v2 = 2101 v2 = 2103 v2 = 2102 v2 = 2104 v2 = 2112 v2 = 3898 } # Highveld -> Brits' Farm, Philippolis, Qwa-Qwa, Thaba Bosiu, Emnambithi, Phuthaditjhaba
 	link = { eu4 = 4781 v2 = 2109 v2 = 2105 v2 = 3945 } # Transvaal -> Mbombela, Marothodi, Mashishing
 	link = { eu4 = 4782 v2 = 2107 v2 = 2106 } # Tswana -> Kaditschwene, Saan
 	link = { eu4 = 4784 v2 = 2108 v2 = 2110 v2 = 3969 } # Upper Limpopo -> Kwaneng, Tshitandani, Mashashane
@@ -1820,7 +1823,6 @@
 	link = { eu4 = 2636 v2 = 2188 v2 = 3544 v2 = 3843 } # Chacujal -> Santo Tomás, Lago Izabal, Cobán
 	link = { eu4 = 842 eu4 = 4594 v2 = 2189 } # Petén, Tzul -> Sayaxché
 	link = { eu4 = 843 eu4 = 4589 v2 = 2190 } # Belize, Moran -> Belize
-	link = { eu4 = 839 v2 = 2191 v2 = 2192 } # Pipil -> San Salvador, San Miguel
 	link = { eu4 = 2640 v2 = 2193 v2 = 3363 } # Lenca -> San Pedro Sula, Tegucigalpa
 	link = { eu4 = 2637 v2 = 2194 } # Chortli -> Olanchito
 	link = { eu4 = 2662 v2 = 2195 } # Olancho -> Trujillo
@@ -1861,7 +1863,6 @@
 	link = { eu4 = 502 v2 = 2237 v2 = 2238 } # Trinidad -> Trinidad, Tobago
 	link = { eu4 = 745 v2 = 2240 } # Paramaribo -> Paramaribo
 	link = { eu4 = 746 v2 = 2241 v2 = 2246 v2 = 3556 } # Cayenne -> Cayenne, Maripasoula, Litani
-	link = { eu4 = 2931 v2 = 2242 v2 = 3568 } # Pirara -> Mahdia, Bonfim
 	link = { eu4 = 743 v2 = 2243 } # Essequibo -> Essequibo
 	link = { eu4 = 1999 v2 = 2244 } # Cocos Island -> Cocos Islands
 	link = { eu4 = 2937 v2 = 2245 v2 = 3653 } # Suriname -> Apetina, Tapanahony
@@ -1879,14 +1880,14 @@
 	link = { eu4 = 2818 eu4 = 4604 v2 = 2259 } # Popayan, Pastos -> Pasto
 	link = { eu4 = 822 v2 = 2260 } # Caqueta -> San José del Guaviare
 	link = { eu4 = 2816 v2 = 2261 } # Guavire -> Obando
-	link = { eu4 = 2815 eu4 = 2812 eu4 = 4608 v2 = 2262 } # Puerto Carreno, Pore, Achaguas -> Casanare
+	link = { eu4 = 2812 eu4 = 4608 v2 = 2262 } # Pore, Achaguas -> Casanare
 	link = { eu4 = 815 eu4 = 4605 v2 = 2289 v2 = 2263 } # Maynas, Putumayos -> Flor de Agosto, Leticia
 	link = { eu4 = 831 v2 = 2264 } # Caracas -> Caracas
 	link = { eu4 = 4613 v2 = 2265 } # Guanaguanare -> Guanare
 	link = { eu4 = 2939 eu4 = 2809 eu4 = 4615 v2 = 2266 } # Zaraza, Llanos, Guanipa -> Calabozo
 	link = { eu4 = 4612 v2 = 2268 } # Tacarigua -> San Felipe
 	link = { eu4 = 741 v2 = 2269 } # Cumana -> Güiria
-	link = { eu4 = 830 eu4 = 4610 v2 = 2270 } # Maracaibo, Yukpa -> Maracaibo
+	link = { eu4 = 4610 v2 = 2270 } # Yukpa -> Maracaibo
 	link = { eu4 = 2813 eu4 = 4611 v2 = 2271 } # Merida, Wayuu -> Valera
 	link = { eu4 = 2808 eu4 = 2807 v2 = 2272 } # Coro, Altagracia -> Coro
 	link = { eu4 = 4609 v2 = 2273 } # Variquicimeto -> Barquisimeto
@@ -1894,7 +1895,6 @@
 	link = { eu4 = 742 v2 = 2275 } # Guayana -> Angostura
 	link = { eu4 = 2803 eu4 = 2805 v2 = 2276 } # Delta, Uyapari -> Tucupita
 	link = { eu4 = 2811 v2 = 2277 } # Atabapo -> El Jobal
-	link = { eu4 = 4617 v2 = 2278 } # Guaju -> La Esmeralda
 	link = { eu4 = 820 v2 = 2279 } # Quito -> Quito
 	link = { eu4 = 819 v2 = 2280 v2 = 3680 } # Guayaquil -> Guayaquil, Portoviejo
 	link = { eu4 = 2820 v2 = 2281 } # Esmeraldas -> Esmeraldas
@@ -1915,7 +1915,6 @@
 	link = { eu4 = 806 v2 = 2297 } # Nazca -> Ica
 	link = { eu4 = 812 eu4 = 2826 v2 = 2298 } # Chanchan, Chimbote -> Huaraz
 	link = { eu4 = 807 v2 = 2299 } # Huamanga -> Ayacucho
-	link = { eu4 = 2823 v2 = 2300 } # Moyomba -> Pucallpa
 	link = { eu4 = 808 eu4 = 2829 v2 = 2302 v2 = 2301 } # Cuzco, Ayaviri -> Cusco, Paucartambo
 	link = { eu4 = 2947 eu4 = 804 v2 = 2303 } # Macaya, Puno -> Puno
 	link = { eu4 = 2828 v2 = 2304 } # Camana -> Arequipa
@@ -1986,11 +1985,12 @@
 	link = { eu4 = 2876 v2 = 2397 v2 = 3558 } # Teush -> Yalálaw-bat, Esket
 	link = { eu4 = 781 v2 = 2398 v2 = 3950 } # Puerto Desaedo -> Koluel Kayke, Cháltel
 	link = { eu4 = 2869 v2 = 2399 } # Florida Blanca -> Güer Aike
-	link = { eu4 = 2934 v2 = 2402 v2 = 2405 v2 = 2404 v2 = 2407 v2 = 3381 v2 = 3435 v2 = 3651 } # Manaus -> Manaus, Borba, Madeira, Ilha de Bragança, Yuruá, Purús, Teffé
+	link = { eu4 = 2934 v2 = 2402 v2 = 2405 v2 = 2404 v2 = 3381 v2 = 3435 v2 = 3651 } # Manaus -> Manaus, Borba, Madeira, Yuruá, Purús, Teffé
 	link = { eu4 = 738 v2 = 2406 v2 = 3924 } # Taiwan -> Pescadores Islands, Kaosiung
+	link = { eu4 = 747 v2 = 2407 } # Tucujulandia -> Ilha de Bragança
 	link = { eu4 = 2930 eu4 = 2935 v2 = 2411 v2 = 2413 v2 = 2600 v2 = 2412 v2 = 2408 } # Santarem, Muturu -> Santarém, Marabá, Altamira, Óbidos, Oriximina
 	link = { eu4 = 2929 eu4 = 2890 eu4 = 748 v2 = 2410 } # Para, Marajo, Grao Para -> Belém
-	link = { eu4 = 747 eu4 = 2938 v2 = 2415 } # Tucujulandia, Oiapoque -> Forte de Tauregue
+	link = { eu4 = 2938 v2 = 2415 } # Oiapoque -> Forte de Tauregue
 	link = { eu4 = 2881 v2 = 2416 v2 = 3569 } # Corumba -> Dourados, Fuerte Olimpo
 	link = { eu4 = 2904 eu4 = 2902 v2 = 2417 } # Diamantino, Vila Bela -> Vila Bela
 	link = { eu4 = 2905 eu4 = 2888 v2 = 2418 } # Rio Das Mortes, Cuiaba -> Cuyabá
@@ -2068,7 +2068,8 @@
 	link = { eu4 = 1246 v2 = 2513 v2 = 2514 } # Aorangi -> Otepoti, Hokitika
 	link = { eu4 = 1109 v2 = 2515 } # Timaru -> Otautahi
 	link = { eu4 = 2738 v2 = 2516 } # Waitaha -> Whakatu
-	link = { eu4 = 1996 v2 = 2519 v2 = 2518 } # Palau -> Maymana, Palau
+	link = { eu4 = 1996 v2 = 2518 } # Palau -> Palau
+	link = { eu4 = 4344 v2 = 2519 } # Kish -> Maymana
 	link = { eu4 = 1993 v2 = 2522 } # Marshall Islands -> Marshall Islands
 	link = { eu4 = 1992 v2 = 2523 } # Nauru -> Nauru
 	link = { eu4 = 1994 v2 = 2525 } # Wake -> Marcus
@@ -2082,7 +2083,7 @@
 	link = { eu4 = 1239 v2 = 2535 } # Vanuatu -> New Hebrides
 	link = { eu4 = 2739 v2 = 2536 } # Kirikiriroa -> Santa Cruz Islands
 	link = { eu4 = 4126 v2 = 2538 v2 = 3330 v2 = 3672 } # Bacs -> Neusatz, Maria-Theresiopel, Frankenstadt
-	link = { eu4 = 1989 v2 = 2540 v2 = 2548 v2 = 3359 } # Tonga -> Tonga, Igdyr, Tonantins
+	link = { eu4 = 1989 v2 = 2540 } # Tonga -> Tonga
 	link = { eu4 = 1990 v2 = 2541 } # Tuvalu -> Ellice Islands
 	link = { eu4 = 1243 eu4 = 1241 v2 = 2543 v2 = 2544 v2 = 2547 v2 = 2546 } # Samoa, Kiribati -> Apia, Pago Pago, Tokelau, Tongareva
 	link = { eu4 = 2901 v2 = 2550 } # Cerejeiras -> Forte do Príncipe
@@ -2090,7 +2091,7 @@
 	link = { eu4 = 2855 v2 = 2554 } # Misiones -> Concepción
 	link = { eu4 = 2540 eu4 = 4880 v2 = 2555 } # Coweta, Combahee -> Augusta
 	link = { eu4 = 936 eu4 = 4878 eu4 = 4879 v2 = 2556 } # Cheraw, Eno, Kituwah -> Asheville
-	link = { eu4 = 4149 v2 = 2557 } # Kolding -> Ribe
+	link = { eu4 = 4149 eu4 = 15 v2 = 2557 } # Kolding, Midtjylland -> Ribe
 	link = { eu4 = 4320 v2 = 2559 } # Girga -> Suhaj
 	link = { eu4 = 345 v2 = 2563 } # Safi -> Asafi
 	link = { eu4 = 4352 v2 = 2565 } # Cebu -> Cebu
@@ -2119,18 +2120,18 @@
 	link = { eu4 = 2360 eu4 = 477 v2 = 2606 } # Tobykty, Nadym -> Balqash
 	link = { eu4 = 2123 eu4 = 2192 v2 = 2607 } # Qakilik, Korla -> Chaqliq
 	link = { eu4 = 719 eu4 = 4222 v2 = 2608 v2 = 3625 } # Khangai, Ulaangom -> Khatgal, Uvs Nuur
-	link = { eu4 = 1129 v2 = 2609 } # Azawadd -> Arawan
+	link = { eu4 = 1129 eu4 = 2247 v2 = 2609 } # Azawadd, Walata -> Arawan
 	link = { eu4 = 2366 v2 = 2610 } # Utva -> Uralsk
 	link = { eu4 = 4692 eu4 = 2358 eu4 = 2353 v2 = 2611 } # Turgay, Altyn, Tortkara -> Turgay
 	link = { eu4 = 456 eu4 = 2361 v2 = 2612 } # Turkestan, Dzhaman-Kuduk -> Aktash
 	link = { eu4 = 1069 v2 = 2613 } # Surgut -> Nadym
 	link = { eu4 = 1076 v2 = 2658 v2 = 2614 } # Kurgan -> Kurgan, Shadrinsk
 	link = { eu4 = 2430 v2 = 2615 } # Baykha -> Krasnoselkup
+	link = { eu4 = 1035 eu4 = 1038 v2 = 2616 v2 = 2663 } # Penchisky, Anadyrsk -> Tilichiki, Kamenskoye
 	link = { eu4 = 2105 v2 = 2617 } # Kuru -> Saghalian Oula
 	link = { eu4 = 1044 v2 = 2618 } # Tauisk -> Talaya
-	link = { eu4 = 1783 v2 = 2666 v2 = 2661 v2 = 2621 v2 = 2619 v2 = 2668 v2 = 2643 } # Koryak -> Otrozhny, Belebino, Srednekolymsk, Sasyr, Kussurkund, Larestan
+	link = { eu4 = 1783 eu4 = 1037 v2 = 2666 v2 = 2661 v2 = 2621 v2 = 2619 v2 = 2668 } # Koryak, Nizhe-Kolymsk -> Otrozhny, Belebino, Srednekolymsk, Sasyr, Kussurkund
 	link = { eu4 = 1040 eu4 = 1039 v2 = 2620 } # Suntar Khayat, Verkhoyansk -> Susuman
-	link = { eu4 = 1037 v2 = 2622 } # Nizhe-Kolymsk -> Bar-le-Duc
 	link = { eu4 = 1997 v2 = 2623 } # Midway -> Midway Island
 	link = { eu4 = 1166 v2 = 2624 } # Loango -> Lwaagu
 	link = { eu4 = 997 v2 = 2625 } # Labrador -> Cartwright
@@ -2138,9 +2139,11 @@
 	link = { eu4 = 841 v2 = 2628 } # Guatemala -> Ocos
 	link = { eu4 = 2440 v2 = 2634 } # Kagyrgyn -> Beringovsky
 	link = { eu4 = 1190 v2 = 2635 } # Zumbo -> Kariba
-	link = { eu4 = 1041 v2 = 2638 } # Gizhiga -> Nosratabad
+	link = { eu4 = 1104 v2 = 2636 } # Eiriksfjord -> South Greenland Ice Shelf
+	link = { eu4 = 2230 v2 = 2638 } # Chakhansur -> Nosratabad
 	link = { eu4 = 1047 v2 = 2641 } # Jugjur -> Ayan
 	link = { eu4 = 1042 v2 = 2642 } # Kamnuskoye -> Ust Nera
+	link = { eu4 = 2223 v2 = 2643 } # Larestan -> Larestan
 	link = { eu4 = 1051 v2 = 2644 } # Uchurskoye -> Olyekminsk
 	link = { eu4 = 2435 v2 = 2645 } # Nukhtui -> Bodaybo
 	link = { eu4 = 1071 eu4 = 2428 v2 = 2646 } # Tara, Yugan -> Surgut
@@ -2629,13 +2632,12 @@
 	link = { eu4 = 575 v2 = 3258 } # Eastern Makran -> Kech
 	link = { eu4 = 4733 v2 = 3261 } # Molise -> Pescara
 	link = { eu4 = 2043 eu4 = 2038 v2 = 3263 } # Balasore, Midnapore -> Fort William
-	link = { eu4 = 4373 v2 = 3268 } # Devon -> Plymouth
 	link = { eu4 = 4284 v2 = 3273 } # Al Ghayda -> Rumah
 	link = { eu4 = 2707 v2 = 3275 } # Barito -> Tekalong
 	link = { eu4 = 2710 eu4 = 4799 v2 = 3276 } # Berau, Sambaliung -> Kutai Timur
 	link = { eu4 = 2340 v2 = 3278 v2 = 3406 } # Grane -> Manifa, al-Jahra
 	link = { eu4 = 489 v2 = 3284 } # Tortuga -> Môle St Nicolas
-	link = { eu4 = 4292 v2 = 3294 v2 = 3300 v2 = 3325 v2 = 3428 v2 = 3532 } # Mardin -> Derik, Dayr al-Zawr, Tell Tamir, al-Raqqah, Sinjar
+	link = { eu4 = 4292 v2 = 3294 v2 = 3325 } # Mardin -> Derik, Tell Tamir
 	link = { eu4 = 2497 eu4 = 4629 v2 = 3297 } # Lipiyanes, Tel Kondaha -> San Ángelo
 	link = { eu4 = 455 v2 = 3298 } # Kyrzyl-Kum -> Ayteke Bi
 	link = { eu4 = 2124 v2 = 3299 } # Yarkand -> Aksai Chin
@@ -2646,24 +2648,25 @@
 	link = { eu4 = 1809 v2 = 3317 } # Great Plains -> Fort Walbach
 	link = { eu4 = 488 v2 = 3320 } # Les Cayes -> Jérémie
 	link = { eu4 = 1784 eu4 = 1786 eu4 = 2194 v2 = 3323 } # Tiam Shan, Takla Makan, Kunlun -> Karimabad
-	link = { eu4 = 1841 v2 = 3329 } # Marienburg -> Osterode
-	link = { eu4 = 4528 eu4 = 4525 v2 = 3334 } # Kuyavia, Rawa -> Kuttenberg
+	link = { eu4 = 42 eu4 = 2958 v2 = 3327 } # Warmia, Osterode -> Allenstein
+	link = { eu4 = 1841 v2 = 3328 v2 = 3329 } # Marienburg -> Elbing, Osterode
+	link = { eu4 = 4725 v2 = 3334 } # Jindrichuv Hradec -> Kuttenberg
 	link = { eu4 = 2966 v2 = 3337 } # Glogau -> Bunzlau
 	link = { eu4 = 4114 v2 = 3338 } # Luleå -> Kiruna
 	link = { eu4 = 4151 v2 = 3339 } # Kuusamo -> Rovaniemi
-	link = { eu4 = 2303 v2 = 3345 } # Malatya -> Mersin
 	link = { eu4 = 4342 v2 = 3349 } # Malamir -> Izeh
 	link = { eu4 = 4294 v2 = 3352 } # Sulimaniyeh -> Sarpol-e Zahab
 	link = { eu4 = 4326 v2 = 3354 } # Nishapur -> Sabzevar
 	link = { eu4 = 445 v2 = 3356 } # Marv -> Ghoryan
-	link = { eu4 = 405 v2 = 3358 } # Tadmor -> Jawlan
 	link = { eu4 = 2810 v2 = 3360 } # Apure -> Puerto Carreño
-	link = { eu4 = 2309 v2 = 3361 } # Sinjar -> al-Jubayl
+	link = { eu4 = 1834 v2 = 3367 } # Dorpat -> Pechory
 	link = { eu4 = 4356 v2 = 3369 } # Taytay -> Taytay
+	link = { eu4 = 128 v2 = 3370 } # Kärnten -> Ferlach
 	link = { eu4 = 2814 v2 = 3376 } # Meta -> Ariari
 	link = { eu4 = 2903 v2 = 3380 } # Caceres Mato Grosso -> Corumbá
 	link = { eu4 = 2900 v2 = 3382 } # Guapore -> Abuná
 	link = { eu4 = 2199 v2 = 3388 } # Tarki -> Petrovsk
+	link = { eu4 = 2309 v2 = 3389 v2 = 3532 } # Sinjar -> Anah, Sinjar
 	link = { eu4 = 2195 v2 = 3392 } # Adyghe -> Gelendzhik
 	link = { eu4 = 4593 v2 = 3393 } # Xicaque -> Bay Islands
 	link = { eu4 = 2474 v2 = 3395 v2 = 3668 } # Tajarhi -> Anai, Ghat
@@ -2671,13 +2674,16 @@
 	link = { eu4 = 4553 v2 = 3400 } # Zamora -> Bragança
 	link = { eu4 = 4588 v2 = 3402 } # Kobox -> San Antonio
 	link = { eu4 = 2658 v2 = 3403 } # Maguana -> Neybe
+	link = { eu4 = 2314 v2 = 3405 } # Rahba -> Kobajjep
 	link = { eu4 = 4290 v2 = 3407 } # Hoveyzeh -> Maysan
 	link = { eu4 = 1844 v2 = 3415 } # Xiankhouang -> Sam Neua
 	link = { eu4 = 4778 v2 = 3418 } # Görlitz -> Reichenau
 	link = { eu4 = 4243 v2 = 3419 } # Toropets -> Toropets
 	link = { eu4 = 4301 v2 = 3427 } # Gori -> Gori
-	link = { eu4 = 2247 v2 = 3431 } # Walata -> Tawdenni
+	link = { eu4 = 1128 v2 = 3431 } # Taodeni -> Tawdenni
+	link = { eu4 = 202 v2 = 3432 } # Avignon -> Cavaillon
 	link = { eu4 = 4161 eu4 = 4157 eu4 = 4154 eu4 = 4162 v2 = 3433 } # Alps4, The Alps, Pyrenees, Alps5 -> Viella
+	link = { eu4 = 4727 v2 = 3434 } # Saluzzo -> Bardonecchia
 	link = { eu4 = 4201 eu4 = 4653 eu4 = 4661 v2 = 3440 } # Jianzhou, Maolian, Edala -> Longking
 	link = { eu4 = 1973 v2 = 3441 } # Urgench -> Gazli
 	link = { eu4 = 438 eu4 = 437 v2 = 3442 v2 = 3505 } # Kara Kum, Atak -> Darvaza, Balkhan
@@ -2692,13 +2698,16 @@
 	link = { eu4 = 2482 v2 = 3461 } # Kalapuya -> Warm Springs
 	link = { eu4 = 2486 v2 = 3464 v2 = 3465 } # Yakima -> Yakima, North Cascades
 	link = { eu4 = 2487 v2 = 3466 } # Spokane -> Spokane
-	link = { eu4 = 4747 v2 = 3469 } # Dramburg -> Flatow
+	link = { eu4 = 2963 v2 = 3469 } # Notec/Bydgoszcz -> Flatow
 	link = { eu4 = 515 eu4 = 4455 eu4 = 4454 eu4 = 2051 v2 = 3471 } # Girnar, Diu, Porbandar, Bhavnagar -> Diu
 	link = { eu4 = 173 v2 = 3472 } # Labourd -> Bayonne
 	link = { eu4 = 4556 v2 = 3473 } # Aviero -> Aveiro
 	link = { eu4 = 4430 v2 = 3475 } # Daman -> Damão
 	link = { eu4 = 2084 v2 = 3476 } # Konaseema -> Yanaon
+	link = { eu4 = 369 v2 = 3477 } # Orkney -> Orkney Islands
+	link = { eu4 = 4110 v2 = 3478 } # Sutherland -> Highlands
 	link = { eu4 = 253 eu4 = 4364 v2 = 3479 } # Outer Hebrides, Inner Hebrides -> Hebrides
+	link = { eu4 = 24 v2 = 3490 } # Stavanger -> Stavanger
 	link = { eu4 = 2996 v2 = 3493 } # Wismar -> Wismar
 	link = { eu4 = 4334 eu4 = 4336 v2 = 3497 } # Tabas, Tus -> Tabas
 	link = { eu4 = 424 v2 = 3503 } # Ardabil -> Aslanduz
@@ -2707,8 +2716,9 @@
 	link = { eu4 = 2072 v2 = 3510 } # Bhakkar -> Kacchi
 	link = { eu4 = 2228 v2 = 3516 } # Maymana -> Mazar-e Sharif
 	link = { eu4 = 1785 eu4 = 2200 v2 = 3517 } # Karakoram, Suleiman Range -> Qal'eh-ye Panjeh
+	link = { eu4 = 435 v2 = 3526 } # Sistan -> Baghran
 	link = { eu4 = 4210 v2 = 3527 } # Yangi Hissar -> Tashkurgan
-	link = { eu4 = 4344 eu4 = 4343 v2 = 3528 } # Kish, Termez -> Ghur
+	link = { eu4 = 4343 v2 = 3528 } # Termez -> Ghur
 	link = { eu4 = 2227 v2 = 3529 } # Kunduz -> Sar-e Pol
 	link = { eu4 = 4314 v2 = 3534 } # Kirshehir -> Yozgat
 	link = { eu4 = 2306 v2 = 3537 } # Mush -> Mush
@@ -2721,16 +2731,20 @@
 	link = { eu4 = 2919 v2 = 3584 } # Luziana -> Planalto
 	link = { eu4 = 4805 v2 = 3586 } # East Sibu -> Marudi
 	link = { eu4 = 882 eu4 = 4630 v2 = 3588 } # Mescalero, Natahende -> Ruidoso
-	link = { eu4 = 2756 v2 = 3591 v2 = 3697 } # Welayta -> Kaffa, Gambela
-	link = { eu4 = 1213 v2 = 3592 } # Shoa -> Debre Tabor
-	link = { eu4 = 4158 v2 = 3593 v2 = 3596 } # Janjero -> Chilga, Asosa
+	link = { eu4 = 4158 v2 = 3591 } # Janjero -> Kaffa
+	link = { eu4 = 1224 v2 = 3592 } # Gonder -> Debre Tabor
+	link = { eu4 = 2770 v2 = 3593 } # Agew -> Chilga
+	link = { eu4 = 2759 eu4 = 2758 v2 = 3595 } # Gambela, Illubabor -> Illuabor
+	link = { eu4 = 2763 v2 = 3596 v2 = 3697 } # Asosa -> Asosa, Gambela
 	link = { eu4 = 2484 v2 = 3600 } # Quileute -> Port Townsend
+	link = { eu4 = 4241 v2 = 3603 } # Wenden -> Jakobstadt
 	link = { eu4 = 4368 v2 = 3607 } # Scarborough -> York
 	link = { eu4 = 2422 eu4 = 4264 v2 = 3609 } # Veda-Suvar, Tetyushi -> Cheboksary
 	link = { eu4 = 2575 v2 = 3612 } # Naskapi -> North West River
 	link = { eu4 = 838 v2 = 3614 } # Mosquito -> San Andrés y Providencia
 	link = { eu4 = 2635 v2 = 3615 } # Chiapas -> Tenosique
 	link = { eu4 = 910 v2 = 3616 } # Chippewa -> Atikokan
+	link = { eu4 = 4535 v2 = 3619 } # Wilkimierz -> Shvenchonelyay
 	link = { eu4 = 276 v2 = 3620 } # Minsk -> Novogrudok
 	link = { eu4 = 770 v2 = 3621 } # Braslaw -> Vileyka
 	link = { eu4 = 2235 v2 = 3632 } # Sabzevar -> Namakzar
@@ -2747,7 +2761,6 @@
 	link = { eu4 = 4671 v2 = 3664 } # East Ereen -> Changchiakow
 	link = { eu4 = 4401 eu4 = 4400 eu4 = 1950 v2 = 3665 } # Arakan Mountains, Naga Hills, Meghalaya -> Thaungdut
 	link = { eu4 = 1983 v2 = 3667 } # Lolland -> Lolland
-	link = { eu4 = 4523 v2 = 3671 } # Inowroclaw -> Gschirnau
 	link = { eu4 = 4063 v2 = 3674 } # Karagwe -> Bukoba
 	link = { eu4 = 4077 v2 = 3675 } # Rukwa -> Sumbawanga
 	link = { eu4 = 4035 v2 = 3678 } # Ngindo -> Pemba
@@ -2756,7 +2769,7 @@
 	link = { eu4 = 4285 v2 = 3688 v2 = 3916 } # Baraimi Oasis -> al-Buraimi, al-Ain
 	link = { eu4 = 2322 v2 = 3693 } # Wadi Halfa -> Abarmurad
 	link = { eu4 = 2787 v2 = 3696 } # Hamasien -> Keren
-	link = { eu4 = 2801 v2 = 3702 } # Medwa -> al-Junaynah
+	link = { eu4 = 774 v2 = 3702 } # Al Junaynah -> al-Junaynah
 	link = { eu4 = 1209 v2 = 3706 v2 = 3820 } # Berbera -> Hargeisa, Burco
 	link = { eu4 = 2789 v2 = 3707 } # Las Khorey -> Laasqoray
 	link = { eu4 = 2785 eu4 = 2782 v2 = 3709 v2 = 3710 } # El Buur, Warsheikh -> Warshiiq, Jalalaqsi
@@ -2774,25 +2787,30 @@
 	link = { eu4 = 1835 v2 = 3743 } # Mino -> Gifu
 	link = { eu4 = 4614 v2 = 3748 } # Tunebo -> Arauca
 	link = { eu4 = 2910 eu4 = 2928 v2 = 3749 } # Pontal, Tucurui -> Tucuruí
-	link = { eu4 = 2279 v2 = 3758 } # Daura -> Namoda
-	link = { eu4 = 2292 v2 = 3765 v2 = 3844 } # Moshi -> Wa, Dapaong
-	link = { eu4 = 2238 v2 = 3766 } # Kantor -> Hombori
+	link = { eu4 = 1160 v2 = 3751 } # Bornu -> Garwa
+	link = { eu4 = 2283 v2 = 3755 } # Bedde -> Biu
+	link = { eu4 = 2279 v2 = 3757 } # Daura -> Katsina
+	link = { eu4 = 2270 v2 = 3761 } # Dallol -> Say
+	link = { eu4 = 2268 v2 = 3762 v2 = 3812 } # Aribanda -> Ayuru, Ansongo
+	link = { eu4 = 2259 v2 = 3766 } # Bara -> Hombori
+	link = { eu4 = 2250 v2 = 3767 } # Bendugu -> Zebala
+	link = { eu4 = 2238 v2 = 3779 v2 = 3780 v2 = 3817 } # Kantor -> Yimbering, Koniadj, Velingara
 	link = { eu4 = 2804 v2 = 3781 } # Guasipati -> Guasipati
 	link = { eu4 = 1132 v2 = 3788 } # Timbuktu -> Rharus
 	link = { eu4 = 4036 v2 = 3791 } # Wayao -> Metangula
+	link = { eu4 = 1213 v2 = 3792 } # Shoa -> Waliso
+	link = { eu4 = 1150 v2 = 3794 } # Zamfara -> Birmi
 	link = { eu4 = 4041 v2 = 3796 v2 = 3876 } # Kinga -> Ufakara, Mpanga
 	link = { eu4 = 4071 v2 = 3798 } # Buyogoma -> Tabora
 	link = { eu4 = 4057 v2 = 3799 v2 = 3940 } # Nyatura -> Kibaya, Moshi
 	link = { eu4 = 4048 v2 = 3806 } # Lomwe -> Makanjila
-	link = { eu4 = 1161 v2 = 3811 } # Bauchi -> Tessi
-	link = { eu4 = 2271 v2 = 3815 } # Azawagh -> Nakoni
-	link = { eu4 = 2267 v2 = 3816 v2 = 3971 } # Tenkodogo -> Kudugu, Kedugu
+	link = { eu4 = 2264 v2 = 3811 } # Hombori -> Tessi
+	link = { eu4 = 2273 v2 = 3815 } # Ader -> Nakoni
 	link = { eu4 = 1206 eu4 = 2786 v2 = 3818 } # Mayertern, Bosaso -> Boosaaso
 	link = { eu4 = 2788 v2 = 3819 } # Hafun -> Caluula
 	link = { eu4 = 2830 eu4 = 2833 v2 = 3823 } # Quero, Madre de Dios -> Manú
 	link = { eu4 = 4566 v2 = 3825 } # Kairwan -> il-Kaf
 	link = { eu4 = 4167 eu4 = 4168 eu4 = 4169 eu4 = 4569 v2 = 3826 } # High Atlas, High Atlas2, Aures, High Atlas3 -> Batnah
-	link = { eu4 = 2270 v2 = 3830 } # Dallol -> Kika
 	link = { eu4 = 2460 v2 = 3837 } # Saoura -> Rissani
 	link = { eu4 = 4562 v2 = 3838 } # Mers el Kebir -> Wajda
 	link = { eu4 = 1203 v2 = 3850 } # Malindi -> Witu
@@ -2802,22 +2820,28 @@
 	link = { eu4 = 4283 v2 = 3865 } # Shihr -> al-Shihr
 	link = { eu4 = 2773 v2 = 3870 } # Mora -> Djibuti
 	link = { eu4 = 1197 eu4 = 1199 v2 = 3875 } # Ujiji, Bagamoyo -> Mzizima
-	link = { eu4 = 1160 v2 = 3896 } # Bornu -> Dilbigni
+	link = { eu4 = 2240 v2 = 3886 v2 = 3985 } # Galam -> Auru, Bakel
+	link = { eu4 = 1161 v2 = 3890 } # Bauchi -> Jalingo
+	link = { eu4 = 2288 v2 = 3896 } # Yao -> Dilbigni
 	link = { eu4 = 2411 v2 = 3907 } # Mansur -> Bakhmut
 	link = { eu4 = 4542 v2 = 3908 } # Lubnie -> Priluki
 	link = { eu4 = 2126 v2 = 3914 } # Chuy -> Kochkor
 	link = { eu4 = 4066 v2 = 3917 } # Ndorwe -> Kabale
 	link = { eu4 = 606 v2 = 3925 } # Panduranga -> Di Linh
 	link = { eu4 = 2806 v2 = 3926 } # Riohacha -> Riohacha
+	link = { eu4 = 1249 v2 = 3927 } # Yola -> Gembu
+	link = { eu4 = 2757 v2 = 3930 } # Kaffa -> Sodo
 	link = { eu4 = 1207 v2 = 3937 } # Ogaden -> Jijiga
 	link = { eu4 = 2409 v2 = 3938 } # Bahmut -> Millerovo
 	link = { eu4 = 4735 v2 = 3946 } # Arborea -> Oristano
 	link = { eu4 = 785 v2 = 3949 } # Pehuenmapu -> Chod-Malal
 	link = { eu4 = 2768 v2 = 3953 } # Angot -> Dallol
-	link = { eu4 = 1142 v2 = 3957 } # Dendi -> Materi
+	link = { eu4 = 1136 v2 = 3957 } # Gurma -> Materi
 	link = { eu4 = 2790 v2 = 3958 } # Sanaag -> Maydh
 	link = { eu4 = 1168 v2 = 3965 } # Nsoyo -> Bembe
+	link = { eu4 = 2241 v2 = 3966 } # Beafada -> Boffa
 	link = { eu4 = 2793 v2 = 3967 } # Hargeisa -> Barbara
+	link = { eu4 = 1134 v2 = 3971 } # Jenne -> Kedugu
 	link = { eu4 = 860 v2 = 3973 } # Tepehuan -> Mapimí
 	link = { eu4 = 2629 eu4 = 4584 v2 = 3975 } # Coyolapan, Mitla -> Juchitán
 	link = { eu4 = 4050 v2 = 3977 v2 = 3978 } # Luangwa -> Mfuwe, Lundazi

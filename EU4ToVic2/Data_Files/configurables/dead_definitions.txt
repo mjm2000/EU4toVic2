@@ -354,7 +354,7 @@ link = { tag = MEN capital = 872 }
 link = { tag = MFA civilized = yes capital = 723 }
 link = { tag = MFY capital = 2115 }
 link = { tag = MGH primary_culture = maghrebi civilized = yes capital = 1680 }
-link = { tag = MIA primary_culture = cat government = theocracy civilized = yes capital = 1767 }
+link = { tag = MIA primary_culture = cat_culture government = theocracy civilized = yes capital = 1767 }
 link = { tag = MIR capital = 2115 }
 link = { tag = MJP capital = 1418 }
 link = { tag = MKS capital = 1430 }

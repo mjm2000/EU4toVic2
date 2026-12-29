@@ -7331,7 +7331,7 @@ non_human = { #More names allover
 
 		last_names = { Glitterhoof Sparklemane Moontail Opaleye Silvercoat Goldmuzzle }
 	}
-	cat = {
+	cat_culture = {
 		color = { 25 75 25}
 		radicalism = 100
 		primary = MIA

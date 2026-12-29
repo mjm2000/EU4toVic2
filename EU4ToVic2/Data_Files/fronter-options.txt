@@ -194,6 +194,31 @@ option = {
 	}
 }
 option = {
+	name = map_cleanup
+	displayName = CLEANUP
+	tooltip = CLEANUPTIP
+	radioSelector = {
+		radioOption = {
+			name = 1
+			displayName = CLEANUP1
+			tooltip = CLEANUP1TIP
+			default = true
+		}
+		radioOption = {
+			name = 2
+			displayName = CLEANUP2
+			tooltip = CLEANUP2TIP
+			default = false
+		}
+		radioOption = {
+			name = 3
+			displayName = CLEANUP3
+			tooltip = CLEANUP3TIP
+			default = false
+		}
+	}
+}
+option = {
 	name = randomise_rgos
 	displayName = RGO
 	tooltip = RGOTIP

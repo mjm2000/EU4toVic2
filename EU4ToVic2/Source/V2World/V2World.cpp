@@ -3,12 +3,14 @@
 #include "../Helpers/TechValues.h"
 #include "../Mappers/Pops/CustomPopShaping.h"
 #include "../Mappers/Pops/PopMapper.h"
+#include "../Mappers/ProvinceAdjacency/ProvinceAdjacencyMapper.h"
 #include "../Mappers/TechGroups/TechGroupsMapper.h"
 #include "CommonFunctions.h"
 #include "Configuration.h"
 #include "CultureGroups/CultureGroup.h"
 #include "Flags/Flags.h"
 #include "Log.h"
+#include "MapCleaner/MapCleaner.h"
 #include "OSCompatibilityLayer.h"
 #include <algorithm>
 #include <cfloat>
@@ -68,6 +70,11 @@ V2::World::World(const EU4::World& sourceWorld,
 
 	Log(LogLevel::Info) << "-> Converting Provinces";
 	convertProvinces(sourceWorld, techGroupsMapper, sourceWorld.getRegions());
+	if (theConfiguration.getMapCleanup() != Configuration::MAPCLEANUP::None)
+	{
+		Log(LogLevel::Info) << "-> Straightening Borders";
+		cleanUpMap();
+	}
 	Log(LogLevel::Progress) << "53 %";
 
 	Log(LogLevel::Info) << "-> Cataloguing Invasive Fauna";
@@ -169,6 +176,71 @@ V2::World::World(const EU4::World& sourceWorld,
 	output(converterVersion, sourceWorld.getEU4Localization());
 
 	Log(LogLevel::Info) << "*** Goodbye, Vicky 2, and godspeed. ***";
+}
+
+void V2::World::cleanUpMap()
+{
+	auto mapFolder = theConfiguration.getVic2Path() / "map";
+	if (!commonItems::DoesFileExist(mapFolder / "provinces.bmp"))
+		mapFolder = theConfiguration.getVanillaVic2Path() / "map";
+	const mappers::ProvinceAdjacencyMapper adjacencyMapper(mapFolder);
+	if (adjacencyMapper.getBorders().empty())
+	{
+		Log(LogLevel::Warning) << "Could not read the map in " << mapFolder.string() << ", borders stay as they are.";
+		return;
+	}
+
+	std::map<int, MapCleaner::Land> lands;
+	std::set<std::set<int>> states;
+	for (const auto& [provinceID, province]: provinces)
+	{
+		if (province->getEU4IDs().empty() || !countries.contains(province->getOwner()))
+			continue;
+		lands.emplace(provinceID, MapCleaner::Land{province->getOwner(), province->getContinent(), province->isCoastal()});
+		states.insert(stateMapper.getAllProvincesInState(provinceID));
+	}
+	std::map<std::string, int> capitals;
+	for (const auto& [tag, country]: countries)
+		if (const auto& capital = lands.find(country->getCapital()); capital != lands.end() && capital->second.owner == tag)
+			capitals.emplace(tag, country->getCapital());
+
+	MapCleaner cleaner(lands, adjacencyMapper.getBorders(), {states.begin(), states.end()}, capitals);
+	const auto changes = cleaner.clean(
+		 theConfiguration.getMapCleanup() == Configuration::MAPCLEANUP::Strong ? MapCleaner::STRENGTH::Strong : MapCleaner::STRENGTH::Light);
+
+	for (const auto& [provinceID, newOwner]: changes)
+	{
+		const auto& province = provinces.at(provinceID);
+		const auto oldOwner = province->getOwner();
+		Log(LogLevel::Debug) << "Province " << provinceID << " (" << province->getName() << ") goes from " << oldOwner << " to " << newOwner;
+		countries.at(oldOwner)->removeProvinceID(provinceID);
+		countries.at(newOwner)->addProvince(province);
+		province->setOwner(newOwner);
+		province->setController(newOwner);
+
+		// The border has always been there: the old owner forgets the place, the new one considers it its own.
+		auto cores = province->getCores();
+		cores.erase(oldOwner);
+		cores.insert(newOwner);
+		province->replaceCores(cores);
+	}
+	// It becomes part of the new owner's state next door, colonial or not.
+	for (const auto& [provinceID, newOwner]: changes)
+	{
+		for (const auto& neighborID: stateMapper.getAllProvincesInState(provinceID))
+		{
+			const auto& neighbor = provinces.find(neighborID);
+			if (neighbor == provinces.end() || changes.contains(neighborID) || neighbor->second->getOwner() != newOwner)
+				continue;
+			provinces.at(provinceID)->setColonial(neighbor->second->getColonyLevel());
+			provinces.at(provinceID)->setTerritorialCore(neighbor->second->isTerritorialCore());
+			break;
+		}
+	}
+
+	const auto& counts = cleaner.getCounts();
+	Log(LogLevel::Info) << "<> " << changes.size() << " provinces changed hands: " << counts.pockets << " in pockets, " << counts.states
+							  << " in shared states, " << counts.spikes << " in spikes.";
 }
 
 void V2::World::distributeVNColonies()
@@ -309,11 +381,30 @@ void V2::World::addReligionCulture()
 void V2::World::convertCountryFlags()
 {
 	const auto& theFlags = countryFlags.getFlags();
+
+	// A later start marks the same missions as completed for everybody. Those say nothing about a country.
+	std::map<std::string, size_t> missionCounts;
+	size_t sourceCountries = 0;
+	for (const auto& country: countries)
+		if (const auto& srcCountry = country.second->getSourceCountry(); srcCountry)
+		{
+			++sourceCountries;
+			for (const auto& mission: srcCountry->getCompletedMissions())
+				++missionCounts[mission];
+		}
+
 	for (const auto& country: countries)
 	{
 		if (const auto& srcCountry = country.second->getSourceCountry(); srcCountry)
 		{
-			for (const auto& flag: srcCountry->getFlags())
+			// missions and government reforms can be mapped as mission_NAME and reform_NAME
+			auto sourceFlags = srcCountry->getFlags();
+			for (const auto& mission: srcCountry->getCompletedMissions())
+				if (missionCounts[mission] * 2 <= sourceCountries || missionCounts[mission] == 1)
+					sourceFlags.insert("mission_" + mission);
+			for (const auto& reform: srcCountry->getReforms())
+				sourceFlags.insert("reform_" + reform);
+			for (const auto& flag: sourceFlags)
 			{
 				if (auto flagRangeItr = theFlags.equal_range(flag); flagRangeItr.first != theFlags.end())
 				{
@@ -2446,7 +2537,107 @@ void V2::World::copyGfmFiles() const
 		throw std::runtime_error("Could not update 0_Names.csv!");
 	namesOut << names.str();
 	namesOut.close();
+	dropLeftoverGfmNames(out / "localisation");
+
+	// Some of our events turn a nation into one that is only there if the save had it. Vic2 has no answer to a missing one, so those events go.
+	for (const auto* file: {"converterEvents.txt", "nationalconverter.txt", "postColonial.txt"})
+	{
+		std::ifstream eventsIn(out / "events" / file);
+		if (!eventsIn.is_open())
+			continue;
+		const std::regex changeTag(R"(\bchange_tag\s*=\s*([A-Z][A-Z0-9]{2})\b)");
+		std::string kept;
+		std::string event;
+		auto missingTag = false;
+		while (std::getline(eventsIn, line))
+		{
+			event += line + "\n";
+			if (std::smatch match; std::regex_search(line, match, changeTag) && !countries.contains(match[1].str()))
+				missingTag = true;
+			if (!line.starts_with("}")) // the end of an event is the only bracket without indentation
+				continue;
+			if (!missingTag)
+				kept += event;
+			event.clear();
+			missingTag = false;
+		}
+		eventsIn.close();
+		std::ofstream eventsOut(out / "events" / file);
+		eventsOut << kept << event;
+	}
 	// No hybridization.txt here: Vic2ToHoI4 takes its presence for an HPM map.
+}
+
+// Vic2 keeps the first text it finds for a key, going through the files by name. GFM's 000_*.csv come before our 0_*.csv
+// and still name nations which GFM no longer has: our Salish would be called Salzburg.
+void V2::World::dropLeftoverGfmNames(const std::filesystem::path& localisationPath)
+{
+	const auto readTexts = [](const std::filesystem::path& file) {
+		std::map<std::string, std::string> texts;
+		std::ifstream in(file);
+		std::string line;
+		while (std::getline(in, line))
+		{
+			const auto keyEnd = line.find(';');
+			if (keyEnd == std::string::npos || keyEnd == 0 || line[0] == '#')
+				continue;
+			texts.emplace(line.substr(0, keyEnd), line.substr(keyEnd + 1, line.find(';', keyEnd + 1) - keyEnd - 1));
+		}
+		return texts;
+	};
+	const std::set<std::string> ourFiles = {"0_Names.csv", "0_ProvinceNames.csv"};
+	std::map<std::string, std::string> ourTexts;
+	for (const auto& file: ourFiles)
+		ourTexts.merge(readTexts(localisationPath / file));
+	ourTexts.erase("KEY"); // the header
+
+	std::vector<std::filesystem::path> otherFiles;
+	std::set<std::string> reusedTags; // the names of governments go as well when the tag was another nation
+	for (const auto& file: commonItems::GetAllFilesInFolder(localisationPath))
+	{
+		if (ourFiles.contains(file.string()))
+			continue;
+		otherFiles.push_back(file);
+		if (file.string().starts_with("0_z_GFM_"))
+			continue;
+		for (const auto& [key, text]: readTexts(localisationPath / file))
+		{
+			if (const auto ours = ourTexts.find(key); key.size() == 3 && ours != ourTexts.end() && ours->second != text)
+				reusedTags.insert(key);
+		}
+	}
+
+	std::set<std::string> governments;
+	std::ifstream governmentsFile(localisationPath.parent_path() / "common/governments.txt");
+	std::string line;
+	while (std::getline(governmentsFile, line))
+	{
+		if (const auto nameEnd = line.find_first_of(" =\t"); nameEnd != std::string::npos && nameEnd > 0 && line.find('{') != std::string::npos)
+			governments.insert(line.substr(0, nameEnd));
+	}
+
+	for (const auto& file: otherFiles)
+	{
+		std::ifstream in(localisationPath / file, std::ios::binary);
+		std::string kept;
+		bool dropped = false;
+		while (std::getline(in, line))
+		{
+			const auto key = line.substr(0, line.find(';'));
+			if (ourTexts.contains(key) ||
+				 (key.size() > 4 && key[3] == '_' && reusedTags.contains(key.substr(0, 3)) && governments.contains(key.substr(4))))
+			{
+				dropped = true;
+				continue;
+			}
+			kept += line;
+			if (!in.eof())
+				kept += '\n';
+		}
+		in.close();
+		if (dropped)
+			std::ofstream(localisationPath / file, std::ios::binary) << kept;
+	}
 }
 
 void V2::World::copyHpmFiles() const

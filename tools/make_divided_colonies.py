@@ -78,7 +78,7 @@ RELIGIONS = {"baptist": ("Baptist", 84), "quaker": ("Quaker", 85), "methodist": 
 
 # DC tag -> (Vic2 tag, GFM tag if another)
 COUNTRIES = {
-    "ACD": "ACA", "ALK": "LSK", "ERU": "RPL", "ATC": "CRB", "BLV": "BOL", "CTR": "COS", "DOM": "DOM", "ECU": "ECU", "ELS": "ELS", "ENI": "MSK",
+    "ACD": "ACA", "ALK": "LSK", "ERU": "RPL", "ATC": "CRB", "BLV": "BOL", "CTR": "COS", "DOM": "DOM", "ECU": "ECU", "DIX": "CSA", "FST": "FSA", "ELS": "ELS", "ENI": "MSK",
     "EOE": "UOR", "GCL": "GCO", "GTL": "GUA", "GYA": "GUY", "NGY": "SUR", "HND": "HON", "ILN": "UIL", "MRT": "MRU", "NEG": "NEN", "NFL": "NEW",
     "ENY": "UNY", "NRG": "NIC", "PBC": "PBC", "PGN": "PTG", "PMN": "MGR", "PMR": "MAR", "PMT": "MGO", "RGR": "RGR",
     "RGS": "RGS", "SAF": "SAF", "TXS": "TEX", "URU": "URU", "YUC": "YUC", "VAS": "NOV",

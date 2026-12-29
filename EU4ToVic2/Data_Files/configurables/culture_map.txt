@@ -792,7 +792,7 @@ link = { vic2 = gutian eu4 = gutian }
 link = { vic2 = polar_bears eu4 = jan_mayenese eu4 = bear }
 link = { vic2 = red_panda eu4 = red_panda }
 link = { vic2 = horse eu4 = equine eu4 = horse }
-link = { vic2 = cat eu4 = cat }
+link = { vic2 = cat_culture eu4 = cat }
 link = { vic2 = dog_culture eu4 = dog_culture }
 link = { vic2 = duck_culture eu4 = duck_culture }
 link = { vic2 = dragon_culture eu4 = dragon_culture }

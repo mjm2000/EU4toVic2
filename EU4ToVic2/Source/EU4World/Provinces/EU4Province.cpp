@@ -14,6 +14,10 @@ EU4::Province::Province(const std::string& numString, std::istream& theStream)
 
 	num = 0 - stoi(numString);
 
+	// EU4 sometimes loses the religion of a province that was just converted. Fall back on what it was before.
+	if ((religion.empty() || religion == "noreligion") && !culture.empty() && !originalReligion.empty())
+		religion = provinceHistory.getLastReligion().value_or(originalReligion);
+
 	if (!provinceHistory.hasInitializedHistory() && !culture.empty() && !religion.empty())
 	{
 		// recover from broken save data.

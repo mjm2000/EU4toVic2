@@ -84,6 +84,7 @@ class Country: commonItems::parser
 	[[nodiscard]] auto getReactionary() const { return reactionary; }
 	[[nodiscard]] auto getLiberal() const { return liberal; }
 	[[nodiscard]] auto getFlags() const { return flags; }
+	[[nodiscard]] const auto& getCompletedMissions() const { return completedMissions; }
 	[[nodiscard]] auto getPossibleDaimyo() const { return possibleDaimyo; }
 	[[nodiscard]] auto getPossibleShogun() const { return possibleShogun; }
 	[[nodiscard]] const auto& getGovernment() const { return government; }
@@ -177,6 +178,7 @@ class Country: commonItems::parser
 	double political_parties = 0;
 
 	std::set<std::string> flags;
+	std::set<std::string> completedMissions;
 	std::set<std::string> modifiers;
 	bool possibleDaimyo = false;
 	bool possibleShogun = false;

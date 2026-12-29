@@ -59,7 +59,7 @@ void EU4::ProvinceHistory::registerKeys()
 				ownershipHistory.emplace_back(std::make_pair(theDate, dateChange.changeValue));
 			else if (dateChange.changeType == "culture")
 				cultureHistory.emplace_back(std::make_pair(theDate, dateChange.changeValue));
-			else if (dateChange.changeType == "religion")
+			else if (dateChange.changeType == "religion" && dateChange.changeValue != "noreligion") // a save glitch, keep the last real one.
 				religionHistory.emplace_back(std::make_pair(theDate, dateChange.changeValue));
 	});
 	registerRegex(commonItems::catchallRegex, commonItems::ignoreItem);

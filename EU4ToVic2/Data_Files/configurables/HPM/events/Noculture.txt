@@ -1937,7 +1937,7 @@ country_event = {
  trigger = {
   OR = { primary_culture = noculture primary_culture = dummy }
   total_pops = 1 capital_scope = {
-   pop_majority_culture = cat
+   pop_majority_culture = cat_culture
   }
  }
  
@@ -1947,7 +1947,7 @@ country_event = {
  
  option = {
   name = EVTOPTA000002
-  primary_culture = cat
+  primary_culture = cat_culture
  }
 }
 

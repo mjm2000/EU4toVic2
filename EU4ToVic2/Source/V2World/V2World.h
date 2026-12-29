@@ -139,6 +139,7 @@ class World
 	void convertCountryFlags();
 	void updateDeadNations();
 	void copyHpmFiles() const;
+	static void dropLeftoverGfmNames(const std::filesystem::path& localisationPath);
 	void copyGfmFiles() const;
 	void copyAmericanRepublic() const;
 	void hideVanillaHistory() const;
@@ -150,6 +151,7 @@ class World
 	std::string customizeFile(const std::string& filePath, const std::regex& oldRegex, const std::string& newString);
 	void outputDynamicContent() const;
 	void distributeVNColonies();
+	void cleanUpMap();
 	void addSetupDecisions();
 
 	mappers::ProvinceMapper provinceMapper;

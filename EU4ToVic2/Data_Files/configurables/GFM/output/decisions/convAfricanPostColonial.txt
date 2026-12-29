@@ -466,7 +466,7 @@ political_decisions = {
 					tag = GNE
 					exists = no
 				}
-				capital = 1879
+				capital = 1880
 				government = democracy
 				primary_culture = dummy
 			}
@@ -759,7 +759,7 @@ political_decisions = {
 				add_core = GHN
 				remove_core = TOG
 			}
-			1961 = {
+			1943 = {
 				add_core = NGR
 				remove_core = CMR
 			}

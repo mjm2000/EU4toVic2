@@ -3254,7 +3254,7 @@ non_human = {
 		first_names = { "Spot" "Star" "Spirit" "Blaze" "Lucky" "Chief" "Rain" "Stormy" "Duke" "Traveler" "Clever Hans" "Dreamer" "Midnight" "Twilight" "Arion" "Carlos" "Triumph" }
 		last_names = { "Glitterhoof" "Sparklemane" "Moontail" "Opaleye" "Silvercoat" "Goldmuzzle" }
 	}
-	cat = {
+	cat_culture = {
 		color = { 25 75 25 }
 		radicalism = 100
 		primary = MIA
@@ -4250,7 +4250,12 @@ zzz_religions = {
 		first_names = { "FNU" }
 		last_names = { "LNU" }
 	}
-	zzz_religion_fetishist = {
+	zzz_religion_taiping = {
+		color = { 0 0 0 }
+		first_names = { "FNU" }
+		last_names = { "LNU" }
+	}
+	zzz_religion_anglican = {
 		color = { 0 0 0 }
 		first_names = { "FNU" }
 		last_names = { "LNU" }
@@ -4265,17 +4270,12 @@ zzz_religions = {
 		first_names = { "FNU" }
 		last_names = { "LNU" }
 	}
-	zzz_religion_pagan_religion_reformed = {
+	zzz_religion_confucian = {
 		color = { 0 0 0 }
 		first_names = { "FNU" }
 		last_names = { "LNU" }
 	}
-	zzz_religion_taiping = {
-		color = { 0 0 0 }
-		first_names = { "FNU" }
-		last_names = { "LNU" }
-	}
-	zzz_religion_anglican = {
+	zzz_religion_fetishist = {
 		color = { 0 0 0 }
 		first_names = { "FNU" }
 		last_names = { "LNU" }
@@ -4285,12 +4285,12 @@ zzz_religions = {
 		first_names = { "FNU" }
 		last_names = { "LNU" }
 	}
-	zzz_religion_siberian_pagan_reformed = {
+	zzz_religion_pagan_religion_reformed = {
 		color = { 0 0 0 }
 		first_names = { "FNU" }
 		last_names = { "LNU" }
 	}
-	zzz_religion_confucian = {
+	zzz_religion_siberian_pagan_reformed = {
 		color = { 0 0 0 }
 		first_names = { "FNU" }
 		last_names = { "LNU" }

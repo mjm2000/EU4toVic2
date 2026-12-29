@@ -84,7 +84,11 @@ class Provinces:
             if g not in G.name or not G.size[g]: return False
             if g in V.sea or g in G.sea: return g in V.sea and g in G.sea
             o = self.ov[g]
-            return same_name(name, self.name(g)) or same_name(name, G.name[g]) or o.get(g, 0) / sum(o.values()) > .5
+            if o.get(g, 0) / sum(o.values()) > .5: return True
+            if g in (5, 2244, 2336): return True  # the Aleutians, the Cocos Islands and Easter Island were only moved a bit
+            # definition.csv keeps the old name when GFM reuses a number elsewhere: 468 is Avignon there, but lies in Greenland
+            if g in V.name and V.size[g] and np.hypot(V.cx[g] - G.cx[g], V.cy[g] - G.cy[g]) > 150: return same_name(name, self.name(g))
+            return same_name(name, self.name(g)) or same_name(name, G.name[g])
 
         links, moved = [], {}
         for e, v, c, allv in hpm:
@@ -239,6 +243,8 @@ RENAMED = {"KER": "CRN", "NAP": "NPL", "NJR": "NJN", "TGT": "TUG", "KAT": "KUT",
            "TAB": "TBA", "SOO": "SOC", "LUZ": "LUS"}
 # EU4 nations to link differently than for vanilla
 EU4_LINKS = {"AUH": "KUK", "KRK": "KRN", "KBU": "GBU", "JOL": "WOL"}
+# EU4 nations whose tag in our mod is that of another nation in GFM (Badibu, Inner Mongolia, Guyana...)
+WRONG = {"BTL": "BTL", "MKU": "MKU", "IMG": "IMG", "KUB": "KUB", "ANG": "AMA"}
 # EU4 names which only by chance are those of GFM nations
 NOT_ALIKE = {"FRA", "SPA", "HES", "UKR"}
 # tags which stand for another nation in GFM than in our mod
@@ -287,7 +293,7 @@ def countries():
             if x in EU4_LINKS and EU4_LINKS[x] in gt: new = EU4_LINKS[x]
             elif t in clash and not (named and close(named, gl.get(t, gt[t]))): new = move[t]
             elif t in move and t not in clash: new = move[t]
-            elif t in gt and t not in bt and named and not close(named, gt[t]) and not close(named, gl.get(t, "")):
+            elif t in gt and (WRONG.get(x) == t or t not in bt and named and not close(named, gt[t]) and not close(named, gl.get(t, ""))):
                 # tag made up on the fly for vanilla, which is somebody else in GFM
                 hit = byname.get(norm(named))
                 if len(x) == 3 or not x.startswith(("k_", "e_", "d_", "c_")):
@@ -314,6 +320,9 @@ def countries():
     for l in read(CONF / "DividedColonies/country_mappings.txt").splitlines():
         m = re.search(r"v2 = (\w+)", l)
         if m and m[1] in move: l = l.replace("v2 = " + m[1], "v2 = " + move[m[1]])
+        # GFM's GUY is Suriname and its SUR is Surakarta
+        for t, v in {"GYA": "AMA", "NGY": "GUY"}.items():
+            if re.search(rf"eu4 = {t}\b", l): l = re.sub(r"v2 = \w+", "v2 = " + v, l, count=1)
         o.append(l)
     write(OUT / "DividedColonies/country_mappings.txt", NOTE + "\n".join(o) + "\n")
     # nations of ours that got a tag GFM hasn't: they need the name and files our tag had

@@ -10,13 +10,15 @@ link = { eu4 = BLV v2 = BOL } # Bolivia
 link = { eu4 = CTR v2 = COS } # Costa Rica
 link = { eu4 = DOM v2 = DOM } # Dominican Republic
 link = { eu4 = ECU v2 = ECU } # Ecuador
+link = { eu4 = DIX v2 = CSA } # Dixie
+link = { eu4 = FST v2 = FSA } # Free States of America
 link = { eu4 = ELS v2 = ELS } # El Salvador
 link = { eu4 = ENI v2 = MSK } # Mosquito Coast
 link = { eu4 = EOE v2 = UOR } # Oregon Country
 link = { eu4 = GCL v2 = GCO } # Gran Colombia
 link = { eu4 = GTL v2 = GUA } # Guatemala
-link = { eu4 = GYA v2 = GUY } # Guyana
-link = { eu4 = NGY v2 = SUR } # Suriname
+link = { eu4 = GYA v2 = AMA } # Guyana
+link = { eu4 = NGY v2 = GUY } # Suriname
 link = { eu4 = HND v2 = HON } # Honduras
 link = { eu4 = ILN v2 = UIL } # Illinois Country
 link = { eu4 = MRT v2 = MRU } # Maritime Union

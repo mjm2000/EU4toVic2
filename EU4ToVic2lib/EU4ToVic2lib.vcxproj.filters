@@ -172,6 +172,9 @@
     <Filter Include="Mappers\AfricaReset">
       <UniqueIdentifier>{5da7e22f-f31c-4b28-bf04-c03fc40956d0}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Mappers\ProvinceAdjacency">
+      <UniqueIdentifier>{f6f195c8-6306-4a79-9dfd-ed544b9bb5c2}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Mappers\AcceptedCultureThresholds">
       <UniqueIdentifier>{66df88a2-49af-403c-8d67-c36700d8d270}</UniqueIdentifier>
     </Filter>
@@ -237,6 +240,9 @@
     </Filter>
     <Filter Include="Vic2World\State">
       <UniqueIdentifier>{126e8a5a-7ee3-4111-abee-ab2cccab703f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Vic2World\MapCleaner">
+      <UniqueIdentifier>{49aeb4b7-b0ce-4ff2-bd7b-acfa9c0e11d4}</UniqueIdentifier>
     </Filter>
     <Filter Include="Vic2World\Flags">
       <UniqueIdentifier>{3bb970a7-fc99-4ed9-ab76-c1cd78287994}</UniqueIdentifier>
@@ -630,6 +636,9 @@
     <ClCompile Include="..\EU4ToVic2\Source\Mappers\AfricaReset\AfricaResetMapper.cpp">
       <Filter>Mappers\AfricaReset</Filter>
     </ClCompile>
+    <ClCompile Include="..\EU4ToVic2\Source\Mappers\ProvinceAdjacency\ProvinceAdjacencyMapper.cpp">
+      <Filter>Mappers\ProvinceAdjacency</Filter>
+    </ClCompile>
     <ClCompile Include="..\EU4ToVic2\Source\Mappers\AcceptedCultureThresholds\AcceptedCultureThresholdsMapper.cpp">
       <Filter>Mappers\AcceptedCultureThresholds</Filter>
     </ClCompile>
@@ -785,6 +794,9 @@
     </ClCompile>
     <ClCompile Include="..\EU4ToVic2\Source\V2World\State\State.cpp">
       <Filter>Vic2World\State</Filter>
+    </ClCompile>
+    <ClCompile Include="..\EU4ToVic2\Source\V2World\MapCleaner\MapCleaner.cpp">
+      <Filter>Vic2World\MapCleaner</Filter>
     </ClCompile>
     <ClCompile Include="..\EU4ToVic2\Source\V2World\Flags\Flags.cpp">
       <Filter>Vic2World\Flags</Filter>
@@ -1195,6 +1207,9 @@
     <ClInclude Include="..\EU4ToVic2\Source\Mappers\AfricaReset\AfricaResetMapper.h">
       <Filter>Mappers\AfricaReset</Filter>
     </ClInclude>
+    <ClInclude Include="..\EU4ToVic2\Source\Mappers\ProvinceAdjacency\ProvinceAdjacencyMapper.h">
+      <Filter>Mappers\ProvinceAdjacency</Filter>
+    </ClInclude>
     <ClInclude Include="..\EU4ToVic2\Source\Mappers\AcceptedCultureThresholds\AcceptedCultureThresholdsMapper.h">
       <Filter>Mappers\AcceptedCultureThresholds</Filter>
     </ClInclude>
@@ -1302,6 +1317,9 @@
     </ClInclude>
     <ClInclude Include="..\EU4ToVic2\Source\V2World\State\State.h">
       <Filter>Vic2World\State</Filter>
+    </ClInclude>
+    <ClInclude Include="..\EU4ToVic2\Source\V2World\MapCleaner\MapCleaner.h">
+      <Filter>Vic2World\MapCleaner</Filter>
     </ClInclude>
     <ClInclude Include="..\EU4ToVic2\Source\V2World\Flags\Flags.h">
       <Filter>Vic2World\Flags</Filter>
