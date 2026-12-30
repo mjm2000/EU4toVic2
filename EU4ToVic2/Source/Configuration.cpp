@@ -136,6 +136,11 @@ void Configuration::instantiate(std::istream& theStream,
 		greatGame = greatGameString == "yes";
 		Log(LogLevel::Info) << "Great Game: " << greatGameString;
 	});
+	registerKeyword("history_decisions", [this](std::istream& theStream) {
+		const auto historyDecisionsString = commonItems::getString(theStream);
+		historyDecisions = historyDecisionsString == "yes";
+		Log(LogLevel::Info) << "History Decisions: " << historyDecisionsString;
+	});
 	registerKeyword("test_mod", [this](std::istream& theStream) {
 		const auto testModString = commonItems::getString(theStream);
 		testMod = testModString == "yes";

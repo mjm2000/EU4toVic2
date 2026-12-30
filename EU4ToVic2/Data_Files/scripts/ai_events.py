@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Writes Victoria 2 events about the EU4 history of a converted save, using the Claude Code command line.
 
-    ai_events.py MOD_FOLDER [--history yes|no] [--spring yes|no] [--great-game yes|no] [--prompt TEXT]
-                 [--countries N] [--events N] [--model NAME] [--fresh] [--show-facts]
+    ai_events.py MOD_FOLDER [--history yes|no] [--spring yes|no] [--great-game yes|no] [--decisions yes|no]
+                 [--prompt TEXT] [--countries N] [--events N] [--model NAME] [--fresh] [--show-facts]
 
 MOD_FOLDER is the converter's output, in output/ or in Victoria 2/mod. Run it again any time: finished
 countries come from MOD_FOLDER/ai_events, so an interrupted run goes on where it stopped.
 What is not given on the command line comes from the converter's configuration.txt, if that is in the current folder.
 
 Claude never writes script. It picks from the fixed lists of conditions and effects below, and everything it
-picks is checked here before it is turned into an event. In the storylines of storylines.py it only writes the words.
+picks is checked here before it is turned into an event. In the storylines of storylines.py and the decisions
+of decisions.py it only writes the words.
 """
 import argparse, collections, concurrent.futures, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -17,7 +18,8 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I leaves it out
 import storylines
-from vic2mod import (EVENT_FILE, STYLE, TEXT_FILE, Bad, Mod, Problem, alike, as_date, coloured, log, need, plain, read, readable, settings,
+from decisions import decisions
+from vic2mod import (DECISION_FILE, EVENT_FILE, STYLE, TEXT_FILE, Bad, Mod, Problem, alike, as_date, coloured, log, need, plain, read, readable, settings,
                      values, year)
 
 FIRST_ID = 83500000
@@ -545,7 +547,7 @@ def used_ids(mod):
     return ids
 
 
-def write_mod(mod, finished, stories):
+def write_mod(mod, finished, stories, lists=()):
     """Writes all events into the mod, and a list of them for people. Returns how many there are."""
     taken, number = used_ids(mod), FIRST_ID
     scripts, lines, overview = [], [], []
@@ -568,9 +570,16 @@ def write_mod(mod, finished, stories):
         lines += texts
         overview += listed
         number += len(story.pages)
+    chosen = []
+    for story in lists:
+        script, texts, listed = story.write_decisions()
+        chosen.append(script)
+        lines += texts
+        overview += listed
     # The same text for every language, the game shows nothing for an empty one.
     table = "".join(";".join([key] + [text] * 13 + ["x"]) + "\n" for key, text in lines)
     for name, content in ((EVENT_FILE, "# Written by ai_events.py, which replaces this file when it runs again.\n\n" + "\n".join(scripts)),
+                          (DECISION_FILE, "# Written by ai_events.py, which replaces this file when it runs again.\npolitical_decisions = {\n" + "\n".join(chosen) + "}\n"),
                           (TEXT_FILE, table)):
         path = mod.folder / name
         path.parent.mkdir(exist_ok=True)
@@ -578,7 +587,7 @@ def write_mod(mod, finished, stories):
     (mod.folder / "ai_events").mkdir(exist_ok=True)
     (mod.folder / "ai_events/list.txt").write_text(
         "To see an event at once, play as its country, open the game's console and type: event NUMBER\n\n" + "\n".join(overview) + "\n", "utf-8")
-    return len(overview)
+    return len(overview) - sum(len(story.pages) for story in lists)
 
 
 def cached(mod, name, prompt, args, write):
@@ -653,8 +662,10 @@ def run(args):
     all_facts = [Facts(mod, tag) for tag in tags]
     lines_of = lambda tag: Facts(mod, tag).lines
     stories = (storylines.spring(mod, lines_of) if args.spring else []) + (storylines.great_game(mod, lines_of) if args.great_game else [])
+    lists = [decisions(mod, Facts(mod, tag)) for tag in mod.largest(4 * args.countries)] if args.decisions else []
+    lists = [story for story in lists if story]
     if args.show_facts:
-        for lines in [f.lines for f in all_facts] + [[s.prompt(args.prompt)] for s in stories]:
+        for lines in [f.lines for f in all_facts] + [[s.prompt(args.prompt)] for s in stories + lists[:args.countries]]:
             print("\n".join(lines), end="\n\n")
         return 0
     claude, results = None, {}
@@ -662,16 +673,16 @@ def run(args):
         try:
             claude = find_claude()
         except Problem as why:
-            if not stories:
+            if not stories + lists:
                 raise
-            log(f"{why} The storylines get their built-in words.", "WARNING")
+            log(f"{why} The storylines and decisions get their built-in words.", "WARNING")
     if claude:
         if args.prompt:
             log(f"Your wishes for the events: {args.prompt}")
         log(f"Writing events for {', '.join(mod.name(t) for t in tags)}")
         with concurrent.futures.ThreadPoolExecutor(4) as pool:
             jobs = {pool.submit(events_for, facts, kinds_for(i, args.events), args, claude, world): facts.tag for i, facts in enumerate(all_facts)}
-            jobs.update({pool.submit(tell, story, args, claude): story for story in stories})
+            jobs.update({pool.submit(tell, story, args, claude): story for story in stories + lists[:args.countries]})
             for job in concurrent.futures.as_completed(jobs):
                 what = jobs[job]
                 name = mod.name(what) if isinstance(what, str) else what.title
@@ -687,10 +698,10 @@ def run(args):
         fresh = [e for e in results.get(facts.tag) or [] if not any(alike(e["text"], o["text"]) for o in told)]
         if fresh:
             finished.append((facts, fresh))
-    if not finished and not stories:
-        raise Problem("Claude wrote no usable events.")
-    count = write_mod(mod, finished, stories)
-    log(f"Added {count} events to {EVENT_FILE}. They are listed in ai_events/list.txt.")
+    if not finished and not stories and not lists:
+        raise Problem("Claude wrote no usable events." if args.history else "The save has nothing to write about.")
+    count = write_mod(mod, finished, stories, lists)
+    log(f"Added {count} events to {EVENT_FILE}{f' and decisions for {len(lists)} countries' if lists else ''}. They are listed in ai_events/list.txt.")
     if len(finished) < len(all_facts):
         log("Some countries are missing. Run scripts/ai_events.py on the mod again to fill them in.", "WARNING")
     return 0
@@ -702,7 +713,8 @@ def arguments():
     parser.add_argument("mod", help="folder of the converted mod")
     for flag, option, text in (("--history", "ai_events", "events about the history of the largest countries, written by Claude"),
                                ("--spring", "spring_of_nations", "storyline: peoples rise against the large countries"),
-                               ("--great-game", "great_game", "storyline: the two strongest powers compete over their neighbours")):
+                               ("--great-game", "great_game", "storyline: the two strongest powers compete over their neighbours"),
+                               ("--decisions", "history_decisions", "decisions that name the rulers and wars of the large countries")):
         parser.add_argument(flag, choices=["yes", "no"], default=options.get(option, "no"), help=text)
     parser.add_argument("--prompt", default=options.get("ai_prompt", ""), help="wishes for the events, in your own words")
     parser.add_argument("--countries", type=int, default=8, help="how many countries get events (default 8)")
@@ -711,8 +723,8 @@ def arguments():
     parser.add_argument("--fresh", action="store_true", help="write new events instead of keeping those of the last run")
     parser.add_argument("--show-facts", action="store_true", help="only print what would be sent to Claude")
     args = parser.parse_args()
-    args.history, args.spring, args.great_game = (x == "yes" for x in (args.history, args.spring, args.great_game))
-    if not (args.history or args.spring or args.great_game):
+    args.history, args.spring, args.great_game, args.decisions = (x == "yes" for x in (args.history, args.spring, args.great_game, args.decisions))
+    if not (args.history or args.spring or args.great_game or args.decisions):
         args.history = True  # why else run this
     args.prompt = storylines.clean_wishes(args.prompt)
     return args

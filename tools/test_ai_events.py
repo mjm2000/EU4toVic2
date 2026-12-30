@@ -179,6 +179,26 @@ class Tests(unittest.TestCase):
         self.assertEqual(text, 'A, b "c" COUNTRY R L\u00f3dz')
         text.encode("cp1252")
 
+    def test_decisions(self):
+        import decisions as past
+        mod = FakeMod()
+        mod.vic2 = mod.folder = Path("nowhere")
+        page = past.Page("STUDY", "FRA", "We study the war", "news", "The Old War", TEXT, [], (["exists = ENG"], ["war = no"]))
+        story = past.Decisions(mod, "decisions_FRA", "the decisions of France", past.ABOUT, 1800, [page], ["W1: a war"])
+        story.effects = {"STUDY": ["prestige = -3"]}
+        script, texts, listed = story.write_decisions()
+        self.assertEqual(script.count("{"), script.count("}"))
+        for part in ("tag = FRA", "NOT = { has_country_flag = ai_FRA_study }", "set_country_flag = ai_FRA_study", "exists = ENG", "war = no", "prestige = -3"):
+            self.assertIn(part, script)
+        self.assertEqual(texts, [("ai_FRA_study_title", "The Old War"), ("ai_FRA_study_desc", TEXT)])
+        good, reasons = story.check([{"page": "STUDY", "title": "Lessons of the War", "text": TEXT, "choices": []}])
+        self.assertEqual((list(good), reasons), (["STUDY"], []))
+        self.assertEqual(story.check([{"page": "STUDY", "title": "Lessons", "text": TEXT, "choices": ["Yes"]}])[0], {})
+        self.assertIn("STUDY (read by FRA)", story.prompt(""))
+        self.assertIn("text: 220 to 340 characters", story.prompt(""))
+        self.assertEqual(story.check([{"page": "STUDY", "title": "Lessons", "text": TEXT + " " + TEXT, "choices": []}])[0], {})  # does not fit in the box
+        self.assertEqual(past.fit("The Academy of ", "Friedrich Wilhelm von Hohenzollern"), "The Academy of von Hohenzollern")
+
 
 if __name__ == "__main__":
     unittest.main()

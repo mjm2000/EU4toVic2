@@ -3,6 +3,7 @@ import collections, glob, json, os, re, threading, time, unicodedata
 from pathlib import Path
 
 EVENT_FILE = "events/AI_events.txt"
+DECISION_FILE = "decisions/AI_decisions.txt"
 TEXT_FILE = "localisation/0_AI_events.csv"
 MODIFIERS = """national_tragedy nationalist_agitation liberal_agitation economic_boom trade_restrictions naval_school
 minority_building_restrictions libertine_culture anti_jacobin_tract academic_confusion educational_reform organic_work

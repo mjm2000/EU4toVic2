@@ -111,6 +111,7 @@ class Configuration: commonItems::parser
 	[[nodiscard]] auto getAiEvents() const { return aiEvents; }
 	[[nodiscard]] auto getSpringOfNations() const { return springOfNations; }
 	[[nodiscard]] auto getGreatGame() const { return greatGame; }
+	[[nodiscard]] auto getHistoryDecisions() const { return historyDecisions; }
 	[[nodiscard]] auto getTestMod() const { return testMod; }
 	[[nodiscard]] auto getAfricaReset() const { return africaReset; }
 	[[nodiscard]] auto getMapCleanup() const { return mapCleanup; }
@@ -177,6 +178,7 @@ class Configuration: commonItems::parser
 	bool aiEvents = false;
 	bool springOfNations = false;
 	bool greatGame = false;
+	bool historyDecisions = false;
 	bool testMod = false;
 
 	// items set during conversion

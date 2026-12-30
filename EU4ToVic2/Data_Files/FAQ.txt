@@ -51,10 +51,13 @@ Every event is checked before it goes into the mod: its effects, provinces and c
 Q: What are the springtime of nations and the great game?
 A: Two storylines of linked events. In the first, the peoples of up to 6 large countries rise and demand states of their own; they can be won over, put down or let go. In the second, the two strongest powers compete for up to 3 weaker countries between them, which can end in a treaty, a humiliation or a war. Who takes part comes from your campaign. If Claude writes your events it also writes the words of these, otherwise they have standard texts and need no Claude, only Python 3.
 
+Q: What are the decisions about my history?
+A: Political decisions that name the rulers and wars of your own EU4 campaign: to remember a battle, to found an academy, to press an old quarrel or to bury it. Up to 32 countries get them. They need Python 3 but no Claude. If Claude writes your events it also writes the words of these for the largest countries.
+
 Q: How do I see the new events without waiting for them?
 A: ai_events/list.txt in the folder of the mod lists them. Play as the country of the event, open the game's console and type for example: event 83500000
 
 Q: Can I change the events, or test a mod, without converting again?
 A: Yes, from the EU4ToVic2 folder: python3 scripts/ai_events.py output/NAME and python3 scripts/test_mod.py output/NAME. For a mod already in Victoria 2/mod give that folder instead.
-ai_events.py uses the options in configuration.txt. --history, --spring and --great-game (yes or no) and --prompt "your wishes" overrule them, --countries 12 and --events 5 change the amount, --model picks the Claude model, --fresh writes new events instead of keeping the old ones, --show-facts only prints what would be sent.
+ai_events.py uses the options in configuration.txt. --history, --spring, --great-game and --decisions (yes or no) and --prompt "your wishes" overrule them, --countries 12 and --events 5 change the amount, --model picks the Claude model, --fresh writes new events instead of keeping the old ones, --show-facts only prints what would be sent.
 test_mod.py looks for things that the game would crash on, ignore or show broken. It does not start the game, so it cannot tell whether a campaign is fun.

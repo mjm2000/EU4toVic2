@@ -348,6 +348,25 @@ option = {
 	}
 }
 option = {
+	name = history_decisions
+	displayName = HISTDECISIONS
+	tooltip = HISTDECISIONSTIP
+	radioSelector = {
+		radioOption = {
+			name = no
+			displayName = HISTDECISIONS1
+			tooltip = HISTDECISIONS1TIP
+			default = true
+		}
+		radioOption = {
+			name = yes
+			displayName = HISTDECISIONS2
+			tooltip = HISTDECISIONS2TIP
+			default = false
+		}
+	}
+}
+option = {
 	name = test_mod
 	displayName = TESTMOD
 	tooltip = TESTMODTIP

@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I leaves it out
-from vic2mod import EVENT_FILE, TEXT_FILE, Problem, find_vic2, log, read, tree, values
+from vic2mod import DECISION_FILE, EVENT_FILE, TEXT_FILE, Problem, find_vic2, log, read, tree, values
 
 ERROR, WARNING = "ERROR", "WARNING"
 
@@ -337,6 +337,19 @@ class ModTest:
         for flag in sorted(flags_asked - flags_set):
             self.error("event that waits for something that never happens", flag)
         self.ai_count = len(written)
+        for kind, block in tree(read(self.mod / DECISION_FILE)) if (self.mod / DECISION_FILE).exists() else []:
+            for name, decision in block if isinstance(block, list) else []:
+                parts = {k: v for k, v in decision if isinstance(v, list)}
+                for missing in {"potential", "allow", "effect"} - set(parts):
+                    self.error("decision without a part that it needs", f"{name} {missing}")
+                for key in (f"{name}_title", f"{name}_desc"):
+                    if not texts.get(key):
+                        self.error("decision without a text", key)
+                if values(parts.get("potential", [])).get("tag") not in self.owner.values():
+                    self.error("decision for a country that does not exist", name)
+                for key, value in walk(parts.get("effect", [])):
+                    if key == "casus_belli" and values(value).get("type") not in reasons:
+                        self.error("decision with an unknown reason for war", name)
 
     def texts(self):
         named = set()

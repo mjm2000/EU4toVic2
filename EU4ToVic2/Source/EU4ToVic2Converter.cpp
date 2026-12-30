@@ -23,7 +23,8 @@ void convertEU4ToVic2(const commonItems::ConverterVersion& converterVersion)
 	V2::World destWorld(sourceWorld, ideaEffectMapper, techGroupsMapper, converterVersion);
 
 	const auto modFolder = "output" / theConfiguration.getOutputName();
-	if (theConfiguration.getAiEvents() || theConfiguration.getSpringOfNations() || theConfiguration.getGreatGame())
+	if (theConfiguration.getAiEvents() || theConfiguration.getSpringOfNations() || theConfiguration.getGreatGame() ||
+		 theConfiguration.getHistoryDecisions())
 		helpers::writeEvents(modFolder, theConfiguration.getAiEvents());
 	if (theConfiguration.getTestMod())
 		helpers::testMod(modFolder);
