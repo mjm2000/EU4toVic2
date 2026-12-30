@@ -50,9 +50,11 @@
     <ClCompile Include="..\EU4ToVic2\Source\EU4World\Relations\EU4Relations.cpp" />
     <ClCompile Include="..\EU4ToVic2\Source\EU4World\Religions\ReligionGroup.cpp" />
     <ClCompile Include="..\EU4ToVic2\Source\EU4World\Religions\Religions.cpp" />
+    <ClCompile Include="..\EU4ToVic2\Source\EU4World\Wars\EU4PastWar.cpp" />
     <ClCompile Include="..\EU4ToVic2\Source\EU4World\Wars\EU4War.cpp" />
     <ClCompile Include="..\EU4ToVic2\Source\EU4World\Wars\EU4WarDetails.cpp" />
     <ClCompile Include="..\EU4ToVic2\Source\EU4World\World.cpp" />
+    <ClCompile Include="..\EU4ToVic2\Source\Helpers\AiEvents.cpp" />
     <ClCompile Include="..\EU4ToVic2\Source\Helpers\TechValues.cpp" />
     <ClCompile Include="..\EU4ToVic2\Source\Mappers\AcceptedCultureThresholds\AcceptedCultureThresholdsMapper.cpp" />
     <ClCompile Include="..\EU4ToVic2\Source\Mappers\AfricaReset\AfricaResetMapper.cpp" />
@@ -195,6 +197,7 @@
     <ClCompile Include="..\EU4ToVic2\Source\V2World\Reforms\UncivReforms.cpp" />
     <ClCompile Include="..\EU4ToVic2\Source\V2World\State\State.cpp" />
     <ClCompile Include="..\EU4ToVic2\Source\V2World\MapCleaner\MapCleaner.cpp" />
+    <ClCompile Include="..\EU4ToVic2\Source\V2World\HistoryDigest\HistoryDigest.cpp" />
     <ClCompile Include="..\EU4ToVic2\Source\V2World\V2World.cpp" />
     <ClCompile Include="..\EU4ToVic2\Source\V2World\War\War.cpp" />
   </ItemGroup>
@@ -242,10 +245,12 @@
     <ClInclude Include="..\EU4ToVic2\Source\EU4World\Relations\EU4Relations.h" />
     <ClInclude Include="..\EU4ToVic2\Source\EU4World\Religions\ReligionGroup.h" />
     <ClInclude Include="..\EU4ToVic2\Source\EU4World\Religions\Religions.h" />
+    <ClInclude Include="..\EU4ToVic2\Source\EU4World\Wars\EU4PastWar.h" />
     <ClInclude Include="..\EU4ToVic2\Source\EU4World\Wars\EU4War.h" />
     <ClInclude Include="..\EU4ToVic2\Source\EU4World\Wars\EU4WarDetails.h" />
     <ClInclude Include="..\EU4ToVic2\Source\EU4World\World.h" />
     <ClInclude Include="..\EU4ToVic2\Source\Helpers\rakaly.h" />
+    <ClInclude Include="..\EU4ToVic2\Source\Helpers\AiEvents.h" />
     <ClInclude Include="..\EU4ToVic2\Source\Helpers\TechValues.h" />
     <ClInclude Include="..\EU4ToVic2\Source\Mappers\AcceptedCultureThresholds\AcceptedCultureThresholdsMapper.h" />
     <ClInclude Include="..\EU4ToVic2\Source\Mappers\AfricaReset\AfricaResetMapper.h" />
@@ -371,6 +376,7 @@
     <ClInclude Include="..\EU4ToVic2\Source\V2World\Reforms\UncivReforms.h" />
     <ClInclude Include="..\EU4ToVic2\Source\V2World\State\State.h" />
     <ClInclude Include="..\EU4ToVic2\Source\V2World\MapCleaner\MapCleaner.h" />
+    <ClInclude Include="..\EU4ToVic2\Source\V2World\HistoryDigest\HistoryDigest.h" />
     <ClInclude Include="..\EU4ToVic2\Source\V2World\V2World.h" />
     <ClInclude Include="..\EU4ToVic2\Source\V2World\War\War.h" />
   </ItemGroup>

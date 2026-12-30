@@ -9,6 +9,7 @@
 #include "Configuration.h"
 #include "CultureGroups/CultureGroup.h"
 #include "Flags/Flags.h"
+#include "HistoryDigest/HistoryDigest.h"
 #include "Log.h"
 #include "MapCleaner/MapCleaner.h"
 #include "OSCompatibilityLayer.h"
@@ -174,6 +175,9 @@ V2::World::World(const EU4::World& sourceWorld,
 
 	Log(LogLevel::Info) << "---> Le Dump <---";
 	output(converterVersion, sourceWorld.getEU4Localization());
+
+	Log(LogLevel::Info) << "<- Writing History Digest";
+	HistoryDigest(sourceWorld, countryMapper, provinceMapper).output("output" / theConfiguration.getOutputName() / "history_digest.json");
 
 	Log(LogLevel::Info) << "*** Goodbye, Vicky 2, and godspeed. ***";
 }

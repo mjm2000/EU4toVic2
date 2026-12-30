@@ -111,6 +111,9 @@
     <ClCompile Include="EU4WorldTests\RelationTests\EU4RelationsTests.cpp" />
     <ClCompile Include="EU4WorldTests\ReligionTests\ReligionGroupTests.cpp" />
     <ClCompile Include="EU4WorldTests\ReligionTests\ReligionsTests.cpp" />
+    <ClCompile Include="EU4WorldTests\WarTests\PastWarTests.cpp" />
+    <ClCompile Include="EU4WorldTests\HistoryTests\RulersAndMilestonesTests.cpp" />
+    <ClCompile Include="V2WorldTests\HistoryDigestTests.cpp" />
     <ClCompile Include="EU4WorldTests\WarTests\WarTests.cpp" />
     <ClCompile Include="EU4WorldTests\WarTests\WarDetailsTests.cpp" />
     <ClCompile Include="MapperTests\AcceptedCultureThresholdsMapper\AcceptedCultureThresholdsMapperTests.cpp" />

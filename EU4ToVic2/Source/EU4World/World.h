@@ -14,6 +14,7 @@
 #include "Religions/Religions.h"
 #include "SuperGroupMapper/SuperGroupMapper.h"
 #include "UnitTypes/UnitTypeMapper.h"
+#include "Wars/EU4PastWar.h"
 #include "Wars/EU4War.h"
 #include <map>
 #include <memory>
@@ -34,6 +35,8 @@ class World: commonItems::parser
 	[[nodiscard]] const auto& getReligions() const { return theReligions; }
 	[[nodiscard]] const auto& getVersion() const { return *version; }
 	[[nodiscard]] const auto& getWars() const { return wars; }
+	[[nodiscard]] const auto& getPastWars() const { return pastWars; }
+	[[nodiscard]] const auto& getPlayerTag() const { return playerTag; }
 	[[nodiscard]] const auto& getCultureGroupsMapper() const { return cultureGroupsMapper; }
 	[[nodiscard]] const auto& getProvinces() const { return provinces->getAllProvinces(); }
 	[[nodiscard]] const auto& getHistoricalData() const { return historicalData; }
@@ -93,6 +96,8 @@ class World: commonItems::parser
 	std::string revolutionTargetString;
 	std::map<std::string, mappers::UnitType> unitTypeMap;
 	std::vector<War> wars;
+	std::vector<PastWar> pastWars;
+	std::string playerTag;
 	std::map<std::string, std::set<std::string>> nativeCultures;						// superregion-culturenames
 	std::map<std::pair<std::string, std::string>, std::string> generatedCultures; // origculture/superregion - neoculture (cache)
 

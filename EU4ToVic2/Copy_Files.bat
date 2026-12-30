@@ -2,6 +2,7 @@ echo on
 rem Copy converter data files
 copy "Data_Files\log.txt" "..\Release\EU4ToVic2\"
 copy "Data_Files\configuration-example.txt" "..\Release\EU4ToVic2\"
+copy "Data_Files\ai_events.py" "..\Release\EU4ToVic2\"
 copy "Resources\rakaly.dll" "..\Release\EU4ToVic2\"
 
 mkdir "..\Release\Configuration"

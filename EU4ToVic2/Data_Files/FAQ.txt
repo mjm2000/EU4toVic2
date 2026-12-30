@@ -42,3 +42,8 @@ A: Vic2 supports only some languages normally, but there are edits online that m
 -For Polish: https://github.com/Idhrendur/paradoxGameConverters/files/1808170/gfx.zip
 -For any Cyrillic language: https://github.com/Idhrendur/paradoxGameConverters/files/1808145/gfx.zip
 -For Turkish: https://github.com/Idhrendur/paradoxGameConverters/files/1865395/Turkish.fonts.zip
+
+Q: How do the events written by Claude work?
+A: Choose "Yes" for them in the converter's options (or ai_events = "yes" in configuration.txt). You need Python 3 and Claude Code (the "claude" command), installed and logged in; it uses the limits of your Claude plan. The rulers, wars and lost provinces of the 8 largest countries, yours among them, are sent to Claude, which writes 3 events for each. If anything goes wrong you still get the normal mod.
+You can also run it by hand on any mod made by this version, from the EU4ToVic2 folder: python3 ai_events.py output/NAME
+--countries 12 and --events 5 change the amount, --model picks the Claude model, --fresh writes new events instead of keeping the old ones, --show-facts only prints what would be sent. To run it on a mod already in Victoria 2/mod give that folder instead.

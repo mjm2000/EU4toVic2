@@ -108,6 +108,7 @@ class Configuration: commonItems::parser
 	[[nodiscard]] auto getDebug() const { return debug; }
 	[[nodiscard]] auto getRandomiseRgos() const { return randomiseRgos; }
 	[[nodiscard]] auto getConvertAll() const { return convertAll; }
+	[[nodiscard]] auto getAiEvents() const { return aiEvents; }
 	[[nodiscard]] auto getAfricaReset() const { return africaReset; }
 	[[nodiscard]] auto getMapCleanup() const { return mapCleanup; }
 	void setDividedColonies() { dividedColonies = true; }
@@ -170,6 +171,7 @@ class Configuration: commonItems::parser
 	bool dividedColonies = false; // the Divided Colonies mod for EU4 is in the save
 	bool randomiseRgos = false;
 	bool convertAll = false;
+	bool aiEvents = false;
 
 	// items set during conversion
 	GameVersion version;

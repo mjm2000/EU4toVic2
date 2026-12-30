@@ -281,6 +281,25 @@ option = {
 	}
 }
 option = {
+	name = ai_events
+	displayName = AIEVENTS
+	tooltip = AIEVENTSTIP
+	radioSelector = {
+		radioOption = {
+			name = no
+			displayName = AIEVENTS1
+			tooltip = AIEVENTS1TIP
+			default = true
+		}
+		radioOption = {
+			name = yes
+			displayName = AIEVENTS2
+			tooltip = AIEVENTS2TIP
+			default = false
+		}
+	}
+}
+option = {
 	name = output_name
 	displayName = MODNAME
 	tooltip = MODNAMETIP

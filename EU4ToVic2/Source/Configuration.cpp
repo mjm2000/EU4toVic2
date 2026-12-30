@@ -96,6 +96,11 @@ void Configuration::instantiate(std::istream& theStream,
 		convertAll = convertAllString == "yes";
 		Log(LogLevel::Info) << "Convert All: " << convertAllString;
 	});
+	registerKeyword("ai_events", [this](std::istream& theStream) {
+		const auto aiEventsString = commonItems::getString(theStream);
+		aiEvents = aiEventsString == "yes";
+		Log(LogLevel::Info) << "AI Events: " << aiEventsString;
+	});
 	registerKeyword("hybrid_mod", [this](std::istream& theStream) {
 		const auto hybridModString = commonItems::getString(theStream);
 		hybridMod = HYBRIDMOD(std::stoi(hybridModString));

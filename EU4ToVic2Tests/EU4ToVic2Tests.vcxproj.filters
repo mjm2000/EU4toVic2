@@ -152,6 +152,14 @@
     <ClCompile Include="EU4WorldTests\WarTests\WarDetailsTests.cpp">
       <Filter>EU4WorldTests\WarTests</Filter>
     </ClCompile>
+    <ClCompile Include="EU4WorldTests\WarTests\PastWarTests.cpp">
+      <Filter>EU4WorldTests\WarTests</Filter>
+    </ClCompile>
+    <ClCompile Include="EU4WorldTests\HistoryTests\RulersAndMilestonesTests.cpp">
+      <Filter>EU4WorldTests\HistoryTests</Filter>
+    </ClCompile>
+    <ClCompile Include="V2WorldTests\HistoryDigestTests.cpp">
+    </ClCompile>
     <ClCompile Include="EU4WorldTests\WarTests\WarTests.cpp">
       <Filter>EU4WorldTests\WarTests</Filter>
     </ClCompile>

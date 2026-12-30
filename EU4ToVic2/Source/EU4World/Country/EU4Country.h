@@ -1,5 +1,6 @@
 #ifndef EU4_COUNTRY_H
 #define EU4_COUNTRY_H
+#include "../History/CountryHistory.h"
 #include "../../Mappers/IdeaEffects/IdeaEffectMapper.h"
 #include "../Army/EU4Army.h"
 #include "../Leader/EU4Leader.h"
@@ -103,6 +104,8 @@ class Country: commonItems::parser
 	[[nodiscard]] const auto& getNationalIdeas() const { return nationalIdeas; }
 	[[nodiscard]] const auto& getHistoricalLeaders() const { return historicalLeaders; }
 	[[nodiscard]] const auto& getMilitaryLeaders() const { return militaryLeaders; }
+	[[nodiscard]] const auto& getRulers() const { return rulers; }
+	[[nodiscard]] const auto& getMilestones() const { return milestones; }
 	[[nodiscard]] const auto& getHistoricalEntry() const { return historicalEntry; }
 	[[nodiscard]] const auto& getNationalColors() const { return nationalColors; }
 	[[nodiscard]] const auto& getEmbracedInstitutions() const { return embracedInstitutions; }
@@ -183,6 +186,8 @@ class Country: commonItems::parser
 	bool possibleDaimyo = false;
 	bool possibleShogun = false;
 	std::vector<Leader> historicalLeaders; // Historical leader information
+	std::vector<Ruler> rulers;
+	std::vector<Milestone> milestones;
 	std::set<int> activeLeaderIDs;
 	std::vector<Leader> militaryLeaders; // filtered active leaders
 	std::string government = "monarchy";

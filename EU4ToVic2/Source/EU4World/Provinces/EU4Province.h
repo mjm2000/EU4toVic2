@@ -41,6 +41,7 @@ class Province: commonItems::convenientParser
 	[[nodiscard]] const auto& getOriginalCulture() const { return provinceHistory.getStartingCulture(); }
 	[[nodiscard]] const auto& getCores() const { return cores; }
 	[[nodiscard]] const auto& getPopRatios() const { return provinceHistory.getPopRatios(); }
+	[[nodiscard]] const auto& getOwnershipHistory() const { return provinceHistory.getOwnershipHistory(); }
 	[[nodiscard]] const auto& getBuildings() const { return buildings.getBuildings(); }
 
 	[[nodiscard]] double getCulturePercent(const std::string& theCulture) const;

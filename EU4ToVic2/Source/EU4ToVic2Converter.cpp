@@ -1,6 +1,7 @@
 #include "EU4ToVic2Converter.h"
 #include "Configuration.h"
 #include "EU4World/World.h"
+#include "Helpers/AiEvents.h"
 #include "Log.h"
 #include "Mappers/IdeaEffects/IdeaEffectMapper.h"
 #include "Mappers/TechGroups/TechGroupsMapper.h"
@@ -20,6 +21,9 @@ void convertEU4ToVic2(const commonItems::ConverterVersion& converterVersion)
 
 	const EU4::World sourceWorld(ideaEffectMapper, converterVersion);
 	V2::World destWorld(sourceWorld, ideaEffectMapper, techGroupsMapper, converterVersion);
+
+	if (theConfiguration.getAiEvents())
+		helpers::writeAiEvents("output" / theConfiguration.getOutputName());
 
 	Log(LogLevel::Notice) << "* Conversion complete *";
 	Log(LogLevel::Progress) << "100 %";

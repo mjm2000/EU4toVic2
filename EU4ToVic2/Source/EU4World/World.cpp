@@ -326,6 +326,12 @@ void EU4::World::registerKeys(const mappers::IdeaEffectMapper& ideaEffectMapper,
 		const War newWar(theStream);
 		wars.push_back(newWar);
 	});
+	registerKeyword("previous_war", [this](std::istream& theStream) {
+		pastWars.emplace_back(theStream);
+	});
+	registerKeyword("player", [this](std::istream& theStream) {
+		playerTag = commonItems::getString(theStream);
+	});
 	registerRegex(commonItems::catchallRegex, commonItems::ignoreItem);
 }
 

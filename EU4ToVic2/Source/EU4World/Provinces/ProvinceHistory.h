@@ -24,6 +24,7 @@ class ProvinceHistory: commonItems::convenientParser
 	[[nodiscard]] const auto& getStartingCulture() const { return startingCulture; }
 	[[nodiscard]] const auto& getStartingReligion() const { return startingReligion; }
 	[[nodiscard]] const auto& getPopRatios() const { return popRatios; }
+	[[nodiscard]] const auto& getOwnershipHistory() const { return ownershipHistory; }
 
 	[[nodiscard]] std::optional<date> getFirstOwnedDate() const;
 	[[nodiscard]] bool hasOriginalCulture() const;

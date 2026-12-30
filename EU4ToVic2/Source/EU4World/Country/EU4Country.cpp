@@ -209,6 +209,8 @@ void EU4::Country::registerKeys(const GameVersion& theVersion)
 	registerKeyword("history", [this](std::istream& theStream) {
 		const CountryHistory theCountryHistory(theStream);
 		historicalLeaders = theCountryHistory.getLeaders();
+		rulers = theCountryHistory.getRulers();
+		milestones = theCountryHistory.getMilestones();
 		if (!theCountryHistory.getDynasty().empty())
 		{
 			historicalEntry.lastDynasty = theCountryHistory.getDynasty();

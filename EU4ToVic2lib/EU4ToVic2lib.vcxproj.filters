@@ -384,6 +384,9 @@
     <ClCompile Include="..\EU4ToVic2\Source\EU4World\ColonialRegions\ColonialRegions.cpp">
       <Filter>EU4World\ColonialRegions</Filter>
     </ClCompile>
+    <ClCompile Include="..\EU4ToVic2\Source\EU4World\Wars\EU4PastWar.cpp">
+      <Filter>EU4World\Wars</Filter>
+    </ClCompile>
     <ClCompile Include="..\EU4ToVic2\Source\EU4World\Wars\EU4War.cpp">
       <Filter>EU4World\Wars</Filter>
     </ClCompile>
@@ -392,6 +395,9 @@
     </ClCompile>
     <ClCompile Include="..\EU4ToVic2\Source\EU4World\Localization\EU4Localization.cpp">
       <Filter>EU4World\Localization</Filter>
+    </ClCompile>
+    <ClCompile Include="..\EU4ToVic2\Source\Helpers\AiEvents.cpp">
+      <Filter>Helpers</Filter>
     </ClCompile>
     <ClCompile Include="..\EU4ToVic2\Source\Helpers\TechValues.cpp">
       <Filter>Helpers</Filter>
@@ -693,6 +699,9 @@
     <ClCompile Include="..\EU4ToVic2\Source\Mappers\CultureGroupsMapper\CultureGroupsMapping.cpp">
       <Filter>Mappers\CultureGroupsMapper</Filter>
     </ClCompile>
+    <ClCompile Include="..\EU4ToVic2\Source\V2World\HistoryDigest\HistoryDigest.cpp">
+      <Filter>Vic2World</Filter>
+    </ClCompile>
     <ClCompile Include="..\EU4ToVic2\Source\V2World\V2World.cpp">
       <Filter>Vic2World</Filter>
     </ClCompile>
@@ -952,6 +961,9 @@
     <ClInclude Include="..\EU4ToVic2\Source\EU4World\ColonialRegions\ColonialRegions.h">
       <Filter>EU4World\ColonialRegions</Filter>
     </ClInclude>
+    <ClInclude Include="..\EU4ToVic2\Source\EU4World\Wars\EU4PastWar.h">
+      <Filter>EU4World\Wars</Filter>
+    </ClInclude>
     <ClInclude Include="..\EU4ToVic2\Source\EU4World\Wars\EU4War.h">
       <Filter>EU4World\Wars</Filter>
     </ClInclude>
@@ -962,6 +974,9 @@
       <Filter>EU4World\Localization</Filter>
     </ClInclude>
     <ClInclude Include="..\EU4ToVic2\Source\Helpers\rakaly.h">
+      <Filter>Helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\EU4ToVic2\Source\Helpers\AiEvents.h">
       <Filter>Helpers</Filter>
     </ClInclude>
     <ClInclude Include="..\EU4ToVic2\Source\Helpers\TechValues.h">
@@ -1263,6 +1278,9 @@
     </ClInclude>
     <ClInclude Include="..\EU4ToVic2\Source\Mappers\CultureGroupsMapper\CultureGroupsMapping.h">
       <Filter>Mappers\CultureGroupsMapper</Filter>
+    </ClInclude>
+    <ClInclude Include="..\EU4ToVic2\Source\V2World\HistoryDigest\HistoryDigest.h">
+      <Filter>Vic2World</Filter>
     </ClInclude>
     <ClInclude Include="..\EU4ToVic2\Source\V2World\V2World.h">
       <Filter>Vic2World</Filter>
