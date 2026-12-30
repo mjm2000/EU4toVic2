@@ -466,3 +466,29 @@ TEST(EU4ToVic2_ConfigurationTests, MissingGFMFails)
 
 	EXPECT_THROW(testConfiguration.instantiate(input, converterVersion, fakeDoesFolderExist, fakeDoesFileExist), std::runtime_error);
 }
+
+TEST(EU4ToVic2_ConfigurationTests, ScriptsAreOffByDefault)
+{
+	Configuration testConfiguration;
+	std::stringstream input;
+	commonItems::ConverterVersion converterVersion;
+	testConfiguration.instantiate(input, converterVersion, fakeDoesFolderExist, fakeDoesFileExist);
+
+	EXPECT_FALSE(testConfiguration.getAiEvents());
+	EXPECT_FALSE(testConfiguration.getSpringOfNations());
+	EXPECT_FALSE(testConfiguration.getGreatGame());
+	EXPECT_FALSE(testConfiguration.getTestMod());
+}
+
+TEST(EU4ToVic2_ConfigurationTests, PromptCannotBreakOtherOptions)
+{
+	Configuration testConfiguration;
+	std::stringstream input("ai_events = \"yes\"\nai_prompt = \"a \"secret } great_game = { society\" \"\nspring_of_nations = \"yes\"\ntest_mod = \"yes\"\n");
+	commonItems::ConverterVersion converterVersion;
+	testConfiguration.instantiate(input, converterVersion, fakeDoesFolderExist, fakeDoesFileExist);
+
+	EXPECT_TRUE(testConfiguration.getAiEvents());
+	EXPECT_TRUE(testConfiguration.getSpringOfNations());
+	EXPECT_FALSE(testConfiguration.getGreatGame());
+	EXPECT_TRUE(testConfiguration.getTestMod());
+}

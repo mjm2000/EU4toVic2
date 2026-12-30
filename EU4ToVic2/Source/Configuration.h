@@ -109,6 +109,9 @@ class Configuration: commonItems::parser
 	[[nodiscard]] auto getRandomiseRgos() const { return randomiseRgos; }
 	[[nodiscard]] auto getConvertAll() const { return convertAll; }
 	[[nodiscard]] auto getAiEvents() const { return aiEvents; }
+	[[nodiscard]] auto getSpringOfNations() const { return springOfNations; }
+	[[nodiscard]] auto getGreatGame() const { return greatGame; }
+	[[nodiscard]] auto getTestMod() const { return testMod; }
 	[[nodiscard]] auto getAfricaReset() const { return africaReset; }
 	[[nodiscard]] auto getMapCleanup() const { return mapCleanup; }
 	void setDividedColonies() { dividedColonies = true; }
@@ -172,6 +175,9 @@ class Configuration: commonItems::parser
 	bool randomiseRgos = false;
 	bool convertAll = false;
 	bool aiEvents = false;
+	bool springOfNations = false;
+	bool greatGame = false;
+	bool testMod = false;
 
 	// items set during conversion
 	GameVersion version;

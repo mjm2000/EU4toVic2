@@ -54,7 +54,7 @@
     <ClCompile Include="..\EU4ToVic2\Source\EU4World\Wars\EU4War.cpp" />
     <ClCompile Include="..\EU4ToVic2\Source\EU4World\Wars\EU4WarDetails.cpp" />
     <ClCompile Include="..\EU4ToVic2\Source\EU4World\World.cpp" />
-    <ClCompile Include="..\EU4ToVic2\Source\Helpers\AiEvents.cpp" />
+    <ClCompile Include="..\EU4ToVic2\Source\Helpers\Scripts.cpp" />
     <ClCompile Include="..\EU4ToVic2\Source\Helpers\TechValues.cpp" />
     <ClCompile Include="..\EU4ToVic2\Source\Mappers\AcceptedCultureThresholds\AcceptedCultureThresholdsMapper.cpp" />
     <ClCompile Include="..\EU4ToVic2\Source\Mappers\AfricaReset\AfricaResetMapper.cpp" />
@@ -250,7 +250,7 @@
     <ClInclude Include="..\EU4ToVic2\Source\EU4World\Wars\EU4WarDetails.h" />
     <ClInclude Include="..\EU4ToVic2\Source\EU4World\World.h" />
     <ClInclude Include="..\EU4ToVic2\Source\Helpers\rakaly.h" />
-    <ClInclude Include="..\EU4ToVic2\Source\Helpers\AiEvents.h" />
+    <ClInclude Include="..\EU4ToVic2\Source\Helpers\Scripts.h" />
     <ClInclude Include="..\EU4ToVic2\Source\Helpers\TechValues.h" />
     <ClInclude Include="..\EU4ToVic2\Source\Mappers\AcceptedCultureThresholds\AcceptedCultureThresholdsMapper.h" />
     <ClInclude Include="..\EU4ToVic2\Source\Mappers\AfricaReset\AfricaResetMapper.h" />

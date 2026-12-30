@@ -1,217 +1,63 @@
 #!/usr/bin/env python3
 """Writes Victoria 2 events about the EU4 history of a converted save, using the Claude Code command line.
 
-    ai_events.py MOD_FOLDER [--countries N] [--events N] [--model NAME] [--fresh] [--show-facts]
+    ai_events.py MOD_FOLDER [--history yes|no] [--spring yes|no] [--great-game yes|no] [--prompt TEXT]
+                 [--countries N] [--events N] [--model NAME] [--fresh] [--show-facts]
 
 MOD_FOLDER is the converter's output, in output/ or in Victoria 2/mod. Run it again any time: finished
 countries come from MOD_FOLDER/ai_events, so an interrupted run goes on where it stopped.
+What is not given on the command line comes from the converter's configuration.txt, if that is in the current folder.
 
 Claude never writes script. It picks from the fixed lists of conditions and effects below, and everything it
-picks is checked here before it is turned into an event.
+picks is checked here before it is turned into an event. In the storylines of storylines.py it only writes the words.
 """
-import argparse, collections, concurrent.futures, glob, hashlib, json, os, re, shutil, subprocess, sys, tempfile
-import threading, time, unicodedata
+import argparse, collections, concurrent.futures, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I leaves it out
+import storylines
+from vic2mod import (EVENT_FILE, STYLE, TEXT_FILE, Bad, Mod, Problem, alike, as_date, coloured, log, need, plain, read, readable, settings,
+                     values, year)
+
 FIRST_ID = 83500000
-EVENT_FILE = "events/AI_events.txt"
-TEXT_FILE = "localisation/0_AI_events.csv"
 TIMEOUT = 900  # seconds, for one country
 WINDOW = 70  # events begin within this many years of the start of the game
 
 # name: (lowest, highest) for the effects that are just a number
 NUMBERS = {
-    "prestige": (-20, 20), "money": (-10000, 10000), "infamy": (-5, 5), "war_exhaustion": (-5, 5),
+    "prestige": (-35, 25), "money": (-20000, 20000), "infamy": (-5, 5), "war_exhaustion": (-5, 5),
     "militancy": (-3, 3), "consciousness": (-3, 3), "plurality": (-5, 5),
-    "culture_militancy": (-4, 4), "culture_consciousness": (-4, 4), "relations": (-150, 150),
+    "culture_militancy": (-6, 6), "culture_consciousness": (-4, 4), "relations": (-200, 200), "influence": (-200, 200),
 }
 CASUS_BELLI = {"humiliate", "cut_down_to_size", "acquire_core_state"}
-EFFECTS = sorted(NUMBERS) + ["add_core", "drop_core", "casus_belli", "modifier"]
+EFFECTS = sorted(NUMBERS) + ["add_core", "drop_core", "casus_belli", "modifier", "alliance", "break_alliance"]
 CONDITIONS = ["at_peace", "at_war", "is_great_power", "not_great_power", "country_owns", "allied_with", "not_allied_with"]
-MODIFIERS = """national_tragedy nationalist_agitation liberal_agitation economic_boom trade_restrictions naval_school
-minority_building_restrictions libertine_culture anti_jacobin_tract academic_confusion educational_reform organic_work
-central_bank_established the_french_foreign_legion temperance_league springtime_of_nations""".split()
-PICTURES = """Administration Alliance arrested Artillery Bankruptcy Celebration charity cityfire colonial_uprising countryside
-crisis Demonstration emigration Execution Expansion Finepeople fortification greatpowers Harassment meeting Merchants
-Military_reform Monarchy native_force news Oldsoldiers Orthodox Outside_influences Parade patrol Poor pope Prosper publishers
-Rebellion Recruits Revolution Riot School SeaPower ship_attacked Spies starving theatre Tomb Travel treaty Unite Upperhouse
-Voting Workers""".split()
 
-log_lock = threading.Lock()
-
-
-def log(message, level="INFO"):
-    line = f"{time.strftime('%Y-%m-%d %H:%M:%S')} {'[' + level + ']':>10} {message}"
-    with log_lock:
-        print(line, flush=True)
-        if Path("configuration.txt").exists() and Path("log.txt").exists():  # started by the converter, its window shows log.txt
-            with open("log.txt", "a", encoding="utf-8") as f:
-                f.write(line + "\n")
-
-
-class Problem(Exception):
-    """Something that stops the whole run, with a message for the user."""
-
-
-# ---------------------------------------------------------------- reading the mod
-
-def read(path):
-    return Path(path).read_bytes().decode("cp1252", errors="replace")
-
-
-def tree(text):
-    """[(key or None, value or list)] of a script text."""
-    tokens = re.findall(r'"[^"]*"|[{}=]|[^\s{}="]+', re.sub(r"#[^\n]*", "", text))
-    i, root, stack = 0, [], []
-    current = root
-    while i < len(tokens):
-        if tokens[i] == "}":
-            if stack:
-                current = stack.pop()
-            i += 1
-        elif tokens[i] == "{" or (i + 2 < len(tokens) and tokens[i + 1] == "=" and tokens[i + 2] == "{"):
-            named = tokens[i] != "{"
-            new = []
-            current.append((tokens[i].strip('"') if named else None, new))
-            stack.append(current)
-            current = new
-            i += 3 if named else 1
-        elif i + 2 < len(tokens) and tokens[i + 1] == "=":
-            current.append((tokens[i].strip('"'), tokens[i + 2].strip('"')))
-            i += 3
-        else:
-            current.append((None, tokens[i].strip('"')))
-            i += 1
-    return root
-
-
-def values(items):
-    return {k: v for k, v in items if isinstance(v, str)}
-
-
-def find_vic2(mod):
-    if (mod.parent.parent / "map/definition.csv").exists() and mod.parent.name == "mod":
-        return mod.parent.parent
-    if Path("configuration.txt").exists():
-        m = re.search(r'^\s*Vic2directory\s*=\s*"([^"]*)"', Path("configuration.txt").read_text("utf-8", errors="replace"), re.M)
-        if m and Path(m[1]).is_dir():
-            return Path(m[1])
-    return None
-
-
-class Mod:
-    """The parts of a converted mod that the facts and the checks need."""
-
-    def __init__(self, folder):
-        self.folder = Path(folder).resolve()
-        digest = self.folder / "history_digest.json"
-        if not digest.exists():
-            raise Problem(f"{digest} is missing. Convert the save again with this version of the converter.")
-        self.digest = json.loads(digest.read_text("utf-8"))
-        self.vic2 = find_vic2(self.folder)
-        if not self.vic2:
-            raise Problem("Cannot find Victoria 2. Run this next to the converter's configuration.txt, or on a mod in Victoria 2/mod.")
-        self.start = int(self.digest["end_date"].split(".")[0])
-        self.text = {}
-        for base in (self.vic2, self.folder):
-            for path in sorted((base / "localisation").glob("*.csv"), reverse=True):
-                if path.name == Path(TEXT_FILE).name:
-                    continue
-                for line in read(path).splitlines():
-                    parts = line.split(";", 2)
-                    if len(parts) > 1 and parts[1]:
-                        self.text[parts[0]] = parts[1]
-        self.tags = set(re.findall(r'^\s*([A-Z0-9]{3})\s*=\s*"', read(self.folder / "common/countries.txt"), re.M))
-        self.cultures = {c for _, group in tree(read(self.folder / "common/cultures.txt")) if isinstance(group, list)
-                         for c, v in group if isinstance(v, list)}
-        self.owner, self.cores = {}, collections.defaultdict(set)
-        for path in glob.glob(str(self.folder / "history/provinces/**/*.txt"), recursive=True):
-            m = re.match(r"\d+", os.path.basename(path))
-            if not m:
-                continue
-            for key, value in tree(read(path)):
-                if key == "owner":
-                    self.owner[int(m[0])] = value
-                elif key == "add_core":
-                    self.cores[int(m[0])].add(value)
-        self.people = collections.defaultdict(collections.Counter)  # province: culture: people
-        for path in glob.glob(str(self.folder / "history/pops/1836.1.1/*.txt")):
-            for province, pops in tree(read(path)):
-                if province and province.isdigit() and isinstance(pops, list):
-                    for _, pop in pops:
-                        if isinstance(pop, list):
-                            pop = values(pop)
-                            self.people[int(province)][pop.get("culture", "")] += 4 * int(pop.get("size", 0))
-        self.overlord, self.allies = {}, collections.defaultdict(set)
-        for path in (self.folder / "history/diplomacy").glob("*.txt"):
-            for kind, block in tree(read(path)):
-                if not isinstance(block, list):
-                    continue
-                pact = values(block)
-                if kind in ("vassal", "substate", "union"):
-                    self.overlord[pact.get("second")] = pact.get("first")
-                elif kind == "alliance":
-                    self.allies[pact.get("first")].add(pact.get("second"))
-                    self.allies[pact.get("second")].add(pact.get("first"))
-        self.lands = collections.defaultdict(list)
-        for province, tag in self.owner.items():
-            self.lands[tag].append(province)
-        self.modifiers = self.read_modifiers()
-        self.pictures = self.read_pictures()
-
-    def read_modifiers(self):
-        found = {}
-        for base in (self.vic2, self.folder):
-            path = base / "common/event_modifiers.txt"
-            if path.exists():
-                if base == self.folder:
-                    found = {}  # the mod's file replaces the game's
-                for name, block in tree(read(path)):
-                    if name in MODIFIERS and isinstance(block, list):
-                        found[name] = ", ".join(f"{k} {v}" for k, v in block if k and k != "icon" and isinstance(v, str))
-        return found
-
-    def read_pictures(self):
-        there = {}
-        for base in (self.vic2, self.folder):
-            for path in (base / "gfx/pictures/events").glob("*"):
-                there[path.stem.lower()] = path.stem
-        return [there[p.lower()] for p in PICTURES if p.lower() in there]
-
-    def name(self, tag):
-        return self.text.get(tag, tag)
-
-    def province(self, number):
-        return self.text.get(f"PROV{number}", f"province {number}")
-
-    def culture(self, culture):
-        return self.text.get(culture, culture.replace("_", " "))
-
-    def population(self, tag):
-        return sum(sum(self.people[p].values()) for p in self.lands[tag])
-
-    def history(self, tag):
-        path = next(iter(sorted((self.folder / "history/countries").glob(tag + "*.txt"))), None)
-        return tree(read(path)) if path else []
-
-    def largest(self, count):
-        """The independent countries worth writing about, the player's first."""
-        def weight(tag):
-            civilized = values(self.history(tag)).get("civilized") == "yes"
-            return self.population(tag) * (1 if civilized else 0.2)
-        living = [t for t in self.lands if t not in self.overlord and t in self.tags]
-        ranked = sorted(living, key=weight, reverse=True)
-        player = self.digest["countries"].get(self.digest.get("player"), {}).get("vic2")
-        if player in self.lands:
-            ranked = [player] + [t for t in ranked if t != player]
-        return ranked[:count]
-
+# What an event is about. Every country gets its own, one from each group in turn, so that not all of them unveil a monument.
+PAST = {
+    "memoir": "an old soldier or minister, or the heir to their papers, publishes or confesses something about a named war",
+    "exiles": "families from a lost town, or from a country that is gone, want something from the government",
+    "pretender": "someone claims the rights of a former dynasty or form of government",
+    "document": "a found letter, treaty or ledger changes how a named war or ruler is seen"}
+PROBLEM = {
+    "peoples": "language, schools or offices of one of the smaller peoples of the country",
+    "faith": "a quarrel over the church, its land, or another faith",
+    "money": "debts, taxes, a bank or a harvest, with roots in the facts",
+    "army": "a reform of army or navy that a named defeat or victory speaks for or against",
+    "press": "a newspaper, a play or a professor touches a sore spot of the history",
+    "governor": "a governor, colony or subject goes its own way"}
+STAKES = {
+    "border": "an incident at the border with a country that holds land of the L facts or was an enemy in the W facts",
+    "alliance": "a treaty with a named country is put to the test: a call for help, a secret clause, a broken promise",
+    "plot": "a foreign court is caught paying for a conspiracy",
+    "unrest": "open unrest of one of the smaller peoples, with a demand that splits the government",
+    "throne": "a succession, an election or a marriage that a foreign court disputes"}
+KINDS = {**PAST, **PROBLEM, **STAKES}
+MONUMENTS = re.compile(r"petition|monument|statue|anniversar|memorial|centenar|jubilee|commemorat", re.I)
+GAINS = {"prestige": 1, "money": 1, "infamy": -1, "war_exhaustion": -1, "militancy": -1, "culture_militancy": -1, "relations": 1}
 
 # ---------------------------------------------------------------- facts about one country
-
-def year(when):
-    return int(when.split(".")[0])
-
 
 def soldiers(count):
     return f"{count:,}"
@@ -380,10 +226,6 @@ class Facts:
             self.add("L", f"Land now held by {mod.name(owner)} [{owner}]: " + "; ".join(parts))
 
 
-def as_date(when):
-    return tuple(int(x) for x in when.split("."))
-
-
 # ---------------------------------------------------------------- asking Claude
 
 SYSTEM = """You write events for Victoria 2 that make a converted Europa Universalis IV campaign feel remembered. \
@@ -397,28 +239,38 @@ What makes a good event here:
 List the ids of those facts in "basis". Never contradict the facts, and never use real history that is not in them.
 - It is set after {start}. The people in the facts are remembered, aged or dead by then, so do the sums: someone who fought \
 40 years ago is old, someone from a century ago is a statue.
-- The events differ from each other in theme and in time, and cover more than wars where the facts allow: succession, faith, \
-peoples of the country, colonies, allies.
+- Each has another one of the kinds listed below, and they are spread over the years. Something happens in it that the \
+government has to answer now. At most one of them is about a monument, an anniversary or a petition.
 - The choices are a real dilemma. Each has a price as well as a gain, no choice is simply better, and the effects follow from \
-the text. The first choice is the more likely one.
-- The voice is that of the period: concrete, dry, sometimes wry. Address the government as "we". No modern phrases.
+the text: whoever is named in a choice is touched by its effects. The first choice is the more likely one.
+- In the kinds marked (!) much is at stake. At least one choice there has a heavy effect: relations of 75 or more either way, \
+culture_militancy of 2 or more either way, a modifier, a core, an alliance made or broken, or a casus_belli.
+- Address the government as "we". No modern phrases.
 
+{style}
+
+Kinds, one event for each:
+{kinds}
+If the facts cannot carry a kind, stay as close to it as they allow.
+{wishes}
 Form:
-- title: at most 45 characters. text: 250 to 650 characters. A choice: at most 50 characters. Plain English in Latin letters.
+- title: at most 45 characters. text: 300 to 750 characters. A choice: at most 50 characters. Whole sentences of plain English in Latin letters.
 - from_year: {start} to {last}. to_year: 5 to 15 years later. The event happens once at a random time between them.
 - 2 or 3 choices with 1 to 4 effects each. ai_weight is how likely a computer player takes it, 1 to 100.
 - "conditions" may be empty. The land and the countries in effects are checked automatically.
 - Text must stay true if the borders of other countries have moved a little since {start}.
-- Never write ids, tags, numbers in brackets or effects into title, text or choices.
+- Never write ids, tags, numbers in brackets or effects into title, text or choices. The game adds a note on war and infamy itself.
 
 Effects, all on {name} unless stated:
-- prestige -20..20, infamy -5..5 (above zero is bad), war_exhaustion -5..5, plurality -5..5, money -10000..10000 \
+- prestige -35..25, infamy -5..5 (above zero is bad), war_exhaustion -5..5, plurality -5..5, money -20000..20000 \
 (use small sums for small countries), militancy and consciousness of the whole people -3..3. Ordinary events use a third of the range.
-- culture_militancy, culture_consciousness: value -4..4 with "culture", one of: {cultures}
-- relations: value -150..150 with "tag"
+- culture_militancy -6..6, culture_consciousness -4..4: value with "culture", one of: {cultures}
+- relations: value -200..200 with "tag"
+- influence: value -200..200 with "tag", our influence over a weaker country. Only counts for great powers.
+- alliance, break_alliance: with "tag"
 - add_core: "province" from the L facts that says no core. A strong claim, at most one choice in all your events.
 - drop_core: "province" from the L facts that is our core. Gives up the claim for good.
-- casus_belli: a reason for war against "tag" for "months" 12..60. "cb" is humiliate, cut_down_to_size, or acquire_core_state \
+- casus_belli, at most one choice in all your events: a reason for war against "tag" for "months" 12..60. "cb" is humiliate, cut_down_to_size, or acquire_core_state \
 which needs "province", a core of ours in the L facts that this country holds. Rare and dangerous.
 - modifier: "modifier" for "months" 12..60, one of:
 {modifiers}
@@ -434,7 +286,7 @@ The largest countries of the world, for context: {world}
 """
 
 
-def schema(mod):
+def schema(mod, kinds):
     text, whole = {"type": "string"}, {"type": "integer"}
     effect = {"type": "object", "additionalProperties": False, "required": ["type"], "properties": {
         "type": {"enum": EFFECTS}, "value": {"type": "number"}, "tag": text, "province": whole, "culture": text,
@@ -444,18 +296,29 @@ def schema(mod):
     option = {"type": "object", "additionalProperties": False, "required": ["text", "ai_weight", "effects"], "properties": {
         "text": text, "ai_weight": whole, "effects": {"type": "array", "items": effect}}}
     event = {"type": "object", "additionalProperties": False,
-             "required": ["title", "text", "basis", "picture", "from_year", "to_year", "conditions", "options"], "properties": {
-                 "title": text, "text": text, "basis": {"type": "array", "items": text}, "picture": {"enum": mod.pictures},
+             "required": ["kind", "title", "text", "basis", "picture", "from_year", "to_year", "conditions", "options"], "properties": {
+                 "kind": {"enum": sorted(kinds)}, "title": text, "text": text, "basis": {"type": "array", "items": text}, "picture": {"enum": mod.pictures},
                  "from_year": whole, "to_year": whole, "conditions": {"type": "array", "items": condition},
                  "options": {"type": "array", "items": option}}}
     return {"type": "object", "additionalProperties": False, "required": ["events"],
             "properties": {"events": {"type": "array", "items": event}}}
 
 
-def prompt_for(facts, count, world):
+def kinds_for(place, count):
+    """What the events of the country at this place of the list are about: past, problem, stakes, past, ..."""
+    kinds = []
+    for number in range(count):
+        group = list((PAST, PROBLEM, STAKES)[number % 3])
+        kind = group[(place + number // 3) % len(group)]
+        kinds.append(kind if kind not in kinds else next((k for k in KINDS if k not in kinds), kind))
+    return kinds
+
+
+def prompt_for(facts, kinds, world, wishes):
     mod = facts.mod
     return INSTRUCTIONS.format(
-        count=count, name=mod.name(facts.tag), tag=facts.tag, start=mod.start, last=mod.start + WINDOW,
+        count=len(kinds), kinds="\n".join(f"- {k}{' (!)' if k in STAKES else ''}: {KINDS[k]}" for k in kinds),
+        wishes=storylines.wishes_text(wishes), style=STYLE, name=mod.name(facts.tag), tag=facts.tag, start=mod.start, last=mod.start + WINDOW,
         cultures=", ".join(sorted(facts.cultures)), pictures=", ".join(mod.pictures),
         modifiers="\n".join(f"  {k}: {v}" for k, v in sorted(mod.modifiers.items())),
         tags=", ".join(f"{t} {mod.name(t)}" for t in sorted(facts.countries - {facts.tag})), facts="\n".join(facts.lines), world=world)
@@ -472,7 +335,7 @@ def find_claude():
 
 
 def ask(claude, prompt, answer_schema, model):
-    """One question to the Claude Code command line, on the user's own login. Returns the list of events."""
+    """One question to the Claude Code command line, on the user's own login. Returns the answer as data."""
     # Without these it uses the login of the user's plan. With them it would bill the API account.
     env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
     command = [claude, "-p", "--safe-mode", "--tools", "", "--no-session-persistence", "--output-format", "json",
@@ -487,34 +350,10 @@ def ask(claude, prompt, answer_schema, model):
         raise RuntimeError((done.stderr or done.stdout).decode("utf-8", errors="replace").strip()[-300:] or "no answer")
     if answer.get("is_error") or not isinstance(answer.get("structured_output"), dict):
         raise RuntimeError(str(answer.get("result") or answer.get("subtype"))[:300])
-    return answer["structured_output"].get("events", [])
+    return answer["structured_output"]
 
 
 # ---------------------------------------------------------------- checking and writing events
-
-def plain(text):
-    """Text that Vic2 can show: Windows-1252, no line breaks, none of the characters that mean something in its text files."""
-    for a, b in (("\u2019", "'"), ("\u2018", "'"), ("\u201c", '"'), ("\u201d", '"'), ("\u2013", "-"), ("\u2014", " - "),
-                 ("\u2026", "..."), (";", ","), ("$", ""), ("\u00a7", ""), ("\u0142", "l"), ("\u0141", "L"), ("\u0111", "d"), ("\u0131", "i")):
-        text = text.replace(a, b)
-    out = ""
-    for c in text:
-        try:
-            c.encode("cp1252")
-            out += c
-        except UnicodeEncodeError:
-            out += "".join(x for x in unicodedata.normalize("NFKD", c) if x.isascii())
-    return re.sub(r"\s+", " ", re.sub(r"[\x00-\x1f\x7f-\x9f\\]", " ", out)).strip()
-
-
-class Bad(Exception):
-    """Why an event cannot be used."""
-
-
-def need(condition, reason):
-    if not condition:
-        raise Bad(reason)
-
 
 class Writer:
     """Turns one event from Claude into script, or raises Bad."""
@@ -558,6 +397,8 @@ class Writer:
             value = f"{value:g}"
             if kind == "relations":
                 return f"relation = {{ who = {self.tag(item)} value = {value} }}"
+            if kind == "influence":
+                return f"diplomatic_influence = {{ who = {self.tag(item)} value = {value} }}"
             if kind.startswith("culture_"):
                 culture = item.get("culture")
                 need(culture in self.facts.cultures, f"{kind}: {culture} is not one of the allowed cultures")
@@ -578,6 +419,15 @@ class Writer:
                 self.trigger(f"{tag} = {{ owns = {province} }}")
             self.trigger(f"NOT = {{ war_with = {tag} }}")
             return f"casus_belli = {{ target = {tag} type = {cb} months = {self.months(item)} }}"
+        if kind == "alliance":
+            tag = self.tag(item)
+            for line in (f"NOT = {{ alliance_with = {tag} }}", f"NOT = {{ war_with = {tag} }}"):
+                self.trigger(line)
+            return f"create_alliance = {tag}"
+        if kind == "break_alliance":
+            tag = self.tag(item)
+            self.trigger(f"alliance_with = {tag}")
+            return f"leave_alliance = {tag}"
         if kind == "modifier":
             need(item.get("modifier") in self.mod.modifiers, f"modifier: unknown modifier {item.get('modifier')}")
             return f"add_country_modifier = {{ name = {item['modifier']} duration = {30 * self.months(item)} }}"
@@ -603,27 +453,28 @@ class Writer:
     def write(self, event, number):
         """(script, [(key, text)]) of an event"""
         start = self.mod.start
-        title, text = plain(event["title"]), plain(event["text"])
-        need(3 <= len(title) <= 55, f"title has {len(title)} characters")
-        need(150 <= len(text) <= 800, f"text has {len(text)} characters")
+        first, last = event["from_year"], event["to_year"]
+        tags = self.facts.countries
+        title = readable(event["title"], 3, 55, "title", tags, last)
+        text = readable(event["text"], 200, 950, "text", tags, last)
         need(event["basis"] and set(event["basis"]) <= self.facts.ids, f"basis {event['basis']} names facts that do not exist")
         need(event["picture"] in self.mod.pictures, f"unknown picture {event['picture']}")
-        first, last = event["from_year"], event["to_year"]
         need(start <= first <= start + WINDOW and 3 <= last - first <= 25, f"years {first} to {last} are out of range")
         need(2 <= len(event["options"]) <= 3, "needs 2 or 3 choices")
         for condition in event["conditions"]:
             self.condition(condition)
         need(not {"war = yes", "war = no"} <= set(self.triggers), "at_peace and at_war together")
+        need(not any(f"NOT = {{ {t} }}" in self.triggers for t in self.triggers), "it asks for an alliance to exist and not to exist")
         need(not {"is_greater_power = yes", "is_greater_power = no"} <= set(self.triggers), "is_great_power and not_great_power together")
         key = f"AIEVT{number}"
         texts = [(key + "_T", title), (key + "_D", text)]
         options = []
         for letter, option in zip("ABC", event["options"]):
-            label = plain(option["text"])
-            need(2 <= len(label) <= 65, f"choice '{label}' has {len(label)} characters")
+            label = readable(option["text"], 2, 65, "choice", tags, last)
             need(1 <= len(option["effects"]) <= 5, "a choice needs 1 to 5 effects")
             effects = [self.effect(e) for e in option["effects"]]
-            texts.append((f"{key}_{letter}", label))
+            need(len({re.sub(r"= -?[0-9.]+", "", e) for e in effects}) == len(effects), f"choice '{label}' has the same effect twice")
+            texts.append((f"{key}_{letter}", label + coloured(effects, self.mod.name)))
             options += ["", "\toption = {", f'\t\tname = "{key}_{letter}"'] + ["\t\t" + e for e in effects]
             options += [f"\t\tai_chance = {{ factor = {min(max(option['ai_weight'], 1), 100)} }}", "\t}"]
         # Four half-lives fit in the window, so nineteen out of twenty events happen.
@@ -636,12 +487,47 @@ class Writer:
         return "\n".join(script), texts
 
 
-def check(facts, events):
-    """(usable events, reasons why the others are not)"""
+def weigh(event):
+    """Bad if the choices are no dilemma, or if nothing is at stake where something should be."""
+    def tilt(option):
+        """1 if a choice only gives, -1 if it only costs, 0 if it does both or neither"""
+        signs = {GAINS.get(e["type"], 0) * (1 if e.get("value", 0) > 0 else -1) for e in option["effects"]}
+        return signs.pop() if len(signs) == 1 else 0
+
+    def heavy(effect):
+        least = {"relations": 75, "culture_militancy": 2}.get(effect["type"])
+        return abs(effect["value"]) >= least if least else effect["type"] in ("add_core", "drop_core", "casus_belli", "modifier", "alliance", "break_alliance")
+
+    tilts = [tilt(o) for o in event["options"]]
+    need(not (1 in tilts and -1 in tilts), "one choice only gives and another only costs, that is no dilemma")
+    labels = [plain(o["text"]).lower() for o in event["options"]]
+    need(len(set(labels)) == len(labels), "two choices say the same")
+    if event["kind"] in STAKES:
+        need(any(heavy(e) for o in event["options"] for e in o["effects"]), "too little is at stake for its kind")
+
+
+def fits(event, others, kinds):
+    """Bad if an event does not fit in with the others of the country."""
+    need(event["kind"] in kinds, f"kind {event['kind']} was not asked for")
+    need(all(event["kind"] != o["kind"] for o in others), f"there is another event of the kind {event['kind']}")
+    for other in others:
+        need(plain(event["title"]).lower() != plain(other["title"]).lower() and not alike(event["text"], other["text"]),
+             f"it is much the same as \"{other['title']}\"")
+    need(not (MONUMENTS.search(event["title"]) and any(MONUMENTS.search(o["title"]) for o in others)), "one monument, anniversary or petition is enough")
+    for effect in ("add_core", "casus_belli"):
+        count = sum(e["type"] == effect for o in others + [event] for option in o["options"] for e in option["effects"])
+        need(count <= 1 or all(e["type"] != effect for option in event["options"] for e in option["effects"]),
+             f"{effect} may be in one choice of all events")
+
+
+def check(facts, events, kinds, kept=()):
+    """(usable events, reasons why the others are not). kept are events of the country that passed before."""
     good, reasons = [], []
     for event in events:
         try:
             Writer(facts).write(event, FIRST_ID)
+            weigh(event)
+            fits(event, list(kept) + good, kinds)
             good.append(event)
         except Bad as why:
             reasons.append(f"\"{event.get('title')}\": {why}")
@@ -659,9 +545,10 @@ def used_ids(mod):
     return ids
 
 
-def write_mod(mod, finished):
+def write_mod(mod, finished, stories):
+    """Writes all events into the mod, and a list of them for people. Returns how many there are."""
     taken, number = used_ids(mod), FIRST_ID
-    scripts, lines = [], []
+    scripts, lines, overview = [], [], []
     for facts, events in finished:
         scripts.append(f"# {plain(mod.name(facts.tag))}\n")
         for event in events:
@@ -669,91 +556,171 @@ def write_mod(mod, finished):
                 number += 1
             script, texts = Writer(facts).write(event, number)
             scripts.append(script)
-            # The same text for every language, the game shows nothing for an empty one.
-            lines += [";".join([key] + [text] * 13 + ["x"]) for key, text in texts]
+            lines += texts
+            overview.append(f"{number}  {facts.tag}  {event['from_year']}-{event['to_year']}  {plain(event['title'])}")
             number += 1
+    number = max(number, FIRST_ID + 5000)
+    for story in stories:
+        while taken & set(range(number, number + len(story.pages))):
+            number += 1000
+        script, texts, listed = story.write(number)
+        scripts.append(script)
+        lines += texts
+        overview += listed
+        number += len(story.pages)
+    # The same text for every language, the game shows nothing for an empty one.
+    table = "".join(";".join([key] + [text] * 13 + ["x"]) + "\n" for key, text in lines)
     for name, content in ((EVENT_FILE, "# Written by ai_events.py, which replaces this file when it runs again.\n\n" + "\n".join(scripts)),
-                          (TEXT_FILE, "\n".join(lines) + "\n")):
+                          (TEXT_FILE, table)):
         path = mod.folder / name
         path.parent.mkdir(exist_ok=True)
         path.write_bytes(content.encode("cp1252", errors="replace"))
+    (mod.folder / "ai_events").mkdir(exist_ok=True)
+    (mod.folder / "ai_events/list.txt").write_text(
+        "To see an event at once, play as its country, open the game's console and type: event NUMBER\n\n" + "\n".join(overview) + "\n", "utf-8")
+    return len(overview)
 
 
-def events_for(facts, args, claude, world):
+def cached(mod, name, prompt, args, write):
+    """The answer write() gives, or that of an earlier run with the same question."""
+    key = hashlib.sha256(json.dumps([SYSTEM, prompt, args.model]).encode()).hexdigest()[:12]
+    path = mod.folder / "ai_events" / f"{name}_{key}.json"
+    if path.exists() and not args.fresh:
+        return json.loads(path.read_text("utf-8")), True
+    answer = write()
+    if answer:
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps(answer, indent=1, ensure_ascii=False), "utf-8")
+    return answer, False
+
+
+def events_for(facts, kinds, args, claude, world):
     """Events for one country, from the cache or from Claude, with one more try for those that fail the checks."""
     mod = facts.mod
-    prompt = prompt_for(facts, args.events, world)
-    key = hashlib.sha256(json.dumps([SYSTEM, prompt, args.model]).encode()).hexdigest()[:12]
-    cache = mod.folder / "ai_events" / f"{facts.tag}_{key}.json"
-    if cache.exists() and not args.fresh:
-        good, _ = check(facts, json.loads(cache.read_text("utf-8")))
-        if good:
-            log(f"\t{mod.name(facts.tag)}: {len(good)} events from the last run")
-            return good
-    good, reasons = check(facts, ask(claude, prompt, schema(mod), args.model))
-    if reasons:
-        again = (f"{prompt}\nYou answered this before. These events are fine and stay, do not repeat them: "
-                 f"{json.dumps([e['title'] for e in good])}. These broke the rules and were dropped:\n- " + "\n- ".join(reasons)
-                 + f"\nWrite {len(reasons)} events to replace the dropped ones.")
-        try:
-            more, reasons = check(facts, ask(claude, again, schema(mod), args.model))
-            good += more
-        except (RuntimeError, subprocess.TimeoutExpired):
-            pass  # keep what we have
-        for reason in reasons:
-            log(f"\t{mod.name(facts.tag)}: dropped {reason}", "WARNING")
-    good = good[:args.events]
-    if good:
-        cache.parent.mkdir(exist_ok=True)
-        cache.write_text(json.dumps(good, indent=1, ensure_ascii=False), "utf-8")
-    log(f"\t{mod.name(facts.tag)}: {len(good)} events")
-    return good
+    prompt = prompt_for(facts, kinds, world, args.prompt)
+
+    def write():
+        good, reasons = check(facts, ask(claude, prompt, schema(mod, kinds), args.model).get("events", []), kinds)
+        missing = [k for k in kinds if k not in {e["kind"] for e in good}]
+        if missing:
+            again = (f"{prompt}\nYou answered this before. These events are fine and stay, do not repeat them: "
+                     f"{json.dumps([e['title'] for e in good])}. These broke the rules and were dropped:\n- " + "\n- ".join(reasons)
+                     + f"\nWrite only {len(missing)} new, of the kinds {', '.join(missing)}.")
+            try:
+                more, reasons = check(facts, ask(claude, again, schema(mod, missing), args.model).get("events", []), missing, good)
+                good += more
+            except (RuntimeError, subprocess.TimeoutExpired):
+                pass  # keep what we have
+            for reason in reasons:
+                log(f"\t{mod.name(facts.tag)}: dropped {reason}", "WARNING")
+        return good
+
+    events, old = cached(mod, facts.tag, prompt, args, write)
+    if old:
+        events, _ = check(facts, events, kinds)
+    log(f"\t{mod.name(facts.tag)}: {len(events)} events{' from the last run' if old else ''}")
+    return events
+
+
+def tell(story, args, claude):
+    """Lets Claude write the pages of a storyline. Pages it does not get right keep their built-in words."""
+    prompt = story.prompt(args.prompt)
+
+    def write():
+        good, reasons = story.check(ask(claude, prompt, story.schema(), args.model).get("pages", []))
+        missing = [p.key for p in story.pages if p.key not in good]
+        if missing:
+            again = (f"{prompt}\nYou answered this before, and these pages are still missing: {', '.join(missing)}. What was wrong:\n- "
+                     + "\n- ".join(reasons) + "\nWrite only the missing pages.")
+            try:
+                good.update(story.check(ask(claude, again, story.schema(), args.model).get("pages", []))[0])
+            except (RuntimeError, subprocess.TimeoutExpired):
+                pass
+        return list(good.values())
+
+    pages, old = cached(story.mod, story.name, prompt, args, write)
+    story.words, _ = story.check(pages)
+    log(f"\t{story.title}: {len(story.words)} of {len(story.pages)} pages{' from the last run' if old else ''}"
+        + ("" if len(story.words) == len(story.pages) else ", the rest has built-in words"))
 
 
 def run(args):
     mod = Mod(args.mod)
-    tags = mod.largest(args.countries)
-    if not tags:
+    tags = mod.largest(args.countries) if args.history else []
+    if args.history and not tags:
         raise Problem("No countries to write about.")
     world = ", ".join(f"{mod.name(t)} {mod.population(t) / 1e6:.0f}M" for t in mod.largest(12))
     all_facts = [Facts(mod, tag) for tag in tags]
+    lines_of = lambda tag: Facts(mod, tag).lines
+    stories = (storylines.spring(mod, lines_of) if args.spring else []) + (storylines.great_game(mod, lines_of) if args.great_game else [])
     if args.show_facts:
-        for facts in all_facts:
-            print("\n".join(facts.lines), end="\n\n")
+        for lines in [f.lines for f in all_facts] + [[s.prompt(args.prompt)] for s in stories]:
+            print("\n".join(lines), end="\n\n")
         return 0
-    claude = find_claude()
-    log(f"Writing events for {', '.join(mod.name(t) for t in tags)}")
-    results = {}
-    with concurrent.futures.ThreadPoolExecutor(4) as pool:
-        jobs = {pool.submit(events_for, facts, args, claude, world): facts for facts in all_facts}
-        for job in concurrent.futures.as_completed(jobs):
-            facts = jobs[job]
-            try:
-                results[facts.tag] = job.result()
-            except subprocess.TimeoutExpired:
-                log(f"\t{mod.name(facts.tag)}: no answer in {TIMEOUT // 60} minutes", "WARNING")
-            except (RuntimeError, OSError) as why:
-                log(f"\t{mod.name(facts.tag)}: {why}", "WARNING")
-    finished = [(f, results[f.tag]) for f in all_facts if results.get(f.tag)]
-    if not finished:
+    claude, results = None, {}
+    if args.history:
+        try:
+            claude = find_claude()
+        except Problem as why:
+            if not stories:
+                raise
+            log(f"{why} The storylines get their built-in words.", "WARNING")
+    if claude:
+        if args.prompt:
+            log(f"Your wishes for the events: {args.prompt}")
+        log(f"Writing events for {', '.join(mod.name(t) for t in tags)}")
+        with concurrent.futures.ThreadPoolExecutor(4) as pool:
+            jobs = {pool.submit(events_for, facts, kinds_for(i, args.events), args, claude, world): facts.tag for i, facts in enumerate(all_facts)}
+            jobs.update({pool.submit(tell, story, args, claude): story for story in stories})
+            for job in concurrent.futures.as_completed(jobs):
+                what = jobs[job]
+                name = mod.name(what) if isinstance(what, str) else what.title
+                try:
+                    results[what] = job.result()
+                except subprocess.TimeoutExpired:
+                    log(f"\t{name}: no answer in {TIMEOUT // 60} minutes", "WARNING")
+                except (RuntimeError, OSError) as why:
+                    log(f"\t{name}: {why}", "WARNING")
+    finished = []
+    for facts in all_facts:
+        told = [e for _, events in finished for e in events]
+        fresh = [e for e in results.get(facts.tag) or [] if not any(alike(e["text"], o["text"]) for o in told)]
+        if fresh:
+            finished.append((facts, fresh))
+    if not finished and not stories:
         raise Problem("Claude wrote no usable events.")
-    write_mod(mod, finished)
-    log(f"Added {sum(len(e) for _, e in finished)} events to {EVENT_FILE}")
+    count = write_mod(mod, finished, stories)
+    log(f"Added {count} events to {EVENT_FILE}. They are listed in ai_events/list.txt.")
     if len(finished) < len(all_facts):
-        log("Some countries are missing. Run ai_events.py on the mod again to fill them in.", "WARNING")
+        log("Some countries are missing. Run scripts/ai_events.py on the mod again to fill them in.", "WARNING")
     return 0
 
 
-def main():
+def arguments():
+    options = settings()
     parser = argparse.ArgumentParser(description="Adds events about a converted save's EU4 history, written by Claude.")
     parser.add_argument("mod", help="folder of the converted mod")
+    for flag, option, text in (("--history", "ai_events", "events about the history of the largest countries, written by Claude"),
+                               ("--spring", "spring_of_nations", "storyline: peoples rise against the large countries"),
+                               ("--great-game", "great_game", "storyline: the two strongest powers compete over their neighbours")):
+        parser.add_argument(flag, choices=["yes", "no"], default=options.get(option, "no"), help=text)
+    parser.add_argument("--prompt", default=options.get("ai_prompt", ""), help="wishes for the events, in your own words")
     parser.add_argument("--countries", type=int, default=8, help="how many countries get events (default 8)")
     parser.add_argument("--events", type=int, default=3, help="events for each country (default 3)")
     parser.add_argument("--model", default="", help="Claude model, for example sonnet (default: what Claude Code uses)")
     parser.add_argument("--fresh", action="store_true", help="write new events instead of keeping those of the last run")
-    parser.add_argument("--show-facts", action="store_true", help="only print what would be sent about each country")
+    parser.add_argument("--show-facts", action="store_true", help="only print what would be sent to Claude")
+    args = parser.parse_args()
+    args.history, args.spring, args.great_game = (x == "yes" for x in (args.history, args.spring, args.great_game))
+    if not (args.history or args.spring or args.great_game):
+        args.history = True  # why else run this
+    args.prompt = storylines.clean_wishes(args.prompt)
+    return args
+
+
+def main():
     try:
-        return run(parser.parse_args())
+        return run(arguments())
     except Problem as why:
         log(str(why), "WARNING")
         return 1

@@ -45,5 +45,16 @@ A: Vic2 supports only some languages normally, but there are edits online that m
 
 Q: How do the events written by Claude work?
 A: Choose "Yes" for them in the converter's options (or ai_events = "yes" in configuration.txt). You need Python 3 and Claude Code (the "claude" command), installed and logged in; it uses the limits of your Claude plan. The rulers, wars and lost provinces of the 8 largest countries, yours among them, are sent to Claude, which writes 3 events for each. If anything goes wrong you still get the normal mod.
-You can also run it by hand on any mod made by this version, from the EU4ToVic2 folder: python3 ai_events.py output/NAME
---countries 12 and --events 5 change the amount, --model picks the Claude model, --fresh writes new events instead of keeping the old ones, --show-facts only prints what would be sent. To run it on a mod already in Victoria 2/mod give that folder instead.
+In "Your wishes for these events" you can say what they should be like, in your own words. Your wishes steer theme, mood and language. They cannot add effects that the converter does not know or change your history.
+Every event is checked before it goes into the mod: its effects, provinces and countries, that its choices are a real decision, that no two are alike, and that the text is fit to read. What fails is written once more, and left out if it fails again.
+
+Q: What are the springtime of nations and the great game?
+A: Two storylines of linked events. In the first, the peoples of up to 6 large countries rise and demand states of their own; they can be won over, put down or let go. In the second, the two strongest powers compete for up to 3 weaker countries between them, which can end in a treaty, a humiliation or a war. Who takes part comes from your campaign. If Claude writes your events it also writes the words of these, otherwise they have standard texts and need no Claude, only Python 3.
+
+Q: How do I see the new events without waiting for them?
+A: ai_events/list.txt in the folder of the mod lists them. Play as the country of the event, open the game's console and type for example: event 83500000
+
+Q: Can I change the events, or test a mod, without converting again?
+A: Yes, from the EU4ToVic2 folder: python3 scripts/ai_events.py output/NAME and python3 scripts/test_mod.py output/NAME. For a mod already in Victoria 2/mod give that folder instead.
+ai_events.py uses the options in configuration.txt. --history, --spring and --great-game (yes or no) and --prompt "your wishes" overrule them, --countries 12 and --events 5 change the amount, --model picks the Claude model, --fresh writes new events instead of keeping the old ones, --show-facts only prints what would be sent.
+test_mod.py looks for things that the game would crash on, ignore or show broken. It does not start the game, so it cannot tell whether a campaign is fun.

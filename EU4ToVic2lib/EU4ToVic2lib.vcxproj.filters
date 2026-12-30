@@ -396,7 +396,7 @@
     <ClCompile Include="..\EU4ToVic2\Source\EU4World\Localization\EU4Localization.cpp">
       <Filter>EU4World\Localization</Filter>
     </ClCompile>
-    <ClCompile Include="..\EU4ToVic2\Source\Helpers\AiEvents.cpp">
+    <ClCompile Include="..\EU4ToVic2\Source\Helpers\Scripts.cpp">
       <Filter>Helpers</Filter>
     </ClCompile>
     <ClCompile Include="..\EU4ToVic2\Source\Helpers\TechValues.cpp">
@@ -976,7 +976,7 @@
     <ClInclude Include="..\EU4ToVic2\Source\Helpers\rakaly.h">
       <Filter>Helpers</Filter>
     </ClInclude>
-    <ClInclude Include="..\EU4ToVic2\Source\Helpers\AiEvents.h">
+    <ClInclude Include="..\EU4ToVic2\Source\Helpers\Scripts.h">
       <Filter>Helpers</Filter>
     </ClInclude>
     <ClInclude Include="..\EU4ToVic2\Source\Helpers\TechValues.h">

@@ -5,8 +5,33 @@
 #include "Log.h"
 #include "OSCompatibilityLayer.h"
 #include "ParserHelpers.h"
+#include <algorithm>
 #include <fstream>
+#include <sstream>
 Configuration theConfiguration;
+
+namespace
+{
+// People type what they like into ai_prompt, and the converter's window writes it down without escaping quotes. That derails
+// our parser and that of the window, which then forgets all its settings. So quotes within the prompt become single ones.
+std::string tamePrompt(std::istream& theStream)
+{
+	std::string tamed;
+	for (std::string line; std::getline(theStream, line);)
+	{
+		const auto begin = line.find_first_not_of(" \t");
+		if (begin != std::string::npos && line.compare(begin, 9, "ai_prompt") == 0)
+		{
+			const auto first = line.find('"');
+			const auto last = line.rfind('"');
+			if (first != last)
+				std::replace(line.begin() + static_cast<std::ptrdiff_t>(first) + 1, line.begin() + static_cast<std::ptrdiff_t>(last), '"', '\'');
+		}
+		tamed += line + '\n';
+	}
+	return tamed;
+}
+} // namespace
 
 void Configuration::instantiate(std::istream& theStream,
 	 const commonItems::ConverterVersion& converterVersion,
@@ -101,6 +126,21 @@ void Configuration::instantiate(std::istream& theStream,
 		aiEvents = aiEventsString == "yes";
 		Log(LogLevel::Info) << "AI Events: " << aiEventsString;
 	});
+	registerKeyword("spring_of_nations", [this](std::istream& theStream) {
+		const auto springString = commonItems::getString(theStream);
+		springOfNations = springString == "yes";
+		Log(LogLevel::Info) << "Springtime of Nations: " << springString;
+	});
+	registerKeyword("great_game", [this](std::istream& theStream) {
+		const auto greatGameString = commonItems::getString(theStream);
+		greatGame = greatGameString == "yes";
+		Log(LogLevel::Info) << "Great Game: " << greatGameString;
+	});
+	registerKeyword("test_mod", [this](std::istream& theStream) {
+		const auto testModString = commonItems::getString(theStream);
+		testMod = testModString == "yes";
+		Log(LogLevel::Info) << "Test Mod: " << testModString;
+	});
 	registerKeyword("hybrid_mod", [this](std::istream& theStream) {
 		const auto hybridModString = commonItems::getString(theStream);
 		hybridMod = HYBRIDMOD(std::stoi(hybridModString));
@@ -113,7 +153,8 @@ void Configuration::instantiate(std::istream& theStream,
 	registerRegex(commonItems::catchallRegex, commonItems::ignoreItem);
 
 	Log(LogLevel::Info) << "Reading configuration file";
-	parseStream(theStream);
+	std::stringstream configuration(tamePrompt(theStream));
+	parseStream(configuration);
 	clearRegisteredKeywords();
 	setOutputName();
 	verifyHPMInstallPath(DoesFolderExist);
@@ -287,7 +328,14 @@ ConfigurationFile::ConfigurationFile(const std::filesystem::path& filename, cons
 		throw std::runtime_error("Cound not open configuration file!");
 	}
 
-	theConfiguration.instantiate(confFile, converterVersion, commonItems::DoesFolderExist, commonItems::DoesFileExist);
-
+	const auto written = std::string(std::istreambuf_iterator<char>(confFile), {});
 	confFile.close();
+	std::stringstream configuration(written);
+	const auto tamed = tamePrompt(configuration);
+	// Compared by quotes, the only thing we change on purpose: a last line without an end is no reason to write.
+	if (std::count(written.begin(), written.end(), '"') != std::count(tamed.begin(), tamed.end(), '"'))
+		std::ofstream(filename) << tamed;
+
+	std::stringstream tamedConfiguration(tamed);
+	theConfiguration.instantiate(tamedConfiguration, converterVersion, commonItems::DoesFolderExist, commonItems::DoesFileExist);
 }

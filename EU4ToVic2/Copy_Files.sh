@@ -10,7 +10,8 @@ cp Data_Files/license.txt ../Release-Linux/Docs/
 cp Data_Files/log.txt ../Release-Linux/EU4ToVic2/
 cp Data_Files/configuration-example.txt ../Release-Linux/EU4ToVic2/
 cp Resources/librakaly.so ../Release-Linux/EU4ToVic2
-cp Data_Files/ai_events.py ../Release-Linux/EU4ToVic2
+mkdir -p ../Release-Linux/EU4ToVic2/scripts
+cp Data_Files/scripts/*.py ../Release-Linux/EU4ToVic2/scripts/
 
 # Copy Fronter configuration
 rm -rf ../Release-Linux/Configuration

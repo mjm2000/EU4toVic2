@@ -300,6 +300,73 @@ option = {
 	}
 }
 option = {
+	name = ai_prompt
+	displayName = AIPROMPT
+	tooltip = AIPROMPTTIP
+	textSelector = {
+		value = ""
+		editable = true
+		tooltip = AIPROMPTTIP2
+	}
+}
+option = {
+	name = spring_of_nations
+	displayName = SPRING
+	tooltip = SPRINGTIP
+	radioSelector = {
+		radioOption = {
+			name = no
+			displayName = SPRING1
+			tooltip = SPRING1TIP
+			default = true
+		}
+		radioOption = {
+			name = yes
+			displayName = SPRING2
+			tooltip = SPRING2TIP
+			default = false
+		}
+	}
+}
+option = {
+	name = great_game
+	displayName = GREATGAME
+	tooltip = GREATGAMETIP
+	radioSelector = {
+		radioOption = {
+			name = no
+			displayName = GREATGAME1
+			tooltip = GREATGAME1TIP
+			default = true
+		}
+		radioOption = {
+			name = yes
+			displayName = GREATGAME2
+			tooltip = GREATGAME2TIP
+			default = false
+		}
+	}
+}
+option = {
+	name = test_mod
+	displayName = TESTMOD
+	tooltip = TESTMODTIP
+	radioSelector = {
+		radioOption = {
+			name = no
+			displayName = TESTMOD1
+			tooltip = TESTMOD1TIP
+			default = true
+		}
+		radioOption = {
+			name = yes
+			displayName = TESTMOD2
+			tooltip = TESTMOD2TIP
+			default = false
+		}
+	}
+}
+option = {
 	name = output_name
 	displayName = MODNAME
 	tooltip = MODNAMETIP
