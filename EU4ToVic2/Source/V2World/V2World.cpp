@@ -1959,6 +1959,7 @@ void V2::World::output(const commonItems::ConverterVersion& converterVersion, co
 	}
 
 	hideVanillaHistory();
+	outputModNames(localization);
 
 	// verify countries got written
 	Log(LogLevel::Info) << "-> Verifying All Countries Written";
@@ -2132,6 +2133,85 @@ void V2::World::outputLocalisation(const EU4::EU4Localization& localization) con
 		output << "x\n";
 	}
 	output.close();
+}
+
+// A country that a mod renamed in EU4 (France as Neustria) keeps that name, even when Vic2 or the hybrid's mod has its own for the tag.
+void V2::World::outputModNames(const EU4::EU4Localization& localization) const
+{
+	const auto localisationPath = "output" / theConfiguration.getOutputName() / "localisation";
+	const auto files = commonItems::GetAllFilesInFolder(localisationPath); // sorted by name, and Vic2 keeps the first text it finds
+
+	std::map<std::string, std::string> presentNames;
+	for (const auto& file: files)
+	{
+		std::ifstream in(localisationPath / file);
+		std::string line;
+		while (std::getline(in, line))
+		{
+			if (line.size() > 4 && line[3] == ';')
+				presentNames.emplace(line.substr(0, 3), line.substr(4, line.find(';', 4) - 4));
+		}
+	}
+
+	const auto withoutArticle = [](const std::string& name) {
+		return name.starts_with("The ") || name.starts_with("the ") ? name.substr(4) : name;
+	};
+	std::set<std::string> renamed;
+	std::stringstream names;
+	for (const auto& [tag, country]: countries)
+	{
+		const auto& source = country->getSourceCountry();
+		if (!source || country->getProvinces().empty() || !localization.isNamedByMod(source->getTag()))
+			continue;
+		const auto name = Localisation::convert(country->getLocalisation().getLocalName());
+		if (const auto present = presentNames.find(tag);
+			 name.empty() || (present != presentNames.end() && withoutArticle(present->second) == withoutArticle(name)))
+			continue;
+		renamed.insert(tag);
+		country->getLocalisation().outputNames(names);
+	}
+	if (renamed.empty())
+		return;
+
+	// The names under each government go too, or a republic would be the French one again.
+	std::set<std::string> governments;
+	std::ifstream governmentsFile(localisationPath.parent_path() / "common/governments.txt");
+	std::string line;
+	while (std::getline(governmentsFile, line))
+	{
+		if (const auto nameEnd = line.find_first_of(" =\t"); nameEnd != std::string::npos && nameEnd > 0 && line.find('{') != std::string::npos)
+			governments.insert(line.substr(0, nameEnd));
+	}
+	const auto isReplaced = [&](const std::string& key) {
+		if (key.size() < 3 || !renamed.contains(key.substr(0, 3)))
+			return false;
+		return key.size() == 3 || key.substr(3) == "_ADJ" || (key[3] == '_' && governments.contains(key.substr(4)));
+	};
+	for (const auto& file: files)
+	{
+		std::ifstream in(localisationPath / file, std::ios::binary);
+		std::string kept;
+		auto dropped = false;
+		while (std::getline(in, line))
+		{
+			if (isReplaced(line.substr(0, line.find(';'))))
+			{
+				dropped = true;
+				continue;
+			}
+			kept += line;
+			if (!in.eof())
+				kept += '\n';
+		}
+		in.close();
+		if (dropped)
+			std::ofstream(localisationPath / file, std::ios::binary) << kept;
+	}
+	std::ofstream output(localisationPath / "0_Names.csv", std::ofstream::app);
+	if (!output.is_open())
+		throw std::runtime_error("Could not update 0_Names.csv!");
+	output << names.str();
+	Log(LogLevel::Info) << "<> " << renamed.size() << " countries keep the names that mods gave them.";
 }
 
 void V2::World::outputProvinces() const

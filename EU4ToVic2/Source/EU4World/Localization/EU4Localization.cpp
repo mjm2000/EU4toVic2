@@ -11,6 +11,7 @@ void EU4::EU4Localization::initializeFromEU4Installation()
 {
 	Log(LogLevel::Info) << "-> Reading Words.";
 	readFromAllFilesInFolder(theConfiguration.getEU4Path() / "localisation");
+	rememberVanillaNames();
 	for (const auto& mod: theConfiguration.getMods())
 	{
 		readFromAllFilesInFolder(mod.path / "localisation");
@@ -49,6 +50,26 @@ void EU4::EU4Localization::readFromStream(std::istream& theStream)
 		if (!key.empty() && !value.empty())
 			localizations[key][*language] = value;
 	}
+}
+
+void EU4::EU4Localization::rememberVanillaNames()
+{
+	for (const auto& [key, texts]: localizations)
+	{
+		if (key.size() != 3)
+			continue;
+		if (const auto english = texts.find("english"); english != texts.end())
+			vanillaNames.emplace(key, english->second);
+	}
+}
+
+bool EU4::EU4Localization::isNamedByMod(const std::string& tag) const
+{
+	const auto name = getText(tag, "english");
+	if (!name)
+		return false;
+	const auto vanillaName = vanillaNames.find(tag);
+	return vanillaName == vanillaNames.end() || vanillaName->second != *name;
 }
 
 std::optional<std::string> EU4::EU4Localization::getText(const std::string& key, const std::string& language) const

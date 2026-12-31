@@ -1,20 +1,25 @@
 #include "output.h"
 
-std::ostream& V2::operator<<(std::ostream& output, const Localisation& localisation)
+void V2::Localisation::outputNames(std::ostream& output) const
 {
-	output << Localisation::convert(localisation.tag);
+	output << Localisation::convert(tag);
 	for (int i = 0; i < V2::Localisation::numLanguages; ++i)
 	{
-		output << ';' << Localisation::convert(localisation.name[i], i);
+		output << ';' << Localisation::convert(name[i], i);
 	}
 	output << "x\n";
 
-	output << Localisation::convert(localisation.tag) << "_ADJ";
+	output << Localisation::convert(tag) << "_ADJ";
 	for (int i = 0; i < V2::Localisation::numLanguages; ++i)
 	{
-		output << ';' << Localisation::convert(localisation.adjective[i], i);
+		output << ';' << Localisation::convert(adjective[i], i);
 	}
 	output << "x\n";
+}
+
+std::ostream& V2::operator<<(std::ostream& output, const Localisation& localisation)
+{
+	localisation.outputNames(output);
 
 	for (const auto& party: localisation.parties)
 	{

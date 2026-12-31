@@ -70,3 +70,20 @@ TEST(EU4World_EU4LocalizationTests, localizationsReturnsNulloptMapForMissingKey)
 
 	ASSERT_FALSE(locMap);
 }
+
+TEST(EU4World_EU4LocalizationTests, namesFromModsAreToldFromVanillaNames)
+{
+	EU4::EU4Localization locs;
+	std::stringstream vanilla;
+	vanilla << commonItems::utf8BOM << "l_english:\n FRA: \"France\"\n GBR: \"Great Britain\"\n";
+	locs.readFromStream(vanilla);
+	locs.rememberVanillaNames();
+	std::stringstream mod;
+	mod << commonItems::utf8BOM << "l_english:\n FRA: \"Neustria\"\n GBR: \"Great Britain\"\n Z39: \"Tunis\"\n";
+	locs.readFromStream(mod);
+
+	EXPECT_TRUE(locs.isNamedByMod("FRA"));  // renamed
+	EXPECT_TRUE(locs.isNamedByMod("Z39"));  // new
+	EXPECT_FALSE(locs.isNamedByMod("GBR")); // the same name again
+	EXPECT_FALSE(locs.isNamedByMod("C00")); // no name at all
+}

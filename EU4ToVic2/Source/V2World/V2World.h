@@ -122,6 +122,7 @@ class World
 	void modifyDefines() const;
 	void outputCommonCountries() const;
 	void outputLocalisation(const EU4::EU4Localization& localization) const;
+	void outputModNames(const EU4::EU4Localization& localization) const;
 	void outputProvinces() const;
 	void outputCountries() const;
 	void outputWars() const;

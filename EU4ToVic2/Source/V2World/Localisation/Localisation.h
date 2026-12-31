@@ -22,6 +22,8 @@ class Localisation
 	// Writes a V2-formatted localization info for all localized elements as:
 	// key;translation0;translation1;...;;;x
 	friend std::ostream& operator<<(std::ostream& output, const Localisation& localisation);
+	// The same, for the name and the adjective alone.
+	void outputNames(std::ostream& output) const;
 
 	// All localizations are stored internally as UTF-8. However V2 doesn't seem to handle Unicode
 	// so we convert the text to the appropriate Windows codepage (1250, 1251, and 1252).
