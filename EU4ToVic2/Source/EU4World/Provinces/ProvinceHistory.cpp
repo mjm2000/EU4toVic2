@@ -57,7 +57,7 @@ void EU4::ProvinceHistory::registerKeys()
 		for (const auto& dateChange: theItems.getDateChanges())
 			if (dateChange.changeType == "owner")
 				ownershipHistory.emplace_back(std::make_pair(theDate, dateChange.changeValue));
-			else if (dateChange.changeType == "culture")
+			else if (dateChange.changeType == "culture" && dateChange.changeValue != "noculture") // all natives died, nobody lives there until settlers come.
 				cultureHistory.emplace_back(std::make_pair(theDate, dateChange.changeValue));
 			else if (dateChange.changeType == "religion" && dateChange.changeValue != "noreligion") // a save glitch, keep the last real one.
 				religionHistory.emplace_back(std::make_pair(theDate, dateChange.changeValue));

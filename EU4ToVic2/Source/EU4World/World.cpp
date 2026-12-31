@@ -248,10 +248,10 @@ void EU4::World::registerKeys(const mappers::IdeaEffectMapper& ideaEffectMapper,
 			theConfiguration.setMods(modLoader.getMods());
 			for (const auto& mod: theConfiguration.getMods())
 			{
-				if (mod.name.starts_with("Divided Colonies") && !theConfiguration.isDividedColonies())
+				if (!theConfiguration.isDividedColonies() && Configuration::hasDividedColonies(mod))
 				{
 					Log(LogLevel::Notice) << "Divided Colonies detected. Using its own country and culture mappings.";
-					theConfiguration.setDividedColonies();
+					theConfiguration.setDividedColonies(!Configuration::isDividedColoniesItself(mod));
 				}
 				if (mod.name == "Voltaire's Nightmare")
 				{

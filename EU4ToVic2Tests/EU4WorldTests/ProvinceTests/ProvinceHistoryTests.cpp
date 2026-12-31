@@ -277,3 +277,22 @@ TEST(EU4World_Province_HistoryTests, popratioculturesCanBeOverriddenbyNeoculture
 	ASSERT_EQ("catholic", popRatio3.getReligion());
 	ASSERT_EQ("central_america", popRatio3.getSuperRegion());
 }
+
+TEST(EU4World_Province_HistoryTests, emptiedProvincesLeaveNoPeopleWithoutCulture)
+{
+	std::stringstream input;
+	input << "culture = arawak\n";
+	input << "religion = animism\n";
+	input << "1583.3.3 = { religion = noreligion }\n"; // natives are gone
+	input << "1583.3.3 = { culture = noculture }\n";
+	input << "1591.3.27 = { culture = french }\n"; // settlers
+	input << "1591.3.27 = { religion = catholic }\n";
+	EU4::ProvinceHistory theHistory(input);
+
+	theHistory.buildPopRatios(0.0025);
+
+	ASSERT_EQ(2, theHistory.getPopRatios().size());
+	EXPECT_EQ("arawak", theHistory.getPopRatios()[0].getCulture());
+	EXPECT_EQ("french", theHistory.getPopRatios()[1].getCulture());
+	EXPECT_EQ("catholic", theHistory.getPopRatios()[1].getReligion());
+}

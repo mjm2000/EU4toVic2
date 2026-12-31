@@ -202,6 +202,11 @@ std::filesystem::path Configuration::getConfigurable(const std::filesystem::path
 	return "configurables" / fileName;
 }
 
+bool Configuration::hasDividedColonies(const Mod& mod)
+{
+	return isDividedColoniesItself(mod) || commonItems::DoesFileExist(mod.path / "common/country_tags/dc_secession_tags.txt");
+}
+
 void Configuration::swapInstallationPathToHPM()
 {
 	VanillaVic2Path = Vic2Path; // necessary for importing province localisations

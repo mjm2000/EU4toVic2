@@ -406,7 +406,7 @@ def cultures(rel):
             o += [f"\t\tfirst_names = {q(v['first_names'])}", f"\t\tlast_names = {q(v['last_names'])}", "\t}"]
         o.append("}\n")
     write(OUT / "culture_definitions.txt", "\n".join(o), "cp1252")
-    for f in ("culture_map.txt", "culture_map_slaves.txt", "DividedColonies/culture_map.txt", "DividedColonies/culture_map_slaves.txt"):
+    for f in ("culture_map.txt", "culture_map_slaves.txt", "DividedColonies/culture_map.txt", "DividedColonies/culture_map_included.txt", "DividedColonies/culture_map_slaves.txt"):
         t = re.sub(r"\b(vic2|v2|hpm)( = )(\w+)", lambda m: m[1] + m[2] + ren.get(m[3], m[3]), read(CONF / f))
         lost = {x for l in strip(t).splitlines() if "link" in l for x in (re.findall(r"hpm = (\w+)", l) or re.findall(r"vic2 = (\w+)", l))} - seen
         report["culture targets nobody defines in " + f] = sorted(lost)

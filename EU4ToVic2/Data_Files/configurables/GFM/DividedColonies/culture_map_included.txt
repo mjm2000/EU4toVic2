@@ -1,0 +1,6 @@
+# Made by tools/make_gfm.py - change that, or the file this was made from, instead.
+# Used before culture_map.txt of this folder when another mod, such as the output of CK2ToEU4, includes Divided Colonies.
+# Made by tools/make_divided_colonies.py
+
+link = { vic2 = new_lusitanian eu4 = dc_lusitanian }
+link = { vic2 = lusitanian eu4 = lusitanian }

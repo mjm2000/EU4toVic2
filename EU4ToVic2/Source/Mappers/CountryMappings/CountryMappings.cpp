@@ -43,10 +43,14 @@ void mappers::CountryMappings::loadModMappings()
 	parseFile(theConfiguration.getConfigurable("DividedColonies/country_mappings.txt"));
 	modTagRules.swap(eu4TagToV2TagsRules);
 
-	const auto readTags = [](const std::filesystem::path& folder) {
+	const auto readTags = [](const std::filesystem::path& folder, const bool onlyDividedColonies) {
 		std::set<std::string> tags;
 		for (const auto& fileName: commonItems::GetAllFilesInFolder(folder))
 		{
+			// A mod that includes Divided Colonies has tags of its own as well. Those keep our usual rules.
+			const auto name = fileName.string();
+			if (onlyDividedColonies && name != "colonial_countries.txt" && name != "dc_secession_tags.txt" && !name.starts_with("formable_countries"))
+				continue;
 			std::ifstream tagFile(folder / fileName);
 			std::string line;
 			while (std::getline(tagFile, line))
@@ -59,12 +63,12 @@ void mappers::CountryMappings::loadModMappings()
 		}
 		return tags;
 	};
-	const auto vanillaTags = readTags(theConfiguration.getEU4Path() / "common/country_tags");
+	const auto vanillaTags = readTags(theConfiguration.getEU4Path() / "common/country_tags", false);
 	for (const auto& mod: theConfiguration.getMods())
 	{
-		if (!mod.name.starts_with("Divided Colonies"))
+		if (!Configuration::hasDividedColonies(mod))
 			continue;
-		for (const auto& tag: readTags(mod.path / "common/country_tags"))
+		for (const auto& tag: readTags(mod.path / "common/country_tags", !Configuration::isDividedColoniesItself(mod)))
 			if (!vanillaTags.contains(tag))
 				modTags.insert(tag);
 	}

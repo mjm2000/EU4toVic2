@@ -1035,6 +1035,8 @@ void V2::World::importPotentialCountry(const std::string& line, bool dynamicCoun
 void V2::World::initializeCultureMappers()
 {
 	Log(LogLevel::Info) << "Parsing culture mappings.";
+	if (theConfiguration.isDividedColoniesIncluded())
+		cultureMapper.loadFile(theConfiguration.getConfigurable("DividedColonies/culture_map_included.txt"));
 	if (theConfiguration.isDividedColonies())
 		cultureMapper.loadFile(theConfiguration.getConfigurable("DividedColonies/culture_map.txt")); // first matching rule wins
 	cultureMapper.loadFile(theConfiguration.getConfigurable("culture_map.txt"));

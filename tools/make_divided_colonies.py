@@ -8,7 +8,7 @@ import colorsys, hashlib
 from pdx import *
 
 MOD = EU4MODS / "divided_colonies"
-SUB = EU4MODS / "dc_uncommon_colonizers"
+ADDONS = sorted(p for p in EU4MODS.glob("dc_*_colonizers") if p.is_dir())
 OUT = CONF / "DividedColonies"
 
 # DC culture -> Vic2 culture of the same people
@@ -21,8 +21,18 @@ SAME = {
     "boer": "boer", "teuto_brazilian": "hunsrik", "colonial_german": "amerikaner",
     "nysvensk": "nyasverigian", "vinlander": "vinlander", "italo_american": "italoamericano",
     "polonian": "nowyswiat", "new_magyar": "ujvilag", "neo_romanian": "lumenoua",
+    "huaqiao": "dongren", "qingqiuan": "dongren", "tusan": "dongren", "zhourao": "dongren",
+    "kaiganese": "dongren", "nikkei": "dongren", "gyopo": "dongren",
     "russian_american": "alaskan", "neo_illyrian": "novisvet", "neo_hellene": "neokosmi",
 }
+# Settlers from East Asia outside of the Americas. These rules come before the ones above.
+ASIANS = "huaqiao qingqiuan tusan zhourao kaiganese nikkei gyopo"
+REGIONAL = [
+    ("nanren", ASIANS, "region = oceania_superregion"),
+    ("naiyeren", ASIANS, "region = east_indies_superregion"),
+]
+# In a mod that includes Divided Colonies, a culture whose name was taken has "dc_" in front of it, and the name belongs to the other one.
+INCLUDED = [("new_lusitanian", "dc_lusitanian"), ("lusitanian", "lusitanian")]
 NEO, LAT = "neo_european_cultures", "latin_american_cultures"
 # DC culture -> (new Vic2 culture, group, culture to borrow names from if the mod has too few)
 NEW = {
@@ -62,9 +72,10 @@ NEW = {
 CARIB = "region = carribeans_region"
 SLAVES = [
     ("afro_caribbean", CARIB, "yankee dixie anglo_canadian australian caledonian wladfan english_creole hibernian afro_american"),
-    ("afro_american", "", "yankee dixie anglo_canadian australian caledonian wladfan english_creole hibernian knickerbocker afro_american"),
+    ("afro_american", "", "yankee dixie anglo_canadian australian caledonian wladfan english_creole hibernian knickerbocker afro_american "
+                           "huaqiao qingqiuan tusan zhourao kaiganese nikkei gyopo"),
     ("afro_antillean", "", "acadian canadien haitian french_creole french_american plantagenian"),
-    ("afro_brazilian", "", "nordeste sudeste gaucho lusitanian luso_creole portuguese_american"),
+    ("afro_brazilian", "", "nordeste sudeste gaucho lusitanian dc_lusitanian luso_creole portuguese_american"),
     ("afro_caribeno", "", "tejano californio nuevomexicano caribeno granadan centroamericano peruano chileno chicano criollo nou_catala "
                           "amerikanuak spanish_american spanish_mestizo"),
     ("afro_norse", "", "antillean boer deitsch teuto_brazilian colonial_german nysvensk crucian nydansk vinlander uusisuomi new_curonian new_lithuanian"),
@@ -128,7 +139,7 @@ def main():
     dc = {}
     vanilla = {k for f in glob.glob(str(EU4 / "common/cultures/*.txt")) for _, g in tree(read(f)) for k, v in g if isinstance(v, list)}
     skip = {"male_names", "female_names", "dynasty_names", "country", "province"}
-    for m in (MOD, SUB):
+    for m in (MOD, *ADDONS):
         for f in sorted(glob.glob(str(m / "common/cultures/*.txt"))):
             for _, g in tree(read(f)):
                 for k, v in g:
@@ -136,10 +147,10 @@ def main():
                         dc[k] = dict((a, b) for a, b in v if isinstance(b, list))
     assert set(dc) == set(SAME) | set(NEW), set(dc) ^ (set(SAME) | set(NEW))
     slaves = " ".join(x[2] for x in SLAVES).split()
-    assert set(slaves) == set(dc), set(slaves) ^ set(dc)
+    assert set(slaves) == set(dc) | {"dc_lusitanian"}, set(slaves) ^ set(dc)
 
     loc = {}
-    for m in (MOD, SUB):
+    for m in (MOD, *ADDONS):
         loc.update(yml_loc(glob.glob(str(m / "localisation/*l_english.yml"))))
 
     # cultures
@@ -180,9 +191,14 @@ def main():
 
     # culture maps
     lines = ["# Cultures of the EU4 mod Divided Colonies. Used before culture_map.txt when the save has the mod.", "# Made by tools/make_divided_colonies.py", ""]
+    for v, src, where in REGIONAL:
+        lines.append(f"link = {{ vic2 = {v} " + " ".join("eu4 = " + s for s in src.split()) + f" {where} }}")
     for s in sorted(dc):
         lines.append(f"link = {{ vic2 = {SAME.get(s) or NEW[s][0]} eu4 = {s} }}")
     (OUT / "culture_map.txt").write_text("\n".join(lines) + "\n")
+    lines = ["# Used before culture_map.txt of this folder when another mod, such as the output of CK2ToEU4, includes Divided Colonies.",
+             "# Made by tools/make_divided_colonies.py", ""] + [f"link = {{ vic2 = {v} eu4 = {s} }}" for v, s in INCLUDED]
+    (OUT / "culture_map_included.txt").write_text("\n".join(lines) + "\n")
     lines = ["# Slaves of the cultures of the EU4 mod Divided Colonies. Used before culture_map_slaves.txt when the save has the mod.", "# Made by tools/make_divided_colonies.py", ""]
     for v, where, src in SLAVES:
         lines.append(f"link = {{ vic2 = {v} " + " ".join("eu4 = " + s for s in src.split()) + (" " + where if where else "") + " }")
@@ -205,7 +221,7 @@ def main():
 
     # countries
     tagset = {}
-    for m in (MOD, SUB):
+    for m in (MOD, *ADDONS):
         for f in glob.glob(str(m / "common/country_tags/*.txt")):
             for t, n in re.findall(r'^\s*([A-Z0-9]{3})\s*=\s*"countries/([^"]+)\.txt"', read(f), re.M):
                 tagset[t] = loc.get(t, n)

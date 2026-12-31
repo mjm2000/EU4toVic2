@@ -115,8 +115,16 @@ class Configuration: commonItems::parser
 	[[nodiscard]] auto getTestMod() const { return testMod; }
 	[[nodiscard]] auto getAfricaReset() const { return africaReset; }
 	[[nodiscard]] auto getMapCleanup() const { return mapCleanup; }
-	void setDividedColonies() { dividedColonies = true; }
+	void setDividedColonies(const bool included)
+	{
+		dividedColonies = true;
+		dividedColoniesIncluded = included;
+	}
+	// The mod itself, its add-ons, or a mod that includes it, such as the output of CK2ToEU4.
+	[[nodiscard]] static bool hasDividedColonies(const Mod& mod);
+	[[nodiscard]] static bool isDividedColoniesItself(const Mod& mod) { return mod.name.starts_with("Divided Colonies"); }
 	[[nodiscard]] bool isDividedColonies() const { return dividedColonies; }
+	[[nodiscard]] bool isDividedColoniesIncluded() const { return dividedColoniesIncluded; }
 	[[nodiscard]] bool isHpmEnabled() const { return hybridMod == HYBRIDMOD::HPM; }
 	[[nodiscard]] bool isGfmEnabled() const { return hybridMod == HYBRIDMOD::GFM; }
 	// GFM descends from HPM, so everything marked "hpm" in configurables applies to both unless GFM has a file of its own.
@@ -173,6 +181,7 @@ class Configuration: commonItems::parser
 	double popShapingFactor = 50.0;
 	bool debug = false;
 	bool dividedColonies = false; // the Divided Colonies mod for EU4 is in the save
+	bool dividedColoniesIncluded = false; // ... as a part of another mod
 	bool randomiseRgos = false;
 	bool convertAll = false;
 	bool aiEvents = false;
